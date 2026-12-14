@@ -1,0 +1,85 @@
+---
+// Employment law changes 2027 – dates from GOV.UK's Employment Rights Act timeline (updated 2 Dec 2026),
+// rates from src/data/rates.js. Only what GOV.UK has published; no guessed details.
+// TO DO (Feb–Mar 2027): confirm April rates, add the 2027/28 redundancy cap, recheck the timeline.
+import ResourcePage from '../components/site/ResourcePage.astro';
+import { blocks } from '../lib/md.js';
+import { SRC, rateOn } from '../data/rates.js';
+
+const T = SRC.ermTimeline.url, P = SRC.benefitRates2728.url;
+const ssp = rateOn('ssp', '2027-04-06'), sp = rateOn('statutoryPay', '2027-04-06'), nmw = rateOn('nmw', '2027-04-01');
+const nmwOld = rateOn('nmw', '2026-12-14');
+const months = [
+  {
+    when: 'January 2027', items: [
+      { h: 'Unfair dismissal after 6 months’ service (1 January)', body: [
+        'For dismissals from 1 January 2027, most employees can claim unfair dismissal after **6 months’** service instead of 2 years, and the cap on the compensatory award is removed. ([GOV.UK – Dismissing staff](' + SRC.dismissStaff.url + '))',
+        '**What to do:** review probation periods so decisions are made, with reasons, well before 6 months; make sure capability, conduct and absence processes are followed for everyone, not just longer-serving staff. Check notice periods with the [notice period calculator](/notice-period-calculator).',
+      ] },
+      { h: 'Telling workers they can join a trade union (1 January)', body: ['Employers must tell workers of their right to join a trade union. **What to do:** add it to new-starter paperwork and staff information. ([GOV.UK timeline](' + T + '))'] },
+      { h: 'Tipping law strengthened (1 January)', body: ['The rules on how tips are shared with workers are strengthened. **What to do:** if your staff receive tips, review your written tipping policy. ([GOV.UK timeline](' + T + '))'] },
+      { h: 'NDAs about harassment and discrimination (by January)', body: ['Confidentiality clauses that stop workers speaking out about workplace harassment or discrimination become void. **What to do:** check settlement agreement and contract templates. ([GOV.UK timeline](' + T + '))'] },
+    ],
+  },
+  {
+    when: 'March 2027', items: [
+      { h: 'Fire and rehire protections', body: ['New protections against dismissing staff and re-hiring them on worse terms. **What to do:** take advice before changing contract terms without agreement. ([GOV.UK timeline](' + T + '))'] },
+      { h: 'Gender equality and menopause action plans: public authorities', body: ['Action plans become mandatory for public authorities, in line with their gender pay gap reporting cycle. ([GOV.UK timeline](' + T + '))'] },
+    ],
+  },
+  {
+    when: 'April 2027', items: [
+      { h: 'New minimum wage rates (1 April)', body: [
+        'Confirmed rates from 1 April 2027:',
+        '- 21 and over (National Living Wage): **£' + nmw.bands['21+'].toFixed(2) + '** (from £' + nmwOld.bands['21+'].toFixed(2) + ')',
+        '- 18 to 20: **£' + nmw.bands['18-20'].toFixed(2) + '** (from £' + nmwOld.bands['18-20'].toFixed(2) + ')',
+        '- Under 18 and apprentices: **£' + nmw.bands['under-18'].toFixed(2) + '** (from £' + nmwOld.bands['under-18'].toFixed(2) + ')',
+        '**What to do:** update hourly rates from the first pay period starting on or after 1 April, and check salaried staff on long hours with the [minimum wage calculator](/minimum-wage-calculator). ([GOV.UK](' + SRC.nmw.url + '))',
+      ] },
+      { h: 'New statutory pay rates (proposed)', body: [
+        '- Statutory Sick Pay: **£' + ssp.weekly.toFixed(2) + '** a week (or 80% of earnings if lower) from 6 April.',
+        '- Maternity, paternity, adoption, shared parental, neonatal care and parental bereavement pay: **£' + sp.standard.toFixed(2) + '** a week (or 90% of earnings if lower). Maternity pay changes on Sunday 4 April; the others on 6 April.',
+        '- Earnings threshold for these payments: **£' + sp.lel + '** a week.',
+        '- Maternity Allowance: **£' + rateOn('maternityAllowance', '2027-04-06').standard.toFixed(2) + '** a week.',
+        'These are the government’s proposed rates, due to be confirmed by Parliament. Our calculators already use them for dates from April 2027. ([GOV.UK – Proposed rates](' + P + '))',
+      ] },
+      { h: 'Statutory redundancy pay cap', body: ['The new weekly cap for redundancies on or after 6 April 2027 hasn’t been published yet – it usually is in February or March. Until then, the [redundancy calculator](/redundancy-calculator) uses the current £751 cap.'] },
+      { h: 'Bereavement leave, including pregnancy loss', body: ['A new right to bereavement leave, including after pregnancy loss, is due in April 2027. The details are still to be set out. ([GOV.UK timeline](' + T + '))'] },
+      { h: 'Collective redundancy threshold across the whole organisation', body: ['Collective consultation will be triggered by the number of redundancies across the organisation, not only at one site. **What to do:** count proposed redundancies across all sites when planning. ([GOV.UK timeline](' + T + '))'] },
+      { h: 'Gender equality and menopause action plans: private and voluntary sectors', body: ['Action plans become mandatory for private and voluntary sector employers that report their gender pay gap, in line with their reporting cycle. ([GOV.UK timeline](' + T + '))'] },
+      { h: 'Blacklisting protections extended', body: ['Blacklists drafted using AI, and blacklisting by third parties, are banned. ([GOV.UK timeline](' + T + '))'] },
+      { h: 'Check your new leave year’s bank holidays', body: ['Not a law change, but it catches employers out: an April–March leave year in England and Wales has only **6 bank holidays in 2027/28** (no Easter), against 10 in 2026/27. Staff on “20 days plus bank holidays” would get just 26 days – below the legal 28 – so add 2 days. See [bank holidays 2027](/bank-holidays-2027).'] },
+    ],
+  },
+  {
+    when: 'Later in 2027', items: [
+      { h: 'August: electronic ballots for union recognition', body: ['Electronic balloting for statutory recognition and derecognition ballots. ([GOV.UK timeline](' + T + '))'] },
+      { h: 'October: pregnancy and new mothers', body: ['Enhanced protection from dismissal for pregnant women and new mothers. ([GOV.UK timeline](' + T + '))'] },
+      { h: 'October: flexible working', body: ['Changes to the flexible working rules. Employees can already ask from day one and employers must decide within 2 months. ([GOV.UK – Flexible working](https://www.gov.uk/flexible-working))'] },
+      { h: 'December: umbrella companies', body: ['Umbrella companies become regulated. ([GOV.UK timeline](' + T + '))'] },
+      { h: 'Zero-hours contracts: date not set', body: ['The right to guaranteed hours, and to notice and pay for shifts cancelled or changed at short notice, will be timed after consultation. ([GOV.UK timeline](' + T + '))'] },
+    ],
+  },
+];
+const already = [
+  '**6 April 2026:** SSP from the first day off sick with no lower earnings limit; paternity leave and unpaid parental leave from day one; the maximum collective redundancy protective award doubled; employers must keep holiday records for 6 years.',
+  '**7 April 2026:** the Fair Work Agency was set up.',
+  '**1 October 2026:** the time limit for most employment tribunal claims went from 3 to 6 months.',
+  '**30 October 2026:** employers must take “all reasonable steps” to prevent sexual harassment, and must not permit harassment of staff by third parties.',
+];
+---
+<ResourcePage slug="employment-law-changes-2027">
+  <section class="prose">
+    <p class="answer">The biggest employment law changes in 2027 are unfair dismissal rights after 6 months (1 January), fire and rehire protections (March), new pay rates and bereavement leave (April), and changes to flexible working and pregnancy protection (October).</p>
+    <p>Dates come from the government’s <a href={T} rel="noopener">Employment Rights Act timeline</a> (updated 2 December 2026) and “remain subject to parliamentary processes”. We’ll update this page as details are published.</p>
+    {months.map((m) => (
+      <>
+        <h2 class="rates-h">{m.when}</h2>
+        {m.items.map((it) => (<><h3>{it.h}</h3><Fragment set:html={blocks(it.body)} /></>))}
+      </>
+    ))}
+    <h2 class="rates-h">Already in force from 2026</h2>
+    <Fragment set:html={blocks(already.map((a) => '- ' + a))} />
+    <p>All the current and 2027/28 figures are in one table on <a href="/employment-rates">UK employment rates</a>.</p>
+  </section>
+</ResourcePage>

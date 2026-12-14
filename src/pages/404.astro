@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { CALCULATORS } from '../data/calculators.js';
+const popular = CALCULATORS.filter((c) => c.popular);
+---
+<Base title="Page not found" description="This page doesn't exist." noindex>
+  <main id="main" class="page prose">
+    <h1>Page not found.</h1>
+    <p>That page doesn’t exist – it may have moved. Try one of these, or search with the magnifying glass above.</p>
+    <ul>{popular.map((c) => <li><a href={'/' + c.slug}>{c.name}</a></li>)}</ul>
+    <p><a href="/">See all calculators</a></p>
+  </main>
+</Base>

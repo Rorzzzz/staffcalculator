@@ -1,0 +1,32 @@
+import { adoption } from '../../lib/calc/family.js';
+import { money } from '../../lib/calc/format.js';
+import { formatDate } from '../../lib/calc/dates.js';
+import { useForm, n, Calc, Field, Fields, Result, Steps } from './ui.jsx';
+import { StatPayTable, RateNotes } from './MaternityPay.jsx';
+
+export default function AdoptionPay() {
+  const [s, set] = useForm({ awe: '600', placement: '', start: '' });
+  const out = adoption({ awe: n(s.awe, { allowZero: false }), placement: s.placement || null, leaveStart: s.start || null });
+  const ok = out.status === 'ok';
+  const inputs = (
+    <>
+      <Field label="Average weekly earnings" sub="Before tax" prefix="£" value={s.awe} onInput={(v) => set({ awe: v })} width="90px" />
+      <Fields>
+        <Field label="Child starts living with you" sub="Optional – UK adoption placement date" type="date" value={s.placement} onInput={(v) => set({ placement: v })} />
+        <Field label="Adoption leave starts" sub="Optional – for pay dates" type="date" value={s.start} onInput={(v) => set({ start: v })} />
+      </Fields>
+    </>
+  );
+  const result = (
+    <Result label="Statutory Adoption Pay" example={!s._touched} value={ok ? money(out.total) : null} long
+      summary={ok ? 'Over 39 weeks, before tax and National Insurance.' : 'Enter average weekly earnings.'}>
+      {ok && !out.eligible && <div class="r-warn">Earnings are below £{out.lel} a week, so they don’t qualify for Statutory Adoption Pay.</div>}
+      {ok && <StatPayTable out={out} />}
+      {ok && <RateNotes out={out} />}
+      {ok && out.earliestStart && <div class="r-accent">Leave can start from {formatDate(out.earliestStart)} (14 days before placement).</div>}
+      {ok && out.tooEarly && <div class="r-warn">That start date is more than 14 days before placement.</div>}
+      {ok && out.dates && <Steps title="Key dates" rows={[['Pay ends', formatDate(out.dates.payEnd)], ['Leave ends (52 weeks)', formatDate(out.dates.leaveEnd)], ['Return to work', formatDate(out.dates.returnDate)]]} />}
+    </Result>
+  );
+  return <Calc example={!s._touched} inputs={inputs} result={result} />;
+}

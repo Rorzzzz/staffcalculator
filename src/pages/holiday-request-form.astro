@@ -1,0 +1,36 @@
+---
+// Free holiday request form (template). Rules from GOV.UK booking-time-off and holiday-entitlement-rights (checked 14 Dec 2026).
+import ResourcePage from '../components/site/ResourcePage.astro';
+import Form from '../components/templates/HolidayRequest.jsx';
+import { SRC } from '../data/rates.js';
+---
+<ResourcePage slug="holiday-request-form">
+  <section class="tpl-card" aria-label="Holiday request form">
+    <Form client:load />
+  </section>
+
+  <section class="section prose">
+    <h2>How much notice do you need to give for holiday?</h2>
+    <p class="answer">Unless the contract says otherwise, give notice of at least twice the length of the holiday, plus 1 day.</p>
+    <p>That’s the default rule on <a href={SRC.bookingLeave.url} rel="noopener">GOV.UK</a>. So 1 day off needs 3 days’ notice, and a week (5 working days) needs 11 days’ notice. The form above works out the latest date to ask for the dates you enter.</p>
+    <ul>
+      <li><strong>The employer can refuse or cancel holiday</strong> – but must give as much notice as the length of the holiday, plus 1 day. To cancel a 10-day holiday, they must tell the worker at least 11 days before it starts.</li>
+      <li><strong>The employer can tell staff when to take holiday</strong>, such as a Christmas shutdown, with notice of at least twice the length of the leave.</li>
+      <li><strong>Refusing dates is allowed; refusing all holiday isn’t.</strong> An employer can say no to particular dates, but can’t stop someone taking their leave at all.</li>
+      <li><strong>The contract wins.</strong> If the contract or handbook sets different notice periods, those apply instead.</li>
+    </ul>
+
+    <h2>How do you count the days on a holiday request?</h2>
+    <p>Count working days, not calendar days. The form counts only the days you tick as your normal working days, so a Monday-to-Wednesday worker taking a full week off uses 3 days of holiday, not 5.</p>
+    <p>Bank holidays depend on the contract. If they’re given on top of the allowance, leave them out of the count (the form does this by default and lists the ones it skipped). If they come out of the allowance – common for part-timers and shift workers – tick “Bank holidays come out of my holiday allowance” so they’re counted.</p>
+    <p>Half days: how a part day is taken is up to the employer, says GOV.UK. Enter up to 2 half days for a request that starts or ends at lunchtime.</p>
+
+    <h2>What should an employer do with a holiday request?</h2>
+    <ul>
+      <li><strong>Answer in time.</strong> To refuse, the employer must reply at least as many days before the holiday as the holiday is long, plus 1 day. Miss that point and the default rules no longer let them refuse.</li>
+      <li><strong>Check the balance first.</strong> Use the <a href="/annual-leave-calculator">annual leave calculator</a> to see what’s left, and write it on the form so both sides agree.</li>
+      <li><strong>Keep the form.</strong> From 6 April 2026 employers must keep records of annual leave and holiday pay for at least 6 years, and can be fined if they can’t show them (<a href={SRC.holidayEntitlementRights.url} rel="noopener">GOV.UK</a>). A signed form is a simple record.</li>
+      <li><strong>Watch the year end.</strong> Staff can carry over leave if they weren’t given a reasonable chance to take it or weren’t told they’d lose it. See the <a href="/leave-year-end-checklist">leave year end checklist</a>.</li>
+    </ul>
+  </section>
+</ResourcePage>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/calculators.js';
+---
+<Base title="Contact" description="Contact StaffCalculator to report an error in a calculator or suggest a new one.">
+  <main id="main" class="page prose">
+    <h1>Contact.</h1>
+    <p>Spotted a figure that doesn’t match GOV.UK, or want a calculator we don’t have? Email <a href={'mailto:' + SITE.email}>{SITE.email}</a>.</p>
+    <p>If you’re reporting an error, tell us the page, what you entered and what you expected – it helps us fix it fast.</p>
+    <p>We can’t give advice on individual cases. For help with your situation, contact <a href="https://www.acas.org.uk/contact" rel="noopener">Acas</a> (0300 123 1100) or Citizens Advice.</p>
+  </main>
+</Base>

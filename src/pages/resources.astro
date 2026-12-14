@@ -1,0 +1,40 @@
+---
+// Free resources index: rates page, 2027 guide, templates, embeds. Driven by src/data/resources.js.
+import Base from '../layouts/Base.astro';
+import { RESOURCES } from '../data/resources.js';
+import { SITE } from '../data/calculators.js';
+const chev = '<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>';
+const groups = [
+  { title: 'Rates and law changes', items: RESOURCES.filter((r) => r.kind === 'Rates' || r.kind === 'Guide') },
+  { title: 'Templates', items: RESOURCES.filter((r) => r.kind === 'Template') },
+  { title: 'For your website', items: RESOURCES.filter((r) => r.kind === 'For websites') },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Free resources', item: SITE.url + '/resources' },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: RESOURCES.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE.url + '/' + r.slug, name: r.name })) },
+];
+---
+<Base title="Free HR Resources – Rates, Templates & Law Changes (UK)" description="Free UK HR resources for employers: every statutory pay rate for 2026/27 and 2027/28, employment law changes 2027, holiday request form, staff rota and timesheet templates." jsonLd={jsonLd}>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <a class="eyebrow" href="/#all">All calculators</a>
+      <h1>Free resources.</h1>
+      <p class="hero-sub">Rates, law changes and printable templates for UK employers – free, with no sign-up.</p>
+    </section>
+    {groups.map((g) => (
+      <section class="group" style="max-width:760px;margin:0 auto 28px">
+        <h2 class="group-h">{g.title}</h2>
+        {g.items.map((r) => (
+          <a class="calc-link" href={'/' + r.slug}>
+            <span class="t"><b>{r.name}</b><span>{r.desc}</span></span>
+            <Fragment set:html={chev} />
+          </a>
+        ))}
+      </section>
+    ))}
+    <p class="disclaimer">Guidance only – not legal advice.</p>
+  </main>
+</Base>

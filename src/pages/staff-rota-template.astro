@@ -1,0 +1,39 @@
+---
+// Free weekly staff rota template. Rules from GOV.UK rest-breaks-work and maximum-weekly-working-hours (checked 14 Dec 2026).
+import ResourcePage from '../components/site/ResourcePage.astro';
+import Rota from '../components/templates/StaffRota.jsx';
+import { SRC, WORKING_TIME as W } from '../data/rates.js';
+---
+<ResourcePage slug="staff-rota-template">
+  <section class="tpl-card" aria-label="Staff rota">
+    <Rota client:load />
+  </section>
+  <p class="tpl-privacy">Everything you type stays in your browser – nothing is sent or saved. Download the CSV to keep a copy.</p>
+
+  <section class="section prose">
+    <h2>What rest rules does a staff rota have to follow?</h2>
+    <p class="answer">Adults need {W.dailyRestHours} hours off between working days, {W.weeklyRestHours} hours off each week (or {W.fortnightlyRestHours} hours each fortnight), and a {W.breakMins}-minute break in any shift over {W.breakAfterHours} hours.</p>
+    <p>Those are the default rights on <a href={SRC.restBreaks.url} rel="noopener">GOV.UK</a>, and the rota above checks each person against them. The one that rotas break most often is the daily rest: a close at 22:00 followed by an open at 07:00 leaves only 9 hours.</p>
+    <ul>
+      <li><strong>The break must be in the middle of the shift</strong>, taken in one go, and away from the workstation. It doesn’t have to be paid unless the contract says so.</li>
+      <li><strong>Shift workers can get “compensatory rest” instead.</strong> If a change of shift means someone can’t get their daily or weekly rest, they should get the same amount of rest later. This also covers busy seasons in retail, tourism and agriculture, and jobs needing round-the-clock cover.</li>
+      <li><strong>Under-18s have stricter limits:</strong> a {W.young.breakMins}-minute break after {W.young.breakAfterHours} hours, {W.young.dailyRestHours} hours’ daily rest, {W.young.weeklyRestHours} hours’ weekly rest, and no more than {W.young.maxDay} hours a day or {W.young.maxWeek} a week. The rota doesn’t check these, so check young workers’ rows by eye.</li>
+    </ul>
+
+    <h2>How many hours can you put someone on the rota for?</h2>
+    <p>The limit is {W.weeklyMax} hours a week <strong>on average</strong>, normally over {W.referenceWeeks} weeks (<a href={SRC.maxHours.url} rel="noopener">GOV.UK</a>). A single 55-hour week is legal if the average stays at {W.weeklyMax} or less – the rota flags it so you can check. Use the <a href="/working-time-calculator">working time calculator</a> to work out the average.</p>
+    <ul>
+      <li><strong>Workers can opt out</strong> of the {W.weeklyMax}-hour average in writing. They can’t be sacked or treated unfairly for refusing, and can cancel with at least 7 days’ notice (up to 3 months if the opt-out agreement says so).</li>
+      <li><strong>Count the right time.</strong> Training, on-call time at the workplace and unpaid overtime the employer asks for all count. Lunch breaks and on-call time away from the workplace don’t.</li>
+      <li><strong>Check pay too.</strong> More hours for the same salary can push someone below the minimum wage – check with the <a href="/minimum-wage-calculator">minimum wage calculator</a>.</li>
+    </ul>
+
+    <h2>How do you plan a fair rota?</h2>
+    <ul>
+      <li><strong>Plan holidays in first.</strong> Put approved leave on the rota before shifts, so cover gaps show straight away. The <a href="/holiday-request-form">holiday request form</a> gives you a record of each one.</li>
+      <li><strong>Watch the “On shift” row</strong> at the bottom of the rota for days with too few or too many people.</li>
+      <li><strong>Rotate the unpopular shifts</strong> – closes, weekends, bank holidays – and keep last week’s rota to check it’s even. For repeating patterns like 4-on-4-off, the <a href="/shift-pattern-calculator">shift pattern calculator</a> shows who works which dates.</li>
+      <li><strong>Give notice of changes.</strong> There’s no general legal notice period for rota changes yet, so the contract decides. A right to reasonable notice of shifts, and pay for shifts cancelled at short notice, is planned under the Employment Rights Act 2025 but has no start date yet – see <a href="/employment-law-changes-2027">employment law changes 2027</a>.</li>
+    </ul>
+  </section>
+</ResourcePage>

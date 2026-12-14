@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Pro rata holiday calculator</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a:hover{opacity:0.8}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+details[open] .chev{transform:rotate(90deg)}
+input{-webkit-appearance:none;appearance:none}
+:focus-visible{outline:3px solid #0E8A7D;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none !important;animation:none !important}}
+</style>
+</helmet>
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: {{t.ink}}; background: {{t.bg}}; min-height: 100vh; -webkit-font-smoothing: antialiased; transition: background 0.3s, color 0.3s;">
+
+<header style="position: sticky; top: 0; z-index: 10; background: {{t.header}}; backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid {{t.headerLine}};">
+<div style="max-width: 1080px; margin: 0 auto; padding: 0 24px; min-height: 52px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px;">
+<a href="V2Home.dc.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: {{t.ink}};">
+<span style="width: 26px; height: 26px; border-radius: 8px; background: {{t.accent}}; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{t.onAccent}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"></rect><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"></path></svg></span>
+<span style="font-weight: 600; font-size: 16px; letter-spacing: -0.02em;">StaffCalculator</span>
+</a>
+<nav aria-label="Calculator categories" style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 auto; font-size: 13px;">
+<a href="#" style="color: {{t.ink}}; text-decoration: none; padding: 14px 0; font-weight: 500;">Holiday &amp; leave</a>
+<a href="#" style="color: {{t.sub}}; text-decoration: none; padding: 14px 0;">Sick &amp; family</a>
+<a href="#" style="color: {{t.sub}}; text-decoration: none; padding: 14px 0;">Pay</a>
+<a href="#" style="color: {{t.sub}}; text-decoration: none; padding: 14px 0;">Time &amp; hours</a>
+</nav>
+<span style="display: flex;">
+<button type="button" aria-label="Search calculators" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; color: {{t.ink}};"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+<button type="button" onClick="{{toggleDark}}" aria-pressed="{{darkOn}}" aria-label="Dark mode" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; color: {{t.ink}};">
+<sc-if value="{{dark}}" hint-placeholder-val="{{ false }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
+<sc-if value="{{light}}" hint-placeholder-val="{{ true }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></sc-if>
+</button>
+</span>
+</div>
+</header>
+
+<main style="max-width: 1080px; margin: 0 auto; padding: 72px 24px 96px;">
+
+<section style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: 48px;">
+<a href="#" style="font-size: 15px; font-weight: 500; text-decoration: none; color: {{t.link}};">Holiday &amp; leave</a>
+<h1 style="font-size: 56px; line-height: 1.07; letter-spacing: -0.035em; font-weight: 600; margin: 0;">Pro rata holiday calculator.</h1>
+<p style="font-size: 21px; line-height: 1.45; color: {{t.sub}}; margin: 0; max-width: 680px;">Holiday for part-timers, starters, leavers and irregular hours – in days or hours.</p>
+<div style="font-size: 13px; color: {{t.sub}}; margin-top: 4px;">Updated for 2026/27 · Checked against <a href="https://www.gov.uk/holiday-entitlement-rights/entitlement" style="color: {{t.link}};">GOV.UK</a> on 13 Dec 2026</div>
+</section>
+
+<section aria-label="Calculator" style="background: {{t.surface}}; border-radius: 28px; box-shadow: {{t.shadow}}; padding: 10px; display: flex; flex-wrap: wrap; gap: 10px;">
+<div style="flex: 1 1 400px; padding: 28px 26px; display: flex; flex-direction: column; gap: 26px;">
+<sc-if value="{{example}}" hint-placeholder-val="{{ true }}"><div style="font-size: 14px; line-height: 1.45; color: {{t.sub}}; background: {{t.fill}}; border-radius: 12px; padding: 11px 14px; margin-bottom: -6px;">This is an example. Change any answer to use your own.</div></sc-if>
+<div>
+<div id="pattern-label" style="font-size: 15px; font-weight: 600; margin-bottom: 12px;">Working pattern</div>
+<div role="group" aria-labelledby="pattern-label" style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: {{t.seg}}; border-radius: 13px; padding: 3px;">
+<div aria-hidden="true" style="{{patternThumb}}"></div>
+<sc-for list="{{patternOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}">{{o.label}}</button></sc-for>
+</div>
+</div>
+
+<sc-if value="{{regular}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 26px;">
+<div style="display: flex; flex-wrap: wrap; gap: 16px;">
+<div style="flex: 3 1 240px;">
+<div id="days-label" style="font-size: 15px; font-weight: 600; margin-bottom: 12px;">Days worked per week</div>
+<div role="group" aria-labelledby="days-label" style="position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); background: {{t.seg}}; border-radius: 13px; padding: 3px;">
+<div aria-hidden="true" style="{{daysThumb}}"></div>
+<sc-for list="{{dayOpts}}" as="d" hint-placeholder-count="6"><button type="button" onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="{{d.style}}">{{d.label}}</button></sc-for>
+</div>
+</div>
+<div style="flex: 2 1 150px;">
+<div id="unit-label" style="font-size: 15px; font-weight: 600; margin-bottom: 12px;">Show holiday in</div>
+<div role="group" aria-labelledby="unit-label" style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: {{t.seg}}; border-radius: 13px; padding: 3px;">
+<div aria-hidden="true" style="{{unitThumb}}"></div>
+<sc-for list="{{unitOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}">{{o.label}}</button></sc-for>
+</div>
+</div>
+</div>
+<sc-if value="{{hoursMode}}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 16px; background: {{t.fill}}; border-radius: 14px;">
+<span style="font-size: 15px; font-weight: 500;">Hours worked per week</span>
+<span style="display: flex; align-items: center; gap: 6px;"><input type="text" inputmode="decimal" value="{{hoursVal}}" onChange="{{setHours}}" placeholder="e.g. 22.5" style="width: 90px; min-height: 44px; border: 0; background: transparent; font: inherit; font-size: 16px; color: {{t.ink}}; text-align: right;"><span style="font-size: 15px; color: {{t.sub}};">hrs</span></span>
+</label>
+</sc-if>
+<div>
+<div id="period-label" style="font-size: 15px; font-weight: 600; margin-bottom: 12px;">Which part of the leave year?</div>
+<div role="group" aria-labelledby="period-label" style="position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: {{t.seg}}; border-radius: 13px; padding: 3px;">
+<div aria-hidden="true" style="{{periodThumb}}"></div>
+<sc-for list="{{periodOpts}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}">{{o.label}}</button></sc-for>
+</div>
+</div>
+<sc-if value="{{needMonth}}" hint-placeholder-val="{{ false }}">
+<div>
+<div id="month-label" style="font-size: 15px; font-weight: 600; margin-bottom: 12px;">{{monthQuestion}}</div>
+<div role="group" aria-labelledby="month-label" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px;">
+<sc-for list="{{monthGrid}}" as="m" hint-placeholder-count="12"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="{{m.style}}">{{m.label}}</button></sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{isLeave}}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 16px; background: {{t.fill}}; border-radius: 14px;">
+<span style="font-size: 15px; font-weight: 500;">Holiday already taken this year</span>
+<span style="display: flex; align-items: center; gap: 6px;"><input type="text" inputmode="decimal" value="{{takenVal}}" onChange="{{setTaken}}" placeholder="0" style="width: 70px; min-height: 44px; border: 0; background: transparent; font: inherit; font-size: 16px; color: {{t.ink}}; text-align: right;"><span style="font-size: 15px; color: {{t.sub}};">{{takenUnit}}</span></span>
+</label>
+</sc-if>
+<div>
+<div id="bank-label" style="font-size: 15px; font-weight: 600; margin-bottom: 12px;">Bank holidays</div>
+<div role="group" aria-labelledby="bank-label" style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: {{t.seg}}; border-radius: 13px; padding: 3px;">
+<div aria-hidden="true" style="{{bankThumb}}"></div>
+<sc-for list="{{bankOpts}}" as="b" hint-placeholder-count="2"><button type="button" onClick="{{b.pick}}" aria-pressed="{{b.on}}" style="{{b.style}}">{{b.label}}</button></sc-for>
+</div>
+<div style="font-size: 13px; color: {{t.sub}}; margin-top: 10px;">{{periodHint}} <a href="#" style="color: {{t.link}};">Change leave year</a></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{irregular}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px;">
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 16px; background: {{t.fill}}; border-radius: 14px;">
+<span style="font-size: 15px; font-weight: 500;">Hours worked this pay period</span>
+<span style="display: flex; align-items: center; gap: 6px;"><input type="text" inputmode="decimal" value="{{irrVal}}" onChange="{{setIrr}}" placeholder="e.g. 33" style="width: 80px; min-height: 44px; border: 0; background: transparent; font: inherit; font-size: 16px; color: {{t.ink}}; text-align: right;"><span style="font-size: 15px; color: {{t.sub}};">hrs</span></span>
+</label>
+<div style="font-size: 14px; line-height: 1.55; color: {{t.sub}};">For irregular-hours and part-year workers in leave years starting from 1 April 2024. Holiday builds up at 12.07% of the hours worked each pay period.</div>
+</div>
+</sc-if>
+</div>
+
+<div aria-live="polite" style="flex: 1 1 340px; background: {{t.panel}}; color: #F5F5F7; border-radius: 22px; padding: 28px 26px; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;"><span style="font-size: 15px; font-weight: 500; color: #A1A1A6;">{{resultLabel}}</span><sc-if value="{{example}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; font-weight: 600; color: #1D1D1F; background: #FFD58A; padding: 4px 10px; border-radius: 999px;">Example</span></sc-if></div>
+<div style="display: flex; align-items: baseline; gap: 10px;"><span style="font-size: 104px; font-weight: 300; letter-spacing: -0.05em; line-height: 0.95; font-variant-numeric: tabular-nums;">{{result}}</span><span style="font-size: 24px; font-weight: 500; color: #A1A1A6;">{{unitLabel}}</span></div>
+<div style="font-size: 15px; line-height: 1.5; color: #D2D2D7;">{{summary}}</div>
+<sc-if value="{{capped}}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; font-weight: 500; color: #FFD58A;">Capped at the 28-day statutory maximum.</div></sc-if>
+<sc-if value="{{showCompare}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12);">
+<div style="display: grid; grid-template-columns: 80px minmax(0, 1fr) 48px; align-items: center; gap: 12px; font-size: 14px;"><span style="color: #D2D2D7;">Them</span><span style="height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden;"><span style="{{barThem}}"></span></span><span style="text-align: right; font-variant-numeric: tabular-nums;">{{result}}</span></div>
+<div style="display: grid; grid-template-columns: 80px minmax(0, 1fr) 48px; align-items: center; gap: 12px; font-size: 14px;"><span style="color: #A1A1A6;">Full-time</span><span style="height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden;"><span style="display: block; height: 100%; width: 100%; background: #636366; border-radius: 999px;"></span></span><span style="text-align: right; color: #A1A1A6; font-variant-numeric: tabular-nums;">{{ftStr}}</span></div>
+</div>
+</sc-if>
+<div style="font-size: 14px; line-height: 1.45; color: #5FD9C8; font-weight: 500;">{{contextLine}}</div>
+<sc-if value="{{showTaken}}" hint-placeholder-val="{{ false }}"><div style="font-size: 15px; line-height: 1.45; background: rgba(255,255,255,0.08); border-radius: 12px; padding: 12px 14px;">{{takenLine}}</div></sc-if>
+<sc-if value="{{regular}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; font-size: 14px; border-top: 1px solid rgba(255,255,255,0.12);">
+<sc-for list="{{stepsDark}}" as="s" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: {{s.border}};"><span style="color: #A1A1A6;">{{s.k}}</span><span style="font-variant-numeric: tabular-nums;">{{s.v}}</span></div></sc-for>
+</div>
+</sc-if>
+<div style="display: flex; gap: 10px; margin-top: auto; flex-wrap: wrap; padding-top: 6px;">
+<button type="button" onClick="{{copy}}" style="flex: 1 1 auto; height: 46px; padding: 0 20px; border-radius: 999px; border: 0; background: {{t.accent}}; color: {{t.onAccent}}; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;"><sc-if value="{{copied}}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"></path></svg></sc-if>{{copyLabel}}</button>
+<button type="button" style="flex: 1 1 auto; height: 46px; padding: 0 20px; border-radius: 999px; border: 0; background: rgba(255,255,255,0.12); color: #FFFFFF; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer;">Print or save PDF</button>
+</div>
+</div>
+</section>
+
+<section style="margin-top: 96px;">
+<h2 style="font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 600; margin: 0 0 12px; text-align: center;">How it's worked out.</h2>
+<p style="font-size: 19px; line-height: 1.5; color: {{t.sub}}; margin: 0 auto 36px; max-width: 700px; text-align: center;">Statutory leave is 5.6 weeks a year, capped at 28 days. Scale it by the days or hours worked each week and the share of the leave year they work.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px;">
+<div style="flex: 1 1 420px; background: {{t.surface}}; border-radius: 24px; padding: 32px;">
+<div style="font-size: 13px; font-weight: 600; color: {{t.sub}}; margin-bottom: 14px;">The formula</div>
+<div style="font-size: 30px; line-height: 1.3; letter-spacing: -0.02em; font-weight: 500;">5.6 × days per week × months worked ÷ 12</div>
+<div style="font-size: 15px; color: {{t.sub}}; margin-top: 14px; line-height: 1.5;">In hours, use hours per week instead of days. Maximum 28 days. Part-days are rounded up, never down.</div>
+</div>
+<div style="flex: 1 1 420px; background: {{t.tint}}; border-radius: 24px; padding: 32px;">
+<div style="font-size: 13px; font-weight: 600; color: {{t.tintInk}}; margin-bottom: 14px;">Worked example</div>
+<p style="font-size: 17px; line-height: 1.6; margin: 0;">Priya works 3 days a week and starts on 1 April. Her full year is 5.6 × 3 = 16.8 days. She works 9 of 12 months, so 16.8 × 9 ÷ 12 = 12.6 days.</p>
+<div style="display: flex; align-items: baseline; gap: 8px; margin-top: 16px;"><span style="font-size: 40px; font-weight: 600; letter-spacing: -0.03em; color: {{t.tintInk}};">13</span><span style="font-size: 17px; color: {{t.sub}};">days, rounded up</span></div>
+</div>
+</div>
+</section>
+
+<section style="margin-top: 96px;">
+<h2 style="font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 600; margin: 0 0 32px; text-align: center;">Common questions.</h2>
+<div style="max-width: 760px; margin: 0 auto; background: {{t.surface}}; border-radius: 22px; overflow: hidden;">
+<details open style="padding: 0 24px;">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; font-size: 17px; font-weight: 500;">Do part-time workers get bank holidays?<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{t.chev}}" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex: none; transition: transform 0.2s;"><path d="m9 6 6 6-6 6"></path></svg></summary>
+<p style="color: {{t.body}}; font-size: 16px; line-height: 1.6; margin: 0 0 20px;">Bank holidays don't have to be given as paid leave, but an employer can count them towards the 5.6 weeks. Part-time staff still get at least 5.6 weeks, which comes to fewer than 28 days – 16.8 days for 3 days a week.</p>
+</details>
+<details style="padding: 0 24px; border-top: 1px solid {{t.hair}};">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; font-size: 17px; font-weight: 500;">Can I round part days up or down?<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{t.chev}}" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex: none; transition: transform 0.2s;"><path d="m9 6 6 6-6 6"></path></svg></summary>
+<p style="color: {{t.body}}; font-size: 16px; line-height: 1.6; margin: 0 0 20px;">Up, never down – rounding down would give less than the legal minimum. We round up to the nearest half day (or half hour), as GOV.UK's own worked example does: 2.33 days becomes 2.5.</p>
+</details>
+<details style="padding: 0 24px; border-top: 1px solid {{t.hair}};">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; font-size: 17px; font-weight: 500;">What if someone leaves part-way through the year?<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{t.chev}}" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex: none; transition: transform 0.2s;"><path d="m9 6 6 6-6 6"></path></svg></summary>
+<p style="color: {{t.body}}; font-size: 16px; line-height: 1.6; margin: 0 0 20px;">Choose Leaving, pick the month they leave and add the holiday they've already taken. We show what's left to take or be paid for, or how much they've taken over.</p>
+</details>
+<details style="padding: 0 24px; border-top: 1px solid {{t.hair}};">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; font-size: 17px; font-weight: 500;">What about irregular hours or zero-hours staff?<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{t.chev}}" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex: none; transition: transform 0.2s;"><path d="m9 6 6 6-6 6"></path></svg></summary>
+<p style="color: {{t.body}}; font-size: 16px; line-height: 1.6; margin: 0 0 20px;">Choose Irregular hours above. For leave years starting from 1 April 2024, holiday for irregular-hours and part-year workers builds up at 12.07% of the hours they work in each pay period.</p>
+</details>
+</div>
+</section>
+
+<section style="margin-top: 96px; display: flex; flex-wrap: wrap; gap: 16px;">
+<div style="flex: 1 1 380px; background: {{t.surface}}; border-radius: 24px; padding: 28px 28px 24px;">
+<div style="font-size: 19px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 14px;">Sources</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5;">
+<a href="https://www.gov.uk/holiday-entitlement-rights/entitlement" style="color: {{t.link}};">GOV.UK – Holiday entitlement</a>
+<a href="https://www.gov.uk/holiday-entitlement-rights/calculate-leave-entitlement" style="color: {{t.link}};">GOV.UK – Calculate leave entitlement</a>
+</div>
+<div style="margin-top: 18px; font-size: 13px; color: {{t.sub}}; line-height: 1.6;">Checked 13 Dec 2026 and tested with GOV.UK's own examples. <a href="#" style="color: {{t.link}};">Report an error</a></div>
+</div>
+<div style="flex: 1 1 380px; background: {{t.surface}}; border-radius: 24px; padding: 28px 28px 16px;">
+<div style="font-size: 19px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px;">Related calculators</div>
+<sc-for list="{{related}}" as="r" hint-placeholder-count="4">
+<a href="#" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: {{r.border}}; text-decoration: none; color: {{t.ink}}; font-size: 15px;">{{r.name}}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{t.chev}}" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a>
+</sc-for>
+</div>
+</section>
+</main>
+
+<footer style="border-top: 1px solid {{t.footLine}};">
+<div style="max-width: 1080px; margin: 0 auto; padding: 28px 24px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 12px; line-height: 1.6; color: {{t.sub}};">
+<div>StaffCalculator · Free UK calculators for holiday, pay, sick pay and working time. Guidance only – not legal advice.</div>
+<nav aria-label="Footer" style="display: flex; gap: 20px; flex-wrap: wrap;"><a href="#" style="color: {{t.body}}; text-decoration: none;">How we check figures</a><a href="#" style="color: {{t.body}}; text-decoration: none;">Privacy</a><a href="#" style="color: {{t.body}}; text-decoration: none;">Contact</a></nav>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2750}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { dark: null, touched: false, pattern: 'regular', unit: 'days', days: 3, hours: '', period: 'join', month: '3', bankOnTop: false, taken: '', irr: '', copied: false }; }
+  set(patch) { this.setState(Object.assign({ touched: true }, patch)); }
+  renderVals() {
+    const L = { bg:'#F5F5F7', surface:'#FFFFFF', ink:'#1D1D1F', sub:'#6E6E73', body:'#424245', fill:'#F2F2F4', seg:'#E9E9EC', thumb:'#FFFFFF', hair:'#E3E3E8', header:'rgba(251,251,253,0.8)', headerLine:'rgba(0,0,0,0.08)', accent:'#0B7A6F', onAccent:'#FFFFFF', link:'#0B7A6F', chev:'#86868B', panel:'#1D1D1F', shadow:'0 2px 4px rgba(0,0,0,0.02), 0 16px 40px rgba(0,0,0,0.06)', tint:'#E5F3F1', tintInk:'#0B5E55', thumbShadow:'0 1px 3px rgba(0,0,0,0.12), 0 1px 1px rgba(0,0,0,0.04)', footLine:'#D2D2D7' };
+    const D = { bg:'#000000', surface:'#1C1C1E', ink:'#F5F5F7', sub:'#A1A1A6', body:'#D2D2D7', fill:'#2C2C2E', seg:'#2C2C2E', thumb:'#636366', hair:'#38383A', header:'rgba(22,22,23,0.8)', headerLine:'rgba(255,255,255,0.1)', accent:'#2CC4B0', onAccent:'#00201C', link:'#4FD6C3', chev:'#8E8E93', panel:'#2C2C2E', shadow:'none', tint:'#0E2B28', tintInk:'#7FE3D4', thumbShadow:'0 1px 3px rgba(0,0,0,0.4)', footLine:'#38383A' };
+    const st = this.state;
+    const dark = st.dark === null ? !!this.props.dark : st.dark;
+    const t = dark ? D : L;
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const segBtn = (on, size) => 'position: relative; z-index: 1; height: 44px; border: 0; background: transparent; font: inherit; font-size: ' + size + 'px; font-weight: ' + (on ? 600 : 400) + '; color: ' + (on ? t.ink : t.sub) + '; cursor: pointer; transition: color 0.2s;';
+    const thumb = (count, idx, inset, radius) => 'position: absolute; top: ' + inset + 'px; bottom: ' + inset + 'px; left: ' + inset + 'px; width: calc((100% - ' + (inset * 2) + 'px) / ' + count + '); border-radius: ' + radius + 'px; background: ' + t.thumb + '; box-shadow: ' + t.thumbShadow + '; transition: transform 0.3s cubic-bezier(0.3, 0.7, 0.2, 1); transform: translateX(' + (idx * 100) + '%);';
+    const opts = (list, cur, key, size) => list.map(([label, v]) => ({ label, on: v === cur ? 'true' : 'false', style: segBtn(v === cur, size), pick: () => this.set({ [key]: v }) }));
+    const half = (x) => Math.ceil(x * 2 - 1e-9) / 2;
+    const fmt = (x) => { const r = Math.round(x * 100) / 100; const w = Math.floor(r); const f = Math.round((r - w) * 100) / 100; if (f === 0) return String(w); if (f === 0.5) return (w > 0 ? String(w) : '') + '½'; return String(r); };
+    const plural = (n, base) => base + (n === 1 || (base === 'day' && n < 1) ? '' : 's');
+    const num = (s) => { const n = parseFloat(String(s).replace(',', '.')); return isFinite(n) && n > 0 ? n : null; };
+
+    const regular = st.pattern === 'regular';
+    const d = st.days, hoursMode = st.unit === 'hours';
+    const mIdx = st.month === '' ? null : parseInt(st.month, 10);
+    let frac = 1, monthsCount = 12;
+    if (st.period === 'join' && mIdx !== null) { monthsCount = 12 - mIdx; }
+    if (st.period === 'leave' && mIdx !== null) { monthsCount = mIdx + 1; }
+    frac = monthsCount / 12;
+    const needMonth = st.period !== 'full';
+    const weeks = Math.min(5.6, 28 / d);
+    const capped = regular && 5.6 * d > 28;
+    let result = '–', unitLabel = hoursMode && regular ? 'hours' : 'days', summary = '', contextLine = '', prompt = null, res = null, steps = [];
+    if (!regular) {
+      unitLabel = 'hours';
+      const ih = num(st.irr);
+      if (ih === null) { prompt = 'Enter the hours they worked this pay period.'; }
+      else {
+        res = Math.round(ih * 0.1207 * 100) / 100;
+        result = String(res);
+        summary = '12.07% of ' + ih + ' hours worked this pay period.';
+        contextLine = 'Add this to their running holiday balance.';
+      }
+    } else if (needMonth && mIdx === null) {
+      prompt = st.period === 'join' ? 'Choose the month they start.' : 'Choose the month they leave.';
+    } else if (hoursMode && num(st.hours) === null) {
+      prompt = 'Enter the hours they work each week.';
+    } else {
+      const periodText = st.period === 'full' ? 'for a full leave year' : st.period === 'join' ? 'from 1 ' + months[mIdx] + ' to the end of December' : 'from January to the end of ' + months[mIdx];
+      if (hoursMode) {
+        const h = num(st.hours);
+        const raw = weeks * h * frac;
+        res = half(raw);
+        steps = [['Full-year entitlement', (Math.round(weeks * h * 10) / 10) + ' hours'], ['Months in leave year', monthsCount + ' of 12'], ['Before rounding', (Math.round(raw * 100) / 100) + ' hours'], ['Rounded', 'Up to nearest ½ hour']];
+        summary = h + ' hours a week over ' + d + ' day' + (d > 1 ? 's' : '') + ', ' + periodText + '.';
+      } else {
+        const full = Math.min(5.6 * d, 28);
+        const raw = full * frac;
+        res = half(raw);
+        steps = [['Full-year entitlement', (Math.round(full * 10) / 10) + ' days'], ['Months in leave year', monthsCount + ' of 12'], ['Before rounding', (Math.round(raw * 100) / 100) + ' days'], ['Rounded', 'Up to nearest ½ day']];
+        summary = d + ' day' + (d > 1 ? 's' : '') + ' a week, ' + periodText + '.';
+      }
+      result = fmt(res);
+      const wk = Math.round(weeks * frac * 10) / 10;
+      contextLine = 'That’s ' + wk + ' weeks of their normal working week.';
+    }
+    if (prompt) { summary = prompt; contextLine = ''; }
+    const baseUnit = unitLabel === 'hours' ? 'hour' : 'day';
+    unitLabel = res === null ? '' : plural(res, baseUnit);
+    const ft = half(28 * frac);
+    const showCompare = regular && !hoursMode && res !== null;
+    const takenN = num(st.taken);
+    let takenLine = '';
+    const showTaken = regular && st.period === 'leave' && res !== null && takenN !== null;
+    if (showTaken) {
+      const left = Math.round((res - takenN) * 100) / 100;
+      takenLine = left >= 0 ? fmt(left) + ' ' + unitLabel + ' still to take or be paid for.' : 'They’ve taken ' + fmt(-left) + ' ' + unitLabel + ' more than they’ve built up.';
+    }
+    const example = !st.touched;
+    return {
+      t, dark, light: !dark, darkOn: dark ? 'true' : 'false',
+      toggleDark: () => this.setState({ dark: !dark }),
+      example, regular, irregular: !regular, hoursMode: regular && hoursMode, needMonth: regular && needMonth, isLeave: regular && st.period === 'leave',
+      resultLabel: regular ? 'Holiday entitlement' : 'Holiday built up',
+      result, unitLabel, summary, takenUnit: hoursMode ? 'hours' : 'days', contextLine, capped, showCompare, showTaken, takenLine,
+      ftStr: fmt(ft),
+      barThem: 'display: block; height: 100%; border-radius: 999px; background: #5FD9C8; transition: width 0.4s cubic-bezier(0.3, 0.7, 0.2, 1); width: ' + (res !== null && ft > 0 ? Math.min(100, Math.round(res / ft * 100)) : 0) + '%;',
+      patternThumb: thumb(2, regular ? 0 : 1, 3, 10),
+      patternOpts: opts([['Regular hours', 'regular'], ['Irregular hours', 'irregular']], st.pattern, 'pattern', 15),
+      daysThumb: thumb(6, d - 1, 3, 10),
+      dayOpts: [1,2,3,4,5,6].map(n => ({ label: n, on: n === d ? 'true' : 'false', style: segBtn(n === d, 16), pick: () => this.set({ days: n }) })),
+      unitThumb: thumb(2, hoursMode ? 1 : 0, 3, 10),
+      unitOpts: opts([['Days', 'days'], ['Hours', 'hours']], st.unit, 'unit', 15),
+      periodThumb: thumb(3, ['full','join','leave'].indexOf(st.period), 3, 10),
+      periodOpts: opts([['Full year', 'full'], ['Joining', 'join'], ['Leaving', 'leave']], st.period, 'period', 15),
+      bankThumb: thumb(2, st.bankOnTop ? 1 : 0, 2, 9),
+      bankOpts: opts([['Included', false], ['On top', true]], st.bankOnTop, 'bankOnTop', 14),
+      monthLabel: st.period === 'join' ? 'Start month' : 'Leaving at end of',
+      monthVal: st.month,
+      monthOpts: months.map((label, i) => ({ label, v: String(i) })),
+      monthQuestion: st.period === 'join' ? 'Which month do they start? (on the 1st)' : 'Which month do they leave? (at the end)',
+      monthGrid: months.map((label, i) => { const on = String(i) === st.month; return { label: label.slice(0, 3), on: on ? 'true' : 'false', pick: () => this.set({ month: String(i) }), style: 'height: 44px; border: 0; border-radius: 12px; background: ' + (on ? t.accent : t.fill) + '; color: ' + (on ? t.onAccent : t.ink) + '; font: inherit; font-size: 15px; font-weight: ' + (on ? 600 : 400) + '; cursor: pointer; transition: background 0.2s, color 0.2s;' }; }),
+      stepsDark: steps.map(([k, v], i) => ({ k, v, border: i === 0 ? '0' : '1px solid rgba(255,255,255,0.12)' })),
+      related: ['Holiday entitlement','Holiday pay','Irregular hours (12.07%)','Working days'].map((name, i) => ({ name, border: i === 0 ? '0' : '1px solid ' + t.hair })),
+      pickMonth: (e) => this.set({ month: e.target.value }),
+      hoursVal: st.hours, setHours: (e) => this.set({ hours: e.target.value }),
+      takenVal: st.taken, setTaken: (e) => this.set({ taken: e.target.value }),
+      irrVal: st.irr, setIrr: (e) => this.set({ irr: e.target.value }),
+      periodHint: (st.bankOnTop ? 'Plus any bank holidays the contract gives on top. ' : 'Bank holidays come out of this total. ') + 'Leave year: Jan–Dec.',
+      steps: steps.map(([k, v], i) => ({ k, v, border: i === 0 ? '0' : '1px solid ' + t.hair })),
+      copied: !!st.copied,
+      copyLabel: st.copied ? 'Copied' : 'Copy result',
+      copy: () => { this.setState({ copied: true }); clearTimeout(this._ct); this._ct = setTimeout(() => this.setState({ copied: false }), 1800); }
+    };
+  }
+}
+</script>
+</body>
+</html>

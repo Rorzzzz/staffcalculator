@@ -1,0 +1,32 @@
+---
+// Embed a calculator: code generator for /embed/<slug> pages.
+import ResourcePage from '../components/site/ResourcePage.astro';
+import Builder from '../components/templates/EmbedBuilder.jsx';
+import { CALCULATORS, SITE } from '../data/calculators.js';
+const calcs = CALCULATORS.map((c) => ({ slug: c.slug, name: c.name, height: 900 }));
+---
+<ResourcePage slug="embed-a-calculator" checkedLine={false}>
+  <section class="tpl-card" aria-label="Embed code generator">
+    <Builder client:visible calcs={calcs} site={SITE.url} />
+  </section>
+
+  <section class="section prose">
+    <h2>How do you embed a calculator on your website?</h2>
+    <p class="answer">Pick a calculator above, copy the code, and paste it into your page’s HTML where you want the calculator to appear.</p>
+    <ul>
+      <li><strong>WordPress:</strong> add a “Custom HTML” block and paste the code in.</li>
+      <li><strong>Wix, Squarespace and most site builders:</strong> use their “Embed code” or “Code” block.</li>
+      <li><strong>Intranets such as SharePoint:</strong> use the Embed web part. Some intranets strip scripts – the calculator still works, but may need scrolling inside a fixed-height box. Change <code>height="900"</code> in the code if so.</li>
+    </ul>
+    <p>The small script in the code resizes the box to fit the calculator as answers change, so there’s no inner scroll bar. The calculator uses the same figures as this site, so it updates itself when rates change each April.</p>
+
+    <h2>What do you get, and what are the conditions?</h2>
+    <ul>
+      <li><strong>Free, with no sign-up and no ads.</strong> The embedded calculator has no tracking scripts or cookies, and nothing your visitors type is sent anywhere – the maths runs in their browser.</li>
+      <li><strong>Keep the link below the calculator.</strong> It credits StaffCalculator and lets visitors check the rules and sources on the full page. That’s the only condition.</li>
+      <li><strong>Colours:</strong> “Match visitor” follows each visitor’s light or dark setting; or fix it to light or dark to suit your site.</li>
+      <li><strong>Guidance only.</strong> Like the full site, the calculators give guidance, not legal advice, and say so.</li>
+    </ul>
+    <p>Prefer a link? Every calculator page has a “Copy link code” button, and the <a href="/employment-rates">UK employment rates</a> page is made for linking from handbooks and payroll notes.</p>
+  </section>
+</ResourcePage>

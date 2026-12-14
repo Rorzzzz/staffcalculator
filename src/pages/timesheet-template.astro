@@ -1,0 +1,72 @@
+---
+// Free weekly timesheet template: printable sheet + CSV with formulas (timesheet-template.csv).
+// Record rules: GOV.UK minimum wage records (6 years) and Working Time Regulations 1998 reg 9 (2 years). Checked 14 Dec 2026.
+import ResourcePage from '../components/site/ResourcePage.astro';
+import { SRC, WORKING_TIME as W } from '../data/rates.js';
+const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+---
+<ResourcePage slug="timesheet-template">
+  <section class="tpl-card" aria-label="Timesheet template">
+    <div class="tpl">
+      <div class="tpl-controls calc-inputs">
+        <p class="tpl-lead">Two versions, both free:</p>
+        <ul class="tpl-list">
+          <li><strong>Spreadsheet (CSV)</strong> – opens in Excel, Google Sheets or Numbers. Type start and finish times like 09:00 and the hours, total and overtime add up for you, including shifts past midnight.</li>
+          <li><strong>Printable</strong> – the blank sheet shown here, for staff who fill it in by hand.</li>
+        </ul>
+        <div class="tpl-buttons">
+          <a class="btn btn-accent" href="/timesheet-template.csv" download="timesheet-template.csv">Download for Excel (CSV)</a>
+          <button type="button" class="btn tpl-btn-2" id="tpl-print">Print or save as PDF</button>
+        </div>
+        <p class="hint">Already have the times? The <a href="/timesheet-calculator">timesheet calculator</a> adds up a week online.</p>
+      </div>
+      <article class="tpl-sheet" aria-label="Printable timesheet preview">
+        <h2 class="tpl-title">Weekly timesheet</h2>
+        <div class="tpl-line"><span class="tpl-k">Name</span><span class="tpl-v">&nbsp;</span></div>
+        <div class="tpl-line"><span class="tpl-k">Week starting</span><span class="tpl-v">&nbsp;</span></div>
+        <div class="tpl-line"><span class="tpl-k">Contracted hours a week</span><span class="tpl-v">&nbsp;</span></div>
+        <table class="ts-print">
+          <thead><tr><th>Day</th><th>Date</th><th>Start</th><th>Finish</th><th>Unpaid break</th><th>Hours</th></tr></thead>
+          <tbody>{days.map((d) => <tr><td>{d}</td><td></td><td></td><td></td><td></td><td></td></tr>)}</tbody>
+          <tfoot>
+            <tr><th colspan="5">Total hours</th><td></td></tr>
+            <tr><th colspan="5">Overtime (over contracted hours)</th><td></td></tr>
+          </tfoot>
+        </table>
+        <div class="tpl-line"><span class="tpl-k">Employee signature and date</span><span class="tpl-v">&nbsp;</span></div>
+        <div class="tpl-line"><span class="tpl-k">Manager signature and date</span><span class="tpl-v">&nbsp;</span></div>
+        <p class="tpl-foot">Free template from staffcalculator.co.uk/timesheet-template · Keep for at least 6 years.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section prose">
+    <h2>How long do employers have to keep timesheets?</h2>
+    <p class="answer">Keep timesheets for at least 6 years: they’re part of the records that prove you paid the minimum wage.</p>
+    <ul>
+      <li><strong>Minimum wage: 6 years.</strong> Employers must keep records of total pay and total hours worked, including absences and overtime, and be able to show any single pay period in one document (<a href={SRC.nmwRecords.url} rel="noopener">GOV.UK</a>). The 6 years run from the end of the pay period after the one the record covers. Not keeping them is an offence, and HMRC can ask to see them at any time.</li>
+      <li><strong>Working time: 2 years.</strong> Records must show whether the {W.weeklyMax}-hour average, night work limits and young workers’ limits were kept to (<a href="https://www.legislation.gov.uk/uksi/1998/1833/regulation/9" rel="noopener">Working Time Regulations, regulation 9</a>). Daily hours don’t have to be recorded if compliance can be shown another way, but for hourly-paid staff a timesheet is the simplest proof.</li>
+      <li><strong>Holiday: 6 years.</strong> Since 6 April 2026, records of leave taken and holiday pay must be kept for 6 years too – a timesheet that marks holiday days covers this (<a href={SRC.holidayEntitlementRights.url} rel="noopener">GOV.UK</a>).</li>
+    </ul>
+    <p>Paper or computer records are both fine. Scanning signed sheets is enough, as long as you can find any one week quickly.</p>
+
+    <h2>What counts as hours worked on a timesheet?</h2>
+    <p>Record the time actually worked, not the rota. Under the working time rules (<a href={SRC.maxHours.url} rel="noopener">GOV.UK</a>):</p>
+    <ul>
+      <li><strong>Counts:</strong> job-related training, travel that’s part of the job (for example between customers), working lunches, paid overtime, unpaid overtime the employer asks for, and on-call time at the workplace.</li>
+      <li><strong>Doesn’t count:</strong> breaks when no work is done, on-call time away from the workplace, the normal commute, and unpaid overtime someone volunteers for.</li>
+    </ul>
+    <p>Write the break actually taken. If someone works through an unpaid break, taking it off their hours underpays them – and anyone working more than {W.breakAfterHours} hours is entitled to a {W.breakMins}-minute break in the first place.</p>
+
+    <h2>How do you fill in this timesheet?</h2>
+    <ul>
+      <li><strong>Use the 24-hour clock</strong> (09:00, 17:30) so there’s no mix-up over am and pm. A finish time earlier than the start, like 22:00 to 06:00, counts as a night shift past midnight.</li>
+      <li><strong>Breaks in minutes.</strong> A 30-minute unpaid lunch is “30”. Paid breaks stay in the hours, so don’t enter them.</li>
+      <li><strong>Overtime</strong> is anything over the contracted weekly hours. Whether it’s paid at a higher rate depends on the contract – the <a href="/overtime-calculator">overtime calculator</a> works out the pay.</li>
+      <li><strong>Sign it off weekly.</strong> A timesheet signed by both sides at the time is much stronger evidence in a pay dispute than one filled in later.</li>
+    </ul>
+  </section>
+  <script>
+    document.getElementById('tpl-print')?.addEventListener('click', () => window.print());
+  </script>
+</ResourcePage>

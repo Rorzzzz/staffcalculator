@@ -1,0 +1,145 @@
+---
+// Calculator page template (v2 design): hero → calculator island (slot) → how it's worked out →
+// rules → situation guide → FAQs → sources + related. Headings come from the content files
+// (search-style wording, owner request 14 Dec 2026). Everything comes from the registry + content files.
+import Base from '../../layouts/Base.astro';
+import { calcBySlug, catById, heading, pageTitle, taxYearLabel, SITE } from '../../data/calculators.js';
+import { SRC, CHECKED, CHECKED_ISO } from '../../data/rates.js';
+import { CONTENT } from '../../content/index.js';
+import { blocks, inline, plain } from '../../lib/md.js';
+
+const { slug } = Astro.props;
+const c = calcBySlug(slug);
+if (!c) throw new Error('No calculator ' + slug);
+const cat = catById(c.cat);
+const k = CONTENT[slug];
+if (!k) throw new Error('No content for ' + slug);
+const sources = c.sources.map((s) => SRC[s]).filter(Boolean);
+const related = c.related.map((r) => calcBySlug(r)).filter(Boolean);
+const chev = '<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>';
+
+const pageUrl = SITE.url + '/' + slug;
+const name = heading(c).replace(/\.$/, '');
+const linkHtml = `<a href="${pageUrl}">${name} – StaffCalculator</a>`;
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': pageUrl, url: pageUrl, name: pageTitle(c), description: c.meta,
+    inLanguage: 'en-GB', dateModified: CHECKED_ISO, isPartOf: { '@type': 'WebSite', name: 'StaffCalculator', url: SITE.url + '/' } },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name, url: pageUrl, description: c.meta,
+    applicationCategory: 'BusinessApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+    { '@type': 'ListItem', position: 2, name: cat.name, item: SITE.url + '/' + cat.slug },
+    { '@type': 'ListItem', position: 3, name, item: pageUrl },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: k.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })) },
+];
+---
+<Base title={pageTitle(c)} description={c.meta} navCat={c.cat} jsonLd={jsonLd}>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <a class="eyebrow" href={'/' + cat.slug}>{cat.name}</a>
+      <h1>{heading(c)}</h1>
+      <p class="hero-sub">{c.sub}</p>
+      <div class="checked">Updated for {taxYearLabel()} · Checked against <a href={sources[0].url}>GOV.UK</a> on {CHECKED}</div>
+    </section>
+
+    <slot />
+
+    {k.formula && (
+      <section class="section">
+        <h2>{k.howTitle || 'How it’s worked out.'}</h2>
+        {k.answer && <p class="answer" set:html={inline(k.answer)} />}
+        <p class="lead" set:html={inline(k.lead)} />
+        <div class="cards">
+          <div class="card">
+            <div class="card-k">The formula</div>
+            <div class="formula">{k.formula.expr}</div>
+            <div class="card-note" set:html={inline(k.formula.note)} />
+          </div>
+          {k.example && (
+            <div class="card tint">
+              <div class="card-k">Worked example</div>
+              <p set:html={inline(k.example.text)} />
+              <div class="ex-answer"><b>{k.example.value}</b><span>{k.example.unit}</span></div>
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    <section class="section">
+      <h2>{k.rulesTitle}</h2>
+      {!k.formula && k.answer && <p class="answer" set:html={inline(k.answer)} />}
+      {!k.formula && <p class="lead" set:html={inline(k.lead)} />}
+      <div class="prose">
+        {k.sections.map((s) => (<>
+          <h3>{s.h}</h3>
+          <Fragment set:html={blocks(s.body)} />
+        </>))}
+      </div>
+    </section>
+
+    {k.guide && k.guide.length > 0 && (
+      <section class="section">
+        <h2>{k.guideTitle}</h2>
+        <div class="prose">
+          {k.guide.map((s) => (<>
+            <h3>{s.h}</h3>
+            <Fragment set:html={blocks(s.body)} />
+          </>))}
+        </div>
+      </section>
+    )}
+
+    {(k.extra || []).map((x) => (
+      <section class="section">
+        <h2>{x.title}</h2>
+        <div class="prose">
+          {x.items.map((s) => (<>
+            <h3>{s.h}</h3>
+            <Fragment set:html={blocks(s.body)} />
+          </>))}
+        </div>
+      </section>
+    ))}
+
+    <section class="section">
+      <h2>{k.faqTitle || 'Common questions.'}</h2>
+      <div class="faq">
+        {k.faqs.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.q}<Fragment set:html={chev} /></summary>
+            <p set:html={inline(f.a)} />
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="duo">
+      <div class="box">
+        <h2 class="box-title">Sources</h2>
+        <ul class="src-list">
+          {sources.map((s) => <li><a href={s.url} rel="noopener">GOV.UK – {s.name}</a></li>)}
+        </ul>
+        <div class="small-note">Checked <time datetime={CHECKED_ISO}>{CHECKED}</time> and tested with GOV.UK’s own examples. <a href={'/contact?about=' + slug}>Report an error</a></div>
+        <div class="link-this">
+          <span>Link to this calculator from your intranet, handbook or website:</span>
+          <button type="button" class="link-copy" data-link={linkHtml}>Copy link code</button>
+        </div>
+      </div>
+      <nav class="box" aria-label="Related calculators">
+        <h2 class="box-title" style="margin-bottom:6px">Related calculators</h2>
+        {related.map((r) => <a class="list-link" href={'/' + r.slug}>{r.name}<Fragment set:html={chev} /></a>)}
+      </nav>
+    </section>
+
+    <p class="disclaimer">Guidance only – not legal advice. Figures are statutory minimums for {taxYearLabel()}; contracts can give more. Check GOV.UK or Acas for your situation.</p>
+  </main>
+  <script>
+    // "Copy link code": copies a plain HTML link to this page (no tracking, no widget script).
+    document.querySelectorAll('.link-copy').forEach((b) => b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.link); b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy link code'; }, 1800); } catch (e) { b.textContent = 'Copy failed'; }
+    }));
+  </script>
+</Base>

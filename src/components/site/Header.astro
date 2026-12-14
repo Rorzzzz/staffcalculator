@@ -1,0 +1,63 @@
+---
+import Search from './Search.jsx';
+import { CATEGORIES } from '../../data/calculators.js';
+import { searchItems } from '../../lib/searchItems.js';
+const { navCat } = Astro.props;
+---
+<header class="site-header">
+  <div class="wrap">
+    <a href="/" class="logo" aria-label="StaffCalculator home">
+      <span class="logo-mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"></rect><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"></path></svg></span>
+      <span>StaffCalculator</span>
+    </a>
+    <nav class="nav" aria-label="Calculator categories">
+      {CATEGORIES.map((c) => <a href={'/' + c.slug} class={navCat === c.id ? 'on' : undefined} aria-current={navCat === c.id ? 'page' : undefined}>{c.name}</a>)}
+    </nav>
+    <span class="head-tools">
+      <button type="button" class="icon-btn" id="search-open" aria-label="Search calculators" aria-haspopup="dialog">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      </button>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
+        <svg class="theme-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+        <svg class="theme-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+      </button>
+      <details class="menu">
+        <summary class="icon-btn" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16"></path></svg>
+        </summary>
+        <nav class="menu-panel" aria-label="Menu">
+          <a href="/">Home</a>
+          {CATEGORIES.map((c) => <a href={'/' + c.slug}>{c.name}<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a>)}
+          <a href="/resources">Free resources<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a>
+          <a href="/how-we-check-figures">How we check figures</a>
+        </nav>
+      </details>
+    </span>
+  </div>
+</header>
+<dialog class="search-dialog" id="search-dialog" aria-label="Search calculators">
+  <Search client:idle items={searchItems} variant="dialog" />
+</dialog>
+<script>
+  const root = document.documentElement;
+  const btn = document.getElementById('theme-toggle');
+  const sync = () => btn?.setAttribute('aria-pressed', root.dataset.theme === 'dark' ? 'true' : 'false');
+  sync();
+  btn?.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    sync();
+  });
+  const dlg = document.getElementById('search-dialog') as HTMLDialogElement | null;
+  const open = () => { if (!dlg) return; dlg.showModal(); dlg.dispatchEvent(new Event('sc-open')); };
+  document.getElementById('search-open')?.addEventListener('click', open);
+  dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  document.addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(t.tagName)) { e.preventDefault(); open(); }
+  });
+  // Close the mobile menu when clicking elsewhere.
+  document.addEventListener('click', (e) => {
+    document.querySelectorAll('details.menu[open]').forEach((d) => { if (!d.contains(e.target as Node)) d.removeAttribute('open'); });
+  });
+</script>

@@ -1,0 +1,54 @@
+---
+// UK employment rates 2026/27 and 2027/28 – built from src/data/rates.js via src/lib/ratesTable.js.
+// TO DO (April 2027): move the columns on a year (2027/28 and 2028/29).
+import ResourcePage from '../components/site/ResourcePage.astro';
+import { ratesTable, RATES_YEARS } from '../lib/ratesTable.js';
+import { SRC, rateOn } from '../data/rates.js';
+import { SITE } from '../data/calculators.js';
+const groups = ratesTable();
+const A = { ssp: rateOn('ssp', '2026-12-14').weekly, sp: rateOn('statutoryPay', '2026-12-14').standard, nlw: rateOn('nmw', '2026-12-14').bands['21+'] };
+const B = { ssp: rateOn('ssp', '2027-04-06').weekly, sp: rateOn('statutoryPay', '2027-04-06').standard, nlw: rateOn('nmw', '2027-04-01').bands['21+'] };
+const p = (x) => '£' + x.toFixed(2);
+const pageUrl = SITE.url + '/employment-rates';
+const linkHtml = `<a href="${pageUrl}">UK employment rates ${RATES_YEARS.now} and ${RATES_YEARS.next} – StaffCalculator</a>`;
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'Dataset', name: `UK employment rates ${RATES_YEARS.now} and ${RATES_YEARS.next}`,
+  description: 'Statutory sick pay, maternity, paternity, adoption and shared parental pay, Maternity Allowance, minimum wage, redundancy, holiday and working time limits for the UK, with GOV.UK sources.',
+  url: pageUrl, inLanguage: 'en-GB', isAccessibleForFree: true,
+  creator: { '@type': 'Organization', name: 'StaffCalculator', url: SITE.url },
+  distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: SITE.url + '/employment-rates.csv' }],
+}];
+---
+<ResourcePage slug="employment-rates" jsonLd={jsonLd}>
+  <section class="prose rates-page">
+    <p class="answer">The main {RATES_YEARS.now} rates: SSP {p(A.ssp)} a week, maternity, paternity and shared parental pay {p(A.sp)}, and the National Living Wage {p(A.nlw)} an hour. From April 2027 they rise to {p(B.ssp)}, {p(B.sp)} (both proposed) and {p(B.nlw)}.</p>
+    <p>“Proposed” rates come from the government’s <a href={SRC.benefitRates2728.url} rel="noopener">proposed benefit and pension rates for 2027 to 2028</a> (published 11 November 2026). They’re due to be confirmed by Parliament before April; we’ll update this page when they are. Every calculator on this site switches to the new rates on the day they start.</p>
+    <nav class="rates-toc" aria-label="On this page">
+      {groups.map((g) => <a href={'#' + g.id}>{g.title}</a>)}
+    </nav>
+    {groups.map((g) => (
+      <>
+        <h2 id={g.id} class="rates-h">{g.title}</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Rate</th><th scope="col">{RATES_YEARS.now}</th><th scope="col">{RATES_YEARS.next}</th></tr></thead>
+            <tbody>
+              {g.rows.map((r) => (
+                <tr><th scope="row">{r.label}</th><td>{r.now}</td><td>{r.next.text}{r.next.proposed && <span class="tag">proposed</span>}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="rates-note">{g.note} <a href={g.src.url} rel="noopener">GOV.UK – {g.src.name}</a> · <a href={g.calc}>Calculator</a></p>
+      </>
+    ))}
+    <h2 class="rates-h">Download or link to these rates</h2>
+    <p>Download every figure as a <a href="/employment-rates.csv" download>CSV file for Excel or Google Sheets</a>. Or link to this page from your handbook, intranet or payroll notes – it’s updated each April.</p>
+    <p><button type="button" class="link-copy" data-link={linkHtml}>Copy link code</button></p>
+  </section>
+  <script>
+    document.querySelectorAll('.link-copy').forEach((b) => b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.link); b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy link code'; }, 1800); } catch (e) { b.textContent = 'Copy failed'; }
+    }));
+  </script>
+</ResourcePage>

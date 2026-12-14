@@ -1,0 +1,58 @@
+---
+// Leave year end checklist. Every rule from GOV.UK holiday-entitlement-rights (checked 14 Dec 2026)
+// and our bank holiday data (src/data/bankHolidays.js).
+import ResourcePage from '../components/site/ResourcePage.astro';
+import { SRC } from '../data/rates.js';
+import { BANK_HOLIDAYS } from '../data/bankHolidays.js';
+const count = (region, from, to) => (BANK_HOLIDAYS[region] || []).filter((b) => b.date >= from && b.date <= to).length;
+const ew = { a: count('england-and-wales', '2026-04-01', '2027-03-31'), b: count('england-and-wales', '2027-04-01', '2028-03-31') };
+
+const groups = [
+  { title: '2–3 months before the year ends', items: [
+    ['Work out everyone’s balance.', 'Holiday left = this year’s entitlement + anything carried in − leave taken and booked. Use the <a href="/annual-leave-calculator">annual leave calculator</a>; for starters and leavers part-way through, the <a href="/pro-rata-holiday-calculator">pro rata holiday calculator</a>.'],
+    ['Tell staff, in writing, what they have left and that it will be lost if not taken.', 'This is the step most often missed. If a worker wasn’t told they’d lose their leave, or wasn’t given a reasonable chance to take it, they can carry over their <strong>whole</strong> entitlement.'],
+    ['Make sure there’s room to take it.', 'A “reasonable chance” means real room to book it – refusing every request near the year end puts that at risk. If needed, you can tell staff to take leave on set dates with notice of twice the length of the leave.'],
+  ] },
+  { title: 'Who can carry leave over', items: [
+    ['Sick leave.', 'Someone who couldn’t take holiday because they were off sick can carry over up to 20 of their 28 days (regular hours), or up to 28 days (irregular-hours and part-year workers).'],
+    ['Maternity, paternity, adoption and other family leave.', 'Untaken leave carries over into next year. Holiday also keeps building up during these leaves, so balances are often bigger than expected.'],
+    ['Irregular-hours and part-year workers on rolled-up holiday pay.', 'If they didn’t receive the rolled-up holiday pay they were entitled to, they can carry over their whole entitlement.'],
+    ['Everyone else.', 'The contract decides. GOV.UK says workers on 28 days can carry over up to 8 days if the contract allows, and leave above 28 days can be carried over if the employer agrees. Write the rule in the handbook so it’s applied the same way to everyone.'],
+  ] },
+  { title: 'Pay and payroll', items: [
+    ['Check holiday pay included regular overtime and commission.', 'For regular-hours workers, at least 4 weeks of leave must be paid at the “normal” rate, including commission, regular overtime and length-of-service payments. Irregular-hours and part-year workers get the normal rate for all of it. The <a href="/holiday-pay-calculator">holiday pay calculator</a> works out a week’s pay.'],
+    ['Don’t pay out untaken leave instead of holiday.', 'Payment in lieu of statutory leave is only allowed when someone leaves. Extra contractual leave above 5.6 weeks can have its own arrangement.'],
+    ['Leavers: pay untaken leave in the final pay.', 'This applies even after a gross misconduct dismissal. Overtaken leave can only be taken back from final pay if that was agreed in writing beforehand.'],
+  ] },
+  { title: 'Setting up the new leave year', items: [
+    ['Count the bank holidays in the new year.', `If your leave year runs April to March in England and Wales, there are ${ew.a} bank holidays in 2026/27 but only ${ew.b} in 2027/28, because Easter 2027 falls in March and Easter 2028 in mid-April, so neither Good Friday nor Easter Monday lands in 2027/28. Staff on “20 days plus bank holidays” would get ${20 + ew.b} days – below the legal 28 – so add ${28 - 20 - ew.b} days. See <a href="/bank-holidays-2027">bank holidays 2027</a>.`],
+    ['Recalculate part-timers and anyone whose hours changed.', 'Entitlement follows the days or hours they work now. Use the <a href="/part-time-holiday-calculator">part-time holiday calculator</a>.'],
+    ['Irregular-hours and part-year staff: holiday builds up at 12.07% of hours worked.', 'Check payroll is using this accrual method, not a fixed allowance. The <a href="/irregular-hours-holiday-calculator">irregular hours holiday calculator</a> shows the figures.'],
+    ['File the records.', 'From 6 April 2026, records of leave taken and holiday pay must be kept for at least 6 years. Employers can be fined if they can’t show them.'],
+  ] },
+];
+---
+<ResourcePage slug="leave-year-end-checklist">
+  <section class="tpl-card" aria-label="Leave year end checklist">
+    <div class="checklist-wrap">
+      <p class="answer">The leave year end checklist below covers balances, carry-over, pay and records. Tick items as you go, or print it.</p>
+      <div class="tpl-buttons"><button type="button" class="btn btn-accent" id="tpl-print">Print or save as PDF</button></div>
+      {groups.map((g, gi) => (
+        <section class="checklist-group">
+          <h2>{g.title}</h2>
+          <ul class="checklist">
+            {g.items.map(([t, d], i) => (
+              <li>
+                <label><input type="checkbox" id={`c${gi}-${i}`} /><span><strong>{t}</strong> <span set:html={d} /></span></label>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <p class="tpl-foot">Rules from GOV.UK – <a href={SRC.holidayEntitlementRights.url} rel="noopener">Holiday entitlement</a>. Free checklist from staffcalculator.co.uk/leave-year-end-checklist.</p>
+    </div>
+  </section>
+  <script>
+    document.getElementById('tpl-print')?.addEventListener('click', () => window.print());
+  </script>
+</ResourcePage>

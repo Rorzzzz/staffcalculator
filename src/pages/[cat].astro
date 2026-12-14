@@ -1,0 +1,37 @@
+---
+// Category pages: /holiday, /sick-and-family, /pay, /time-and-hours
+import Base from '../layouts/Base.astro';
+import { CATEGORIES, calcsInCat, SITE } from '../data/calculators.js';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { cat: c.slug }, props: { cat: c } }));
+}
+const { cat } = Astro.props;
+const list = calcsInCat(cat.id);
+const chev = '<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>';
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+    { '@type': 'ListItem', position: 2, name: cat.name, item: SITE.url + '/' + cat.slug },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE.url + '/' + c.slug, name: c.name })) },
+];
+---
+<Base title={`${cat.title} – free UK tools`} description={`Free UK ${cat.title.toLowerCase()}: ${cat.desc} Checked against GOV.UK.`} navCat={cat.id} jsonLd={jsonLd}>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <a class="eyebrow" href="/#all">All calculators</a>
+      <h1>{cat.title}.</h1>
+      <p class="hero-sub">{cat.desc} {list.length} free calculators, checked against GOV.UK.</p>
+    </section>
+    <section class="group" style="max-width:760px;margin:0 auto">
+      {list.map((c) => (
+        <a class="calc-link" href={'/' + c.slug}>
+          <span class="t"><b>{c.name}</b><span>{c.desc}</span></span>
+          <Fragment set:html={chev} />
+        </a>
+      ))}
+    </section>
+    <p class="disclaimer">Guidance only – not legal advice.</p>
+  </main>
+</Base>

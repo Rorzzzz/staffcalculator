@@ -1,0 +1,6 @@
+{
+  "name": "staffcalculator-handoff",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test tests/holidayCalc.test.js" }
+}

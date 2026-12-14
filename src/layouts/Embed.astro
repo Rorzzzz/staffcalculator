@@ -1,0 +1,51 @@
+---
+// Lean layout for embedded calculators (/embed/<slug>): no header or footer, noindex, canonical points to the
+// full calculator page, a "Powered by" link back, and the page tells its parent iframe how tall it is.
+// Theme: ?theme=dark or ?theme=light, otherwise follows the visitor's system setting.
+import '../styles/global.css';
+import { SITE, calcBySlug } from '../data/calculators.js';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const c = calcBySlug(slug);
+const pageUrl = SITE.url + '/' + slug;
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{c.name} | StaffCalculator</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href={pageUrl} />
+  <meta name="color-scheme" content="light dark" />
+  <script is:inline>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get('theme');
+        document.documentElement.dataset.theme = q === 'dark' || q === 'light' ? q : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="embed">
+  <main id="main">
+    <slot />
+    <p class="embed-credit"><a href={pageUrl} target="_blank" rel="noopener">{c.name}</a> by <a href={SITE.url + '/'} target="_blank" rel="noopener">StaffCalculator</a> · Guidance only – not legal advice</p>
+  </main>
+  <script is:inline>
+    (function () {
+      if (window.parent === window) return;
+      var last = 0;
+      function send() {
+        var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+        if (h !== last) { last = h; window.parent.postMessage({ type: 'staffcalc:height', height: h, path: location.pathname }, '*'); }
+      }
+      if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.body);
+      window.addEventListener('load', send);
+      window.addEventListener('message', function (e) { if (e.data && e.data.type === 'staffcalc:ping') { last = 0; send(); } });
+      send();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+---
+import { CATEGORIES } from '../../data/calculators.js';
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div>StaffCalculator · Free UK calculators for holiday, pay, sick pay and working time. Guidance only – not legal advice.</div>
+    <nav aria-label="Footer">
+      {CATEGORIES.map((c) => <a href={'/' + c.slug}>{c.name}</a>)}
+      <a href="/resources">Free resources</a>
+      <a href="/employment-rates">Employment rates</a>
+      <a href="/how-we-check-figures">How we check figures</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</footer>
