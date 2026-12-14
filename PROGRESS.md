@@ -28,6 +28,7 @@ Done:
   - Embeds: /embed/<slug> for all 33 (src/layouts/Embed.astro: noindex, canonical to the full page, Powered-by link, ?theme=light|dark, posts its height to the parent); builder at /embed-a-calculator. /embed/ is left out of the sitemap.
   - Proposed 2027/28 rates (GOV.UK, 11 Nov 2026) are now in rates.js with proposed: true: SSP £127.55; SMP/SPP/SAP/ShPP £201.11 (SMP from Sun 4 Apr 2027); LEL £133; MA £201.11. Calculators switch on the start date and say the rate is proposed. 2026/27 threshold confirmed as £129.
   - Checked: build 83 pages, 70 tests pass, keyword check passes on all 33 calculators and 7 resources, no overflow at 390px on every new page, all internal links resolve, new outside links return 200.
+- 14 Dec: LIVE at https://www.staffcalculator.co.uk (Vercel, GitHub Rorzzzz/staffcalculator main auto-deploys; Namecheap DNS A @ 216.150.1.1, CNAME www → Vercel; apex and http 308 to www). Search Console domain property verified, sitemap submitted. IndexNow (Bing etc.): key file in public/, run `npm run build && npm run indexnow` after publishing new or changed pages (or `npm run indexnow -- /path`).
 
 ## Next
 1. Owner: review on localhost (`npm run dev` → http://localhost:4321). Then approve commit.
