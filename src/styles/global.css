@@ -101,7 +101,7 @@ h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.07; letter-spacing: -0.03
 .calc-result { flex: 1 1 340px; min-width: 0; background: var(--panel); color: #F5F5F7; border-radius: 22px; padding: 28px 26px; display: flex; flex-direction: column; gap: 14px; }
 @media (max-width: 760px) {
   .calc { border-radius: 26px; padding: 8px; gap: 8px; }
-  .calc-result { order: -1; flex-basis: 100%; border-radius: 20px; padding: 18px 20px; gap: 8px; }
+  .calc-result { flex-basis: 100%; border-radius: 20px; padding: 18px 20px; gap: 8px; }
   .calc-inputs { flex-basis: 100%; padding: 18px 12px 12px; gap: 22px; }
 }
 .example-note { font-size: 14px; line-height: 1.45; color: var(--sub); background: var(--fill); border-radius: 12px; padding: 11px 14px; margin-bottom: -6px; }
