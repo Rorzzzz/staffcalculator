@@ -81,3 +81,11 @@ Owner asked for every calculator that fits the site (research/calculator-candida
 - Remaining per-page gaps: research/longtail-gaps.txt.
 - Long-tail fill (all pages): src/content/longtail.js adds about 110 answers to real searches across 60 pages, merged as FAQs (so they appear in FAQ structured data). Highlights: HGV drivers' working time and breaks, Excel NETWORKDAYS, working days in 2026/Aug/Dec, NHS and Burgundy Book teacher maternity pay, P11D deadlines and mandatory payrolling of company cars from 6 April 2027, self-employed NI, auto-enrolment amounts, salary on minimum wage, SSP per day.
 - Skipped as off-topic or unverifiable: trade day rates (plumber, electrician), "working days left this year" (would go stale), medicine/meal timings, foreign benefits (SSS, Centrelink), timesheet memes, settlement agreement solicitors/templates.
+
+## 15 Dec 2026 – calculator verification
+- Re-checked every calculator's maths against GOV.UK, HMRC manuals, legislation, NHS Employers and the Welsh/Scottish Governments.
+- New src/lib/calc/bench.test.js: 34 hand-worked edge cases (expected figures from the official rules, not the code). 150 tests pass.
+- Fixes: SSP part-week totals now rounded up to the penny (HMRC); SMP/SAP/SPP earnings threshold now the one in force at the end of the
+  qualifying week (HMRC SPM120200) – maternity/adoption show a "could be either" note when April falls in the window; leave-notice text
+  corrected to GOV.UK's "+1 day" rule (worker: twice the leave + 1 day; employer refusing: length of leave + 1 day).
+- Confirmed correct (no change): NHS Wales +1 day at every service level (28/30/34 + 8); unfair dismissal cap removed from 1 Jan 2027.

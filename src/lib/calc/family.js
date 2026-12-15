@@ -48,8 +48,16 @@ export function smp({ awe, startDate = null, date = null }) {
     const nr = weekRates[32];
     rateChange = { from: addDays(startDate, (6 + i) * 7), standard: nr.standard, weekly: Math.min(nr.standard, higher), weeks: 33 - i, proposed: !!nr.proposed };
   }
+  // Earnings threshold: the one in force at the end of the qualifying week (HMRC). Without the due date, the
+  // qualifying week ends between 15 and 4 weeks before the start, so if April falls in that window both limits apply.
+  let lel = r.lel, eligible = awe >= r.lel, lelRange = null;
+  if (isISO(startDate)) {
+    const a = rateOn('statutoryPay', addWeeks(startDate, -15)).lel, b = rateOn('statutoryPay', addWeeks(startDate, -4)).lel;
+    if (a !== b) { const lo = Math.min(a, b), hi = Math.max(a, b); lelRange = [lo, hi]; lel = lo; eligible = awe >= hi ? true : awe < lo ? false : null; }
+    else { lel = a; eligible = awe >= a; }
+  }
   return {
-    status: 'ok', eligible: awe >= r.lel, lel: r.lel, higher, lower, standard: r7.standard,
+    status: 'ok', eligible, lel, lelRange, higher, lower, standard: r7.standard,
     first6, next33, total: round(first6 + next33, 2), lowerIsNinety: lower < r7.standard, dates, rateChange,
     proposed: !!(r7.proposed || (rateChange && rateChange.proposed)),
     crossesApril: dates && !rateChange ? crossesNewTaxYear(dates.week7Start, dates.payEnd) : false,
@@ -87,8 +95,9 @@ export function paternity({ awe, weeks = 2, daysPerWeek = 5, due = null, date = 
   if (!(weeks === 1 || weeks === 2)) return needs('weeks');
   const r = rateOn('statutoryPay', isISO(due) ? due : date);
   const weekly = Math.min(r.standard, ninety(awe));
+  const lel = isISO(due) ? rateOn('statutoryPay', birthWeeks(due).qwEnd).lel : r.lel; // threshold at the end of the qualifying week
   const out = {
-    status: 'ok', eligible: awe >= r.lel, lel: r.lel, weekly, total: round(weekly * weeks, 2),
+    status: 'ok', eligible: awe >= lel, lel, weekly, total: round(weekly * weeks, 2),
     leaveDays: weeks * daysPerWeek, lowerIsNinety: weekly < r.standard, proposed: !!r.proposed, standard: r.standard,
   };
   if (isISO(due)) {

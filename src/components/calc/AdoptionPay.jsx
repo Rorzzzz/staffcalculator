@@ -23,7 +23,8 @@ export default function AdoptionPay() {
   const result = (
     <Result label="Statutory Adoption Pay" example={!s._touched} value={ok ? money(out.total) : null} long
       summary={ok ? 'Over 39 weeks, before tax and National Insurance.' : 'Enter average weekly earnings.'}>
-      {ok && !out.eligible && <div class="r-warn">Earnings are below £{out.lel} a week, so they don’t qualify for Statutory Adoption Pay.</div>}
+      {ok && out.eligible === null && <div class="r-warn">The earnings limit changes in April: £{out.lelRange[0]} or £{out.lelRange[1]}, depending on whether the matching week ends before or after 6 April.</div>}
+      {ok && out.eligible === false && <div class="r-warn">Earnings are below £{out.lel} a week, so they don’t qualify for Statutory Adoption Pay.</div>}
       {ok && <StatPayTable out={out} />}
       {ok && <RateNotes out={out} />}
       {ok && out.earliestStart && <div class="r-accent">Leave can start from {formatDate(out.earliestStart)} (14 days before placement).</div>}

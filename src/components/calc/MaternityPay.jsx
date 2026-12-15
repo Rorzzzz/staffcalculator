@@ -67,7 +67,8 @@ export default function MaternityPay() {
   const result = (
     <Result label="Statutory Maternity Pay" example={!s._touched} value={ok ? money(out.total) : null} long
       summary={ok ? `Over 39 weeks, before tax and National Insurance.` : 'Enter average weekly earnings.'}>
-      {ok && !out.eligible && <div class="r-warn">Earnings are below £{out.lel} a week, so they don’t qualify for SMP. They may get <a href="/maternity-allowance-calculator">Maternity Allowance</a>.</div>}
+      {ok && out.eligible === null && <div class="r-warn">The earnings limit changes in April: £{out.lelRange[0]} if the qualifying week (15 weeks before the due week) ends before 6 April, £{out.lelRange[1]} if it ends after. Check which applies.</div>}
+      {ok && out.eligible === false && <div class="r-warn">Earnings are below £{out.lel} a week, so they don’t qualify for SMP. They may get <a href="/maternity-allowance-calculator">Maternity Allowance</a>.</div>}
       {ok && <StatPayTable out={out} />}
       {ok && out.dates && <div class="r-accent">Pay ends {formatDate(out.dates.payEnd)}. With 52 weeks’ leave, they return on {formatDate(out.dates.returnDate)}.</div>}
       {ok && <RateNotes out={out} />}

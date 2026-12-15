@@ -85,10 +85,10 @@ test('Bradford factor: 10 one-day spells = 1000; one 10-day spell = 10', () => {
 // ---------- Family ----------
 // Rate-dependent tests are pinned to a 2026/27 date so they don't change when April 2027 arrives.
 const D26 = '2026-12-14';
-test('2027/28 proposed rates switch on: SSP £127.55 from 6 April 2027, SMP £201.11 and £133 threshold', () => {
+test('2027/28 proposed rates switch on: SSP £127.55 from 6 April 2027, SMP £201.11 (threshold still £129: qualifying week before April)', () => {
   assert.equal(ssp({ awe: 500, qualifyingDays: 5, sickDays: 5, date: '2027-04-06' }).weekly, 127.55);
   const r = smp({ awe: 600, startDate: '2027-05-02' });
-  assert.equal(r.standard, 201.11); assert.equal(r.lel, 133); assert.equal(r.proposed, true);
+  assert.equal(r.standard, 201.11); assert.equal(r.lel, 129); assert.equal(r.proposed, true); // LEL at end of qualifying week (HMRC SPM120200): QW is before April 2027
   assert.equal(r.total, round2(540 * 6 + 201.11 * 33));
 });
 test('SMP spanning April 2027: weeks starting from Sunday 4 April 2027 use the new rate', () => {

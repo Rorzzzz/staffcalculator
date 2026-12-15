@@ -1,6 +1,6 @@
 // Statutory Sick Pay and Bradford factor.
 import { rateOn } from '../../data/rates.js';
-import { round } from './format.js';
+import { round, ceilPenny } from './format.js';
 
 const needs = (missing) => ({ status: 'needs-input', missing });
 
@@ -21,7 +21,7 @@ export function ssp({ awe, qualifyingDays, sickDays, priorWeeksPaid = 0, date = 
   const paidDays = Math.min(sickDays, maxDaysLeft);
   return {
     status: 'ok', weekly: round(weekly, 2), eighty, capByRate: r.weekly <= eighty, daily: round(daily, 4),
-    paidDays, unpaidDays: sickDays - paidDays, total: round(daily * paidDays, 2),
+    paidDays, unpaidDays: sickDays - paidDays, total: ceilPenny(daily * paidDays), // part-week totals rounded up to the penny so SSP is never underpaid
     weeksPaid: round(paidDays / qualifyingDays, 2), maxDaysLeft, rate: r,
   };
 }

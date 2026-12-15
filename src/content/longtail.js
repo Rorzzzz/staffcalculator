@@ -121,7 +121,7 @@ export default {
   ] },
 
   'annual-leave-calculator': { faqs: [
-    { q: 'Can my employer cancel my annual leave?', a: 'Yes, if they give notice at least as long as the leave – 1 day’s notice to cancel 1 day off, 5 days to cancel a week. Your contract can set different rules.' },
+    { q: 'Can my employer cancel my annual leave?', a: 'Yes, if they give as much notice as the leave, plus 1 day – 2 days’ notice to cancel 1 day off, 6 days to cancel 5 days. Your contract can set different rules.' },
     { q: 'Do I get paid my annual leave when I resign?', a: 'Yes. Statutory leave built up but not taken in the leave year you leave must be paid in your final pay.' },
   ] },
 
