@@ -12,10 +12,27 @@ export function useForm(defaults) {
 /** Number from a text input, or null. */
 export const n = (v, opts) => parseNum(v, opts);
 
-export function Calc({ example, inputs, result, label = 'Calculator' }) {
+/** Basic / Advanced mode, remembered across calculators (localStorage). Basic is the default. */
+export function useMode() {
+  const [mode, setMode] = useState('basic');
+  useEffect(() => { try { const v = localStorage.getItem('sc-mode'); if (v === 'advanced' || v === 'basic') setMode(v); } catch {} }, []);
+  const set = (v) => { setMode(v); try { localStorage.setItem('sc-mode', v); } catch {} };
+  return [mode, set];
+}
+
+export function ModeSwitch({ mode, onChange }) {
+  return (
+    <div class="mode-switch">
+      <Seg small labelClass="sr-only" label="Calculator detail" options={[['Basic', 'basic', 'Basic: the main questions'], ['Advanced', 'advanced', 'Advanced: every option']]} value={mode} onChange={onChange} />
+    </div>
+  );
+}
+
+export function Calc({ example, inputs, result, label = 'Calculator', mode, onMode }) {
   return (
     <section class="calc" aria-label={label}>
       <div class="calc-inputs">
+        {onMode && <ModeSwitch mode={mode} onChange={onMode} />}
         {example && <div class="example-note">This is an example. Change any answer to use your own.</div>}
         {inputs}
       </div>

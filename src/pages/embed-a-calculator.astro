@@ -2,8 +2,8 @@
 // Embed a calculator: code generator for /embed/<slug> pages.
 import ResourcePage from '../components/site/ResourcePage.astro';
 import Builder from '../components/templates/EmbedBuilder.jsx';
-import { CALCULATORS, SITE } from '../data/calculators.js';
-const calcs = CALCULATORS.map((c) => ({ slug: c.slug, name: c.name, height: 900 }));
+import { CALCULATORS, LISTED, SITE } from '../data/calculators.js';
+const calcs = LISTED.map((c) => ({ slug: c.slug, name: c.name, height: 900 }));
 ---
 <ResourcePage slug="embed-a-calculator" checkedLine={false}>
   <section class="tpl-card" aria-label="Embed code generator">

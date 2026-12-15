@@ -69,7 +69,7 @@ export const RESOURCES = [
     title: 'Embed a Calculator on Your Website – Free UK HR Calculators',
     h1: 'Embed a calculator.',
     sub: 'Embed a calculator from StaffCalculator on your website or intranet for free – holiday, sick pay, maternity pay and more – with figures kept up to date each April.',
-    meta: 'Embed a calculator on your website free: any of 33 UK holiday, pay, sick pay and working time calculators, kept up to date with GOV.UK rates. Copy the code and paste it in.',
+    meta: 'Embed a calculator on your website free: any of our UK holiday, pay, sick pay, HR and working time calculators, kept up to date with GOV.UK rates. Copy the code and paste it in.',
     sources: [],
     related: ['employment-rates', 'holiday-entitlement-calculator', 'ssp-calculator', 'maternity-pay-calculator'],
   },

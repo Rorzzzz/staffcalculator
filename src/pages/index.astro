@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Search from '../components/site/Search.jsx';
 import TryIt from '../components/calc/TryIt.jsx';
-import { CATEGORIES, CALCULATORS, calcsInCat, SITE, taxYearLabel, yearLabel } from '../data/calculators.js';
+import { CATEGORIES, CALCULATORS, LISTED, calcsInCat, SITE, taxYearLabel, yearLabel } from '../data/calculators.js';
 import { searchItems } from '../lib/searchItems.js';
 import { rateOn } from '../data/rates.js';
 import { RESOURCES } from '../data/resources.js';
@@ -16,10 +16,10 @@ const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'Organization', name: 'StaffCalculator', url: SITE.url + '/', logo: SITE.url + '/favicon.svg' },
 ];
 ---
-<Base title={`StaffCalculator – Free UK Holiday, Pay & Sick Pay Calculators ${yearLabel()}`} description={`${CALCULATORS.length} free UK staff calculators for holiday entitlement, holiday pay, SSP, maternity pay, redundancy, hourly rate and working hours. Checked against GOV.UK, updated for ${taxYearLabel()}.`} jsonLd={jsonLd}>
+<Base title={`StaffCalculator – Free UK Holiday, Pay & Sick Pay Calculators ${yearLabel()}`} description={`${LISTED.length} free UK staff calculators for holiday entitlement, holiday pay, SSP, maternity pay, redundancy, hourly rate and working hours. Checked against GOV.UK, updated for ${taxYearLabel()}.`} jsonLd={jsonLd}>
   <section class="wrap home-hero">
     <div class="home-hero-text">
-      <div class="eyebrow">{CALCULATORS.length} calculators · updated for {taxYearLabel()}</div>
+      <div class="eyebrow">{LISTED.length} calculators · updated for {taxYearLabel()}</div>
       <h1>UK staff calculators for holiday, pay and sick pay.</h1>
       <p class="hero-sub" style="max-width:520px">Free, fast and checked against GOV.UK. For employers, managers, payroll and employees.</p>
       <div style="margin-top:8px"><Search client:idle items={searchItems} variant="inline" placeholder="Search holiday pay, SSP, redundancy…" /></div>

@@ -1,12 +1,14 @@
 import { convertPay, minimumWage } from '../../lib/calc/pay.js';
 import { money } from '../../lib/calc/format.js';
-import { useForm, n, Calc, Seg, Field, Fields, Result, Steps } from './ui.jsx';
+import { useForm, useMode, n, Calc, Seg, Field, Fields, Result, Steps } from './ui.jsx';
 
 const PERIODS = [['Year', 'year'], ['Month', 'month'], ['Week', 'week'], ['Day', 'day'], ['Hour', 'hour']];
 
 export default function HourlyRate() {
+  const [mode, setMode] = useMode();
+  const adv = mode === 'advanced';
   const [s, set] = useForm({ amount: '30000', period: 'year', hours: '37.5', days: '5', weeks: '52' });
-  const out = convertPay({ amount: n(s.amount, { allowZero: false }), period: s.period, hoursPerWeek: n(s.hours, { allowZero: false }), daysPerWeek: n(s.days, { allowZero: false }), weeksPerYear: n(s.weeks, { allowZero: false }) });
+  const out = convertPay({ amount: n(s.amount, { allowZero: false }), period: s.period, hoursPerWeek: n(s.hours, { allowZero: false }), daysPerWeek: adv ? n(s.days, { allowZero: false }) : 5, weeksPerYear: adv ? n(s.weeks, { allowZero: false }) : 52 });
   const ok = out.status === 'ok';
   const nmw = minimumWage({ age: 21 });
   const toHourly = s.period !== 'hour';
@@ -17,8 +19,8 @@ export default function HourlyRate() {
       <Field label={'Pay per ' + s.period} prefix="£" value={s.amount} onInput={(v) => set({ amount: v })} width="110px" />
       <Fields>
         <Field label="Hours per week" value={s.hours} onInput={(v) => set({ hours: v })} suffix="hrs" width="70px" />
-        <Field label="Days per week" value={s.days} onInput={(v) => set({ days: v })} suffix="days" width="60px" />
-        <Field label="Paid weeks per year" sub="52 for salaried staff" value={s.weeks} onInput={(v) => set({ weeks: v })} suffix="weeks" width="60px" />
+        {adv && <Field label="Days per week" value={s.days} onInput={(v) => set({ days: v })} suffix="days" width="60px" />}
+        {adv && <Field label="Paid weeks per year" sub="52 for salaried staff" value={s.weeks} onInput={(v) => set({ weeks: v })} suffix="weeks" width="60px" />}
       </Fields>
     </>
   );
@@ -30,5 +32,5 @@ export default function HourlyRate() {
       {ok && <Steps title="Pay at a glance" rows={[['Year', money(out.year)], ['Month', money(out.month)], ['Week', money(out.week)], ['Day', money(out.day)], ['Hour', money(out.hour)]]} />}
     </Result>
   );
-  return <Calc example={!s._touched} inputs={inputs} result={result} />;
+  return <Calc example={!s._touched} inputs={inputs} result={result} mode={mode} onMode={setMode} />;
 }

@@ -1,16 +1,18 @@
 import { irregularHoliday } from '../../lib/calc/holiday.js';
 import { money, num, formatAmount } from '../../lib/calc/format.js';
-import { useForm, n, Calc, Field, Fields, Result, Steps } from './ui.jsx';
+import { useForm, useMode, n, Calc, Field, Fields, Result, Steps } from './ui.jsx';
 
 export default function IrregularHoliday() {
+  const [mode, setMode] = useMode();
+  const adv = mode === 'advanced';
   const [s, set] = useForm({ hours: '30', pay: '' });
-  const out = irregularHoliday({ hours: n(s.hours, { allowZero: false }), pay: n(s.pay, { allowZero: false }) });
+  const out = irregularHoliday({ hours: n(s.hours, { allowZero: false }), pay: adv ? n(s.pay, { allowZero: false }) : null });
   const ok = out.status === 'ok';
   const inputs = (
     <>
       <Fields>
         <Field label="Hours worked this pay period" sub="Including overtime" value={s.hours} onInput={(v) => set({ hours: v })} placeholder="e.g. 30" suffix="hrs" width="70px" />
-        <Field label="Pay for the period" sub="Optional – for rolled-up holiday pay" prefix="£" value={s.pay} onInput={(v) => set({ pay: v })} placeholder="–" width="90px" />
+        {adv && <Field label="Pay for the period" sub="Optional – for rolled-up holiday pay" prefix="£" value={s.pay} onInput={(v) => set({ pay: v })} placeholder="–" width="90px" />}
       </Fields>
       <div class="hint" style={{ marginTop: '-12px', fontSize: '14px' }}>For irregular-hours and part-year workers in leave years starting from 1 April 2024. Holiday builds up at 12.07% of the hours worked each pay period and can be taken from the next pay period.</div>
     </>
@@ -24,5 +26,5 @@ export default function IrregularHoliday() {
       {ok && <Steps rows={[['Hours worked', `${num(n(s.hours))} hrs`], ['× 12.07%', `${num(out.raw, 3)} hrs`], ['Rounded (GOV.UK)', `${num(out.rounded)} hrs`]]} />}
     </Result>
   );
-  return <Calc example={!s._touched} inputs={inputs} result={result} />;
+  return <Calc example={!s._touched} inputs={inputs} result={result} mode={mode} onMode={setMode} />;
 }

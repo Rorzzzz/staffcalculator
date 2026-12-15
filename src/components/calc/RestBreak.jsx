@@ -1,10 +1,12 @@
 import { restBreaks } from '../../lib/calc/time.js';
 import { minsToTime, hm, num } from '../../lib/calc/format.js';
-import { useForm, Calc, Seg, Field, Fields, Result, Steps } from './ui.jsx';
+import { useForm, useMode, Calc, Seg, Field, Fields, Result, Steps } from './ui.jsx';
 
 export default function RestBreak() {
+  const [mode, setMode] = useMode();
+  const adv = mode === 'advanced';
   const [s, set] = useForm({ start: '09:00', end: '17:00', young: false, next: '' });
-  const out = restBreaks({ start: s.start, end: s.end, young: s.young, nextStart: s.next || null });
+  const out = restBreaks({ start: s.start, end: s.end, young: s.young, nextStart: adv ? s.next || null : null });
   const ok = out.status === 'ok';
   const inputs = (
     <>
@@ -12,7 +14,7 @@ export default function RestBreak() {
       <Fields>
         <Field label="Shift starts" type="time" value={s.start} onInput={(v) => set({ start: v })} />
         <Field label="Shift ends" type="time" value={s.end} onInput={(v) => set({ end: v })} />
-        <Field label="Next shift starts" sub="Optional – to check daily rest" type="time" value={s.next} onInput={(v) => set({ next: v })} />
+        {adv && <Field label="Next shift starts" sub="Optional – to check daily rest" type="time" value={s.next} onInput={(v) => set({ next: v })} />}
       </Fields>
     </>
   );
@@ -27,5 +29,5 @@ export default function RestBreak() {
       {ok && <Steps title="Their rest rights" rows={[['Break', s.young ? '30 mins over 4.5 hrs' : '20 mins over 6 hrs'], ['Daily rest', `${out.dailyRest} hours`], ['Weekly rest', s.young ? '48 hours' : '24 hrs a week or 48 a fortnight']]} />}
     </Result>
   );
-  return <Calc example={!s._touched} inputs={inputs} result={result} />;
+  return <Calc example={!s._touched} inputs={inputs} result={result} mode={mode} onMode={setMode} />;
 }

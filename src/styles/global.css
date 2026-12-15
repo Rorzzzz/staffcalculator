@@ -428,3 +428,12 @@ body.embed main { padding: 8px; }
 :root[data-theme='dark'] .rota-flag { background: #FF8A80; color: #1C1C1E; }
 .tpl-controls > * { min-width: 0; max-width: 100%; }
 .ts-print th, .ts-print td { padding: 8px 4px; overflow-wrap: anywhere; }
+
+/* ---------- Basic / Advanced switch ---------- */
+.mode-switch { max-width: 240px; margin-bottom: -8px; }
+.mode-switch .seg button { min-height: 36px; font-size: 14px; }
+.adv-note { font-size: 13px; color: var(--sub); margin-top: -14px; }
+.list-rows { display: flex; flex-direction: column; gap: 8px; }
+.list-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.list-row input, .list-row select { min-height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--hair); background: var(--fill); color: var(--ink); font: inherit; font-size: 15px; min-width: 0; }
+.pastebox { width: 100%; min-height: 140px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--hair); background: var(--fill); color: var(--ink); font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; resize: vertical; }

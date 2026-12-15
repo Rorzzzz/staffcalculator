@@ -68,6 +68,7 @@ export default {
       { q: 'What is the minimum wage in 2026/27?', a: '£12.71 an hour for 21 and over, £10.85 for 18 to 20, and £8 for under 18s and apprentices, from 1 April 2026.' },
       { q: 'What is the minimum wage from April 2027?', a: '£13.21 for 21 and over, £11.27 for 18 to 20, and £8.31 for under 18s and apprentices.' },
       { q: 'What’s the difference between the National Living Wage and the National Minimum Wage?', a: 'The National Living Wage is the minimum for people aged 21 and over. The National Minimum Wage is the minimum for younger workers.' },
+      { q: 'Is the minimum wage higher in London?', a: 'No. The legal minimum is the same everywhere in the UK, London included. The London Living Wage is a separate, voluntary rate set by the Living Wage Foundation: employers only have to pay it if they’ve signed up to it or it’s in the contract.' },
       { q: 'What can I do if I’m paid less than the minimum wage?', a: 'Talk to your employer first. If that doesn’t work, contact Acas or complain to HMRC. Employers must pay back arrears.' },
     ],
   },
@@ -95,10 +96,10 @@ export default {
     example: { text: 'Ravi is 30 with 10 full years’ service on £500 a week. 2 years when he was under 22 (½ week each) and 8 years at 22+ (1 week each): 9 weeks × £500 = £4,500.', value: '£4,500', unit: 'statutory redundancy pay' },
     rulesTitle: 'Statutory redundancy pay rules.',
     sections: [
-      { h: 'How much', body: ['- Half a week’s pay for each full year you were under 22.', '- One week’s pay for each full year you were 22 or older, but under 41.', '- One and a half weeks’ pay for each full year you were 41 or older.', 'Length of service is capped at 20 years. If made redundant on or after 6 April 2026, weekly pay is capped at £751 and the maximum is £22,530. ([GOV.UK – Redundancy pay](https://www.gov.uk/redundancy-your-rights/redundancy-pay))'] },
+      { h: 'How is redundancy pay calculated?', body: ['Statutory redundancy pay counts each full year of service, going back from the date the job ends, up to 20 years:', '- Half a week’s pay for each full year you were under 22.', '- One week’s pay for each full year you were 22 or older, but under 41.', '- One and a half weeks’ pay for each full year you were 41 or older.', 'Length of service is capped at 20 years. If made redundant on or after 6 April 2026, weekly pay is capped at £751 and the maximum is £22,530. ([GOV.UK – Redundancy pay](https://www.gov.uk/redundancy-your-rights/redundancy-pay))'] },
       { h: 'Weekly pay', body: ['Weekly pay is the average earned per week over the 12 weeks before the day you got your redundancy notice.'] },
       { h: 'Who doesn’t get it', body: ['You’re not entitled if your employer offers to keep you on or offers suitable alternative work that you refuse without good reason. Some groups, such as Crown servants, the armed forces and police, are excluded.'] },
-      { h: 'Tax', body: ['Redundancy pay up to £30,000 is usually tax-free. Pay in lieu of notice and holiday pay are taxed as normal.'] },
+      { h: 'Is redundancy pay taxable?', body: ['The first £30,000 of redundancy pay is tax-free. That limit covers statutory and any extra redundancy pay from the employer together; anything above £30,000 is taxed as normal income. Pay in lieu of notice, holiday pay and any wages owed are taxed as normal, whatever the total. ([GOV.UK – Redundancy: your rights](https://www.gov.uk/redundancy-your-rights), [HMRC – £30,000 threshold](https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim13505))'] },
     ],
     faqs: [
       { q: 'How much redundancy pay will I get?', a: 'Enter your age, full years of service and weekly pay above. It’s up to 1.5 weeks’ pay per year of service, capped at £751 a week and 20 years.' },

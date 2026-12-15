@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { CHECKED, SRC } from '../data/rates.js';
-import { CALCULATORS } from '../data/calculators.js';
+import { CALCULATORS, LISTED } from '../data/calculators.js';
 const sources = Object.values(SRC);
 ---
 <Base title="How we check figures" description="How StaffCalculator checks every rate and formula against GOV.UK, tests calculators with GOV.UK's worked examples, and keeps figures up to date each April.">
@@ -11,7 +11,7 @@ const sources = Object.values(SRC);
     <h3>1. One source for every figure</h3>
     <p>All statutory rates – sick pay, maternity and paternity pay, the minimum wage, the redundancy cap – are stored in one place, each with the GOV.UK page it came from and the date it starts. When a new rate starts (usually 1 or 6 April), the calculators switch to it on that date.</p>
     <h3>2. Tested against GOV.UK’s own examples</h3>
-    <p>Each of the {CALCULATORS.length} calculators runs automated tests before every release, using GOV.UK’s worked examples where they exist – for example 3 days a week = 16.8 days’ holiday, 30 irregular hours = 4 hours’ holiday, and £300 a week = £270 Statutory Maternity Pay for 6 weeks.</p>
+    <p>Each of the {LISTED.length} calculators runs automated tests before every release, using GOV.UK’s worked examples where they exist – for example 3 days a week = 16.8 days’ holiday, 30 irregular hours = 4 hours’ holiday, and £300 a week = £270 Statutory Maternity Pay for 6 weeks.</p>
     <h3>3. Checked each April</h3>
     <p>We recheck every figure when the new tax year’s rates are published, and whenever GOV.UK changes its guidance.</p>
     <h3>4. Known differences</h3>

@@ -1,0 +1,389 @@
+## hours-calculator
+top: 4:hours calculator; 4:hours calculator for work; 4:hours calculator hours; 4:working hours calculator; 4:working hours time calculator; 3:hours calculator decimal; 3:hours calculator hours and minutes; 3:hours calculator salary; 3:hours calculator week; 3:how many hours; 3:how many hours a week is full time; 2:annualised hours
+not covered (words missing from page): 2:annualised hours; 2:annualised hours contract; 2:annualised hours meaning; 2:can my employer reduce my hours; 2:hours calculator soup; 2:hours calculator total; 2:how are work hours calculated; 2:how many hours between ibuprofen; 2:how many hours between meals
+questions people ask: 3:how many hours; 3:how many hours a week is full time; 2:can my employer change my hours; 2:can my employer change my working hours; 2:can my employer reduce my hours; 2:how are work hours calculated; 2:how many hours a week is part time; 2:how many hours am i working calculator; 2:how many hours between; 2:how many hours between ibuprofen; 2:how many hours between meals; 2:how many hours between paracetamol
+
+## irregular-hours-holiday-calculator
+top: 2:do zero hours contracts get holiday pay; 2:holiday entitlement for zero hours contract; 2:holiday for zero hours contract; 2:holiday pay calculator zero hours contract; 2:holiday pay for irregular hours; 2:maternity pay on a zero hour contract; 2:zero hours contract holiday; 2:zero hours contract holiday entitlement; 2:zero hours contract holiday pay calculator
+not covered (words missing from page): 2:maternity pay on a zero hour contract
+questions people ask: 2:do zero hours contracts get holiday pay; 1:are zero hours entitled to holiday pay; 1:are zero hours workers entitled to holiday pay; 1:do you get holidays on a zero hour contract; 1:do zero hours get holiday; 1:do zero hours get holiday pay; 1:how many days holiday on zero hours contract; 1:how much notice casual employee; 1:how to calculate annual leave for zero hours contract; 1:how to calculate holiday entitlement for irregular hours; 1:how to calculate holiday for zero hours contract; 1:how to calculate holiday pay for casual workers
+
+## day-rate-calculator
+top: 2:day rate; 2:day rate bricklayer; 2:day rate calculator uk; 2:day rate carpenter; 2:day rate decorator; 2:day rate electrician; 2:day rate for a painter and decorator; 2:day rate for a plumber; 2:day rate for a tiler; 2:day rate for carpenter; 2:day rate for painter; 2:day rate for plasterer
+not covered (words missing from page): 2:day rate bricklayer; 2:day rate carpenter; 2:day rate decorator; 2:day rate electrician; 2:day rate for a painter and decorator; 2:day rate for a plumber; 2:day rate for a tiler; 2:day rate for carpenter; 2:day rate for painter; 2:day rate for plasterer; 2:day rate hotels
+questions people ask: none
+
+## hourly-rate-calculator
+top: 4:hourly rate calculation; 4:hourly wage calculator; 3:figure salary to hourly; 3:hourly rate salary calculator uk; 3:hourly to salary calculator; 3:hourly wage calculator uk; 3:how to calculate hourly rate based on annual salary; 3:how to calculate hourly rate by annual salary; 3:how to calculate hourly rate from salary; 3:how to calculate hourly rate from yearly salary; 3:how to calculate hourly rate into annual salary; 3:how to calculate hourly rate to yearly salary
+not covered (words missing from page): 2:hourly rate babysitting; 2:hourly rate electrician; 2:hourly rate electrician uk; 2:hourly rate expectation; 2:hourly rate for cleaners
+questions people ask: 3:how to calculate hourly rate based on annual salary; 3:how to calculate hourly rate by annual salary; 3:how to calculate hourly rate from salary; 3:how to calculate hourly rate from yearly salary; 3:how to calculate hourly rate into annual salary; 3:how to calculate hourly rate to yearly salary; 3:how to calculate hourly wage from annual salary; 1:can my employer disclose my salary to other employees; 1:how do i calculate hourly rate from salary; 1:how much do i make hourly based on salary; 1:how much is on call pay per hour; 1:how to calculate annual salary to hourly rate
+
+## working-days-calculator
+top: 4:how many working days a year; 4:how many working days this year; 3:business days; 3:business days a year; 3:business days calculator; 3:business days calculator uk; 3:business days to days; 3:how long is a business days; 3:how many working days in 2026; 3:how many working days in a year uk; 2:how many working days are left in the year; 2:how many working days are there in 2026
+not covered (words missing from page): 2:how many working days are left in the year; 2:how many working days left in 2026; 2:how many working days left this year; 2:working days definition; 2:working days excel; 2:working days excel formula
+questions people ask: 4:how many working days a year; 4:how many working days this year; 3:how long is a business days; 3:how many working days in 2026; 3:how many working days in a year uk; 2:how many working days are left in the year; 2:how many working days are there in 2026; 2:how many working days between two dates; 2:how many working days in 2025; 2:how many working days in 2027; 2:how many working days in august 2026; 2:how many working days in december 2026
+
+## working-time-calculator
+top: 2:working time directive breaks for drivers; 2:working time directive drivers; 2:working time directive drivers breaks; 2:working time directive drivers hours; 2:working time directive eu; 2:working time directive for hgv drivers; 2:working time directive hours; 2:working time directive legislation; 2:working time directive lorry drivers; 2:working time directive opt out
+not covered (words missing from page): 2:working time directive breaks for drivers; 2:working time directive drivers; 2:working time directive drivers breaks; 2:working time directive drivers hours; 2:working time directive for hgv drivers; 2:working time directive legislation; 2:working time directive lorry drivers
+questions people ask: 1:does the 48 hour week include breaks; 1:is 48 hour work week normal
+
+## minimum-wage-calculator
+top: 5:minimum wage; 5:minimum wage 2026; 5:minimum wage uk; 4:minimum wage 2027; 4:minimum wage london; 4:minimum wage scotland; 4:minimum wage uk 2026; 4:minimum wage uk per year; 4:minimum wage uk yearly; 4:minimum wage yearly uk; 4:national living wage; 4:national living wage 2026
+not covered (words missing from page): 4:minimum wage london; 4:minimum wage scotland; 4:minimum wage uk yearly; 4:minimum wage yearly uk; 3:full time salary on minimum wage; 3:minimum wage london 2026; 3:minimum wage wales; 3:minimum wage yearly; 3:minimum wage yearly salary; 3:minimum wage yearly salary uk; 3:national living wage increase
+questions people ask: 1:do apprentices get minimum wage; 1:do apprenticeships have to pay minimum wage; 1:does commission count towards minimum wage uk; 1:how to calculate piece rate pay; 1:is piece rate pay legal; 1:what is accommodation offset; 1:what is an apprenticeship minimum wage; 1:what is piece rate pay; 1:what is statutory minimum wage
+
+## rest-break-calculator
+top: 3:break entitlement uk; 2:hours calculator with break; 2:how many hours work before a break; 2:rest break; 2:rest break at work; 2:rest period between shifts; 2:working hours breaks; 2:working hours breaks uk
+not covered (words missing from page): 2:rest period between shifts
+questions people ask: 2:how many hours work before a break; 1:can my employer force me to take a lunch break; 1:do i get paid breaks at work; 1:do i get paid lunch breaks; 1:how many hours requires a lunch break; 1:what is a rest break
+
+## absence-rate-calculator
+top: 
+not covered (words missing from page): none
+questions people ask: 1:how much does absenteeism cost employers; 1:how to calculate absence rate; 1:how to calculate absenteeism rate; 1:how to calculate absenteeism rate for all employees; 1:how to calculate absenteeism rate in excel; 1:how to calculate absenteeism rate per day; 1:how to calculate absenteeism rate per month
+
+## holiday-accrual-calculator
+top: 3:accrual holiday calculator; 3:accrued holiday; 2:do you get paid for unused holiday when you leave; 2:holiday accrual calculator uk; 2:holiday pay accrual; 2:how many days holiday do you accrue a month; 2:how many days holiday do you accrue per month; 2:how much holiday do you accrue per month; 2:how much holiday have i accrued; 2:what is accrued holiday
+not covered (words missing from page): 2:how much holiday have i accrued
+questions people ask: 2:do you get paid for unused holiday when you leave; 2:how many days holiday do you accrue a month; 2:how many days holiday do you accrue per month; 2:how much holiday do you accrue per month; 2:how much holiday have i accrued; 2:what is accrued holiday; 1:can holidays be carried over; 1:can unused holiday be paid; 1:can you be paid for unused holiday; 1:can you carry over holiday entitlement; 1:can you use accrued holiday as notice; 1:do employers have to pay for unused holiday
+
+## adoption-pay-calculator
+top: 
+not covered (words missing from page): none
+questions people ask: 1:does adoption pay; 1:how much do adoptive parents get paid
+
+## bank-holiday-calculator
+top: 4:how many bank holidays in 2026; 3:how many bank holidays a year; 3:how many bank holidays a year uk; 3:how many bank holidays are in the uk; 3:how many bank holidays are there in the uk; 3:how many bank holidays in uk; 2:bank holiday entitlement; 2:bank holiday entitlement for part time staff; 2:bank holiday entitlement for part time workers; 2:bank holiday entitlement part time; 2:bank holiday pay dates; 2:holiday entitlement and bank holidays
+not covered (words missing from page): 2:how many bank holidays left in 2026
+questions people ask: 4:how many bank holidays in 2026; 3:how many bank holidays a year; 3:how many bank holidays a year uk; 3:how many bank holidays are in the uk; 3:how many bank holidays are there in the uk; 3:how many bank holidays in uk; 2:how many bank holidays are in 2026; 2:how many bank holidays are there; 2:how many bank holidays are there in 2026; 2:how many bank holidays are there in 2027; 2:how many bank holidays are there in a year; 2:how many bank holidays are there in england
+
+## parental-bereavement-leave-calculator
+top: 2:parental bereavement leave; 2:parental bereavement leave uk; 2:statutory parental bereavement pay
+not covered (words missing from page): none
+questions people ask: 1:do i get paid bereavement leave; 1:do i get paid for bereavement; 1:how long is bereavement leave for a parent; 1:how much is statutory parental bereavement pay; 1:is parental bereavement leave paid; 1:what is statutory parental bereavement pay
+
+## maternity-pay-calculator
+top: 4:how much maternity pay; 4:maternity pay; 4:maternity pay how much; 4:maternity pay in uk; 3:maternity pay 2026; 2:average weekly earnings for maternity pay; 2:how is maternity pay calculated; 2:how long does statutory maternity pay last; 2:how much maternity pay do i get; 2:how much maternity pay do you get; 2:how much maternity pay should i get; 2:how much maternity pay will i get
+not covered (words missing from page): 2:maternity pay burgundy book; 2:maternity pay civil service; 2:maternity pay england; 2:maternity pay for unemployed; 2:maternity pay if unemployed
+questions people ask: 4:how much maternity pay; 2:how is maternity pay calculated; 2:how long does statutory maternity pay last; 2:how much maternity pay do i get; 2:how much maternity pay do you get; 2:how much maternity pay should i get; 2:how much maternity pay will i get; 2:what is statutory maternity pay per month; 1:how much is maternity pay going up in april; 1:how much maternity benefits sss 2025; 1:how much maternity benefits sss 2026; 1:how much maternity pay do you get from centrelink
+
+## holiday-pay-calculator
+top: 3:how to calculate holiday pay; 2:holiday pay and overtime; 2:holiday pay by installments; 2:holiday pay calculator hmrc; 2:holiday pay enhancement; 2:holiday pay entitlement uk; 2:holiday pay how much; 2:holiday pay later; 2:holiday pay legislation uk; 2:holiday pay on overtime; 2:holiday pay percentage; 2:holiday pay rate
+not covered (words missing from page): 2:holiday pay by installments; 2:holiday pay calculator hmrc; 2:holiday pay enhancement; 2:holiday pay later; 2:holiday pay legislation uk; 2:holiday pay percentage; 2:holiday pay uplift; 2:how much holiday pay am i entitled to
+questions people ask: 3:how to calculate holiday pay; 2:how much holiday pay am i entitled to; 2:how to calculate holiday pay in uk; 1:can my employer not pay me for holidays; 1:do i get paid holiday pay for veterans day; 1:how much holiday pay do apprentices get; 1:how should holiday pay be calculated; 1:how the holiday pay is calculated; 1:how to calculate holiday pay and overtime; 1:how to calculate holiday pay calculator; 1:how to calculate holiday pay entitlement; 1:how to calculate holiday pay for hourly employees
+
+## maternity-allowance-calculator
+top: 4:maternity allowance; 2:how long does maternity allowance last; 2:how much maternity allowance can i get; 2:maternity allowance amount; 2:maternity allowance application; 2:maternity allowance application form; 2:maternity allowance apply online; 2:maternity allowance calculator; 2:maternity allowance claim; 2:maternity allowance claim form; 2:maternity allowance contact; 2:maternity allowance contact number uk
+not covered (words missing from page): 2:how long does maternity allowance last; 2:maternity allowance application; 2:maternity allowance application form; 2:maternity allowance apply online; 2:maternity allowance contact number uk; 2:maternity allowance dwp contact number; 2:maternity allowance form online; 2:maternity allowance helpline
+questions people ask: 2:how long does maternity allowance last; 2:how much maternity allowance can i get; 1:how many maternity allowance payments
+
+## overtime-calculator
+top: 3:overtime; 3:overtime calculator; 2:double time; 2:double time distribution; 2:double time meaning; 2:double timer; 2:time and a half definition; 2:time and a half meaning; 2:time and a half pay; 2:what is double time
+not covered (words missing from page): 2:double time distribution; 2:double time meaning; 2:time and a half definition; 2:time and a half meaning
+questions people ask: 2:what is double time; 1:can an employer force you to work overtime; 1:can an employer make overtime mandatory; 1:can an employer make you work overtime; 1:can an employer mandate overtime; 1:can my employer force me to work overtime; 1:can my employer make me work overtime; 1:can my employer not pay me overtime; 1:can your employer force you to work overtime; 1:do i get paid more for overtime; 1:how much time is time and a half; 1:how to calculate double overtime pay
+
+## paternity-leave-calculator
+top: 4:maternity leave for fathers; 4:paternity leave; 4:paternity leave england; 4:paternity leave in uk; 3:how long is maternity leave for men; 3:how long is paternity leave in the uk; 3:paternity leave how long; 3:paternity pay; 3:paternity pay for self employed; 2:how much is paternity pay; 2:how much is statutory paternity pay uk; 2:maternity leave for men
+not covered (words missing from page): 4:paternity leave england; 2:paternity leave government; 2:paternity leave law; 2:paternity leave law uk
+questions people ask: 3:how long is maternity leave for men; 3:how long is paternity leave in the uk; 2:how much is paternity pay; 2:how much is statutory paternity pay uk; 2:what is statutory paternity leave; 2:what is statutory paternity pay; 1:do i get paid paternity leave; 1:how long is maternity leave uk for men; 1:how much do i get for paternity pay; 1:how much is paternity pay scotland; 1:how much maternity leave for fathers; 1:how much maternity leave for men
+
+## redundancy-calculator
+top: 4:redundancy pay statutory; 4:redundancy payment; 4:statutory redundancy money; 4:statutory redundancy pay; 4:statutory redundancy payment; 4:statutory redundancy rules; 4:work out redundancy; 3:how is redundancy calculated; 3:how much is redundancy pay; 3:how much redundancy pay uk; 3:how much redundancy to pay; 3:how to calculate a redundancy payment
+not covered (words missing from page): 4:statutory redundancy money; 3:how is redundancy calculated; 3:redundancy pay is it taxable; 3:redundancy pay taxable; 2:how is redundancy pay calculated
+questions people ask: 3:how is redundancy calculated; 3:how much is redundancy pay; 3:how much redundancy pay uk; 3:how much redundancy to pay; 3:how to calculate a redundancy payment; 2:how is redundancy pay calculated; 2:how much notice for redundancy; 2:how much notice for redundancy uk; 2:how much notice redundancy; 2:how much redundancy pay am i entitled to; 2:how much redundancy pay do i get; 2:how much redundancy pay do you get
+
+## ssp-calculator
+top: 4:how much ssp; 4:ssp; 4:ssp rate; 4:statutory sick pay; 4:statutory sick pay rates; 4:what is statutory sick leave; 4:what is statutory sick pay; 3:how much is ssp per week; 3:how much is statutory sick pay per week; 3:how much ssp per day; 3:how much ssp per week; 3:sick pay calculator
+not covered (words missing from page): 2:am i entitled to statutory sick pay; 2:how is ssp calculated; 2:how many days off work flu; 2:how much is ssp per month
+questions people ask: 4:how much ssp; 4:what is statutory sick leave; 4:what is statutory sick pay; 3:how much is ssp per week; 3:how much is statutory sick pay per week; 3:how much ssp per day; 3:how much ssp per week; 2:do i get paid for sick days; 2:do i get paid for sick leave; 2:do i get paid sick leave; 2:do i get paid sick pay; 2:how do you calculate sick days
+
+## shift-pattern-calculator
+top: 2:h pattern shift; 2:how many hours between shifts; 2:how many hours legally between shifts; 2:how many hours rest between shifts; 2:night shift pay at tesco; 2:night shift pay rate uk; 2:shift allowance; 2:shift allowance means; 2:shift dress pattern uk; 2:shift pattern; 2:shift pattern calculator; 2:shift pattern dress
+not covered (words missing from page): 2:how many hours legally between shifts; 2:night shift pay at tesco; 2:shift allowance means; 2:shift dress pattern uk; 2:shift pattern dress; 2:shift pattern meaning
+questions people ask: 2:how many hours between shifts; 2:how many hours legally between shifts; 2:how many hours rest between shifts; 1:how much does night shift pay; 1:how much is shift premium; 1:how much shift allowance in accenture; 1:how much shift allowance should i get; 1:how to calculate day and night shift hours in excel; 1:how to calculate night shift allowance; 1:how to calculate night shift hours in excel; 1:how to calculate shift allowance; 1:how to calculate shift differential
+
+## holiday-entitlement-calculator
+top: 4:calculating holiday entitlement; 4:calculating holiday leave; 4:holiday entitlement calculation; 3:calculating holiday entitlement uk; 3:holiday entitlement; 3:how many days holiday am i entitled to; 3:how many days of holiday am i entitled to; 3:how to calculate holiday entitlement; 2:apprentice holiday entitlement; 2:full time holiday entitlement; 2:holiday entitlement acas; 2:holiday entitlement apprentice
+not covered (words missing from page): 2:apprentice holiday entitlement; 2:holiday entitlement apprentice; 2:holiday entitlement calculator hmrc; 2:holiday entitlement calculator scotland; 2:holiday entitlement government; 2:holiday entitlement hmrc; 2:holiday entitlement scotland; 2:how is holiday calculated
+questions people ask: 3:how many days holiday am i entitled to; 3:how many days of holiday am i entitled to; 3:how to calculate holiday entitlement; 2:how is holiday calculated; 2:how many days holiday am i entitled to uk; 2:how many days holiday are you entitled to; 2:how many days holiday do you get a year; 2:how many days holiday per month; 2:how many days holiday uk; 2:how many days holidays; 2:how many days of holiday; 2:how many hours holiday am i entitled to
+
+## annual-leave-calculator
+top: 4:annual leave calculator; 3:annual leave calculator uk; 3:annual leave entitlement; 2:annual leave calculator gov; 2:annual leave calculator hours; 2:annual leave calculator in hours; 2:annual leave entitlement calculator; 2:annual leave entitlement uk; 2:annual leave entitlement united kingdom; 2:annual leave hours calculator; 2:how to calculate annual leave; 2:how to calculate annual leave entitlement
+not covered (words missing from page): 2:annual leave entitlement united kingdom; 2:how to calculate annual leave loading
+questions people ask: 2:how to calculate annual leave; 2:how to calculate annual leave entitlement; 2:how to calculate annual leave loading; 1:can my employer book my annual leave; 1:can my employer cancel my annual leave; 1:can my employer deny annual leave; 1:can my employer force me to take annual leave; 1:can my employer make me take annual leave; 1:can my employer refuse annual leave; 1:do i get paid annual leave; 1:do i get paid for annual leave; 1:do i get paid my annual leave when i resign
+
+## nhs-annual-leave-calculator
+top: 3:annual leave calculator nhs; 3:annual leave entitlement in nhs; 3:nhs annual leave; 3:nhs annual leave allowance; 3:nhs annual leave calculator; 3:nhs annual leave entitlement; 2:agenda for change annual leave; 2:agenda for change annual leave calculator; 2:agenda for change annual leave entitlement; 2:annual leave calculator agenda for change; 2:annual leave entitlement agenda for change; 2:annual leave entitlement calculator nhs
+not covered (words missing from page): 3:nhs annual leave allowance; 2:annual leave entitlement nhs consultant; 2:nhs annual leave policy
+questions people ask: 2:how many days annual leave nhs; 1:how do i calculate my nhs annual leave; 1:how many hours annual leave nhs; 1:how many hours annual leave nhs 10 years; 1:how many hours nhs annual leave; 1:how much annual leave nhs; 1:how much annual leave nhs 10 years service; 1:how to calculate annual leave nhs; 1:how to calculate nhs annual leave; 1:how to calculate nhs holiday entitlement; 1:how to work out holiday entitlement nhs; 1:how to work out nhs annual leave
+
+## pro-rata-holiday-calculator
+top: 3:pro rata holiday calculator; 2:annual leave calculator pro rata; 2:holiday entitlement calculator pro rata; 2:holiday entitlement pro rata; 2:how to calculate annual leave pro rata; 2:pro rata holiday allowance; 2:pro rata holiday calculator uk; 2:pro rata holiday entitlement; 2:pro rata holiday meaning; 2:pro rata holidays; 2:work out pro rata holiday entitlement
+not covered (words missing from page): 2:annual leave calculator pro rata; 2:how to calculate annual leave pro rata; 2:pro rata holiday meaning
+questions people ask: 2:how to calculate annual leave pro rata; 1:how many days holiday pro rata; 1:how to calculate annual leave on pro rata basis; 1:how to calculate holiday entitlement for a leaver; 1:how to calculate holiday entitlement pro rata; 1:how to calculate holiday pay pro rata; 1:how to calculate leaves on pro rata basis; 1:how to calculate pro rata annual leave entitlement; 1:how to calculate pro rata annual leave uk; 1:how to calculate pro rata holiday days; 1:how to calculate pro rata holiday entitlement; 1:how to calculate pro rata holiday pay
+
+## part-time-holiday-calculator
+top: 2:annual leave calculator part time; 2:holiday entitlement calculator part time; 2:holiday entitlement for part time workers; 2:holiday entitlement part time; 2:holiday pay for part time employees; 2:holiday pay for part time workers; 2:how to calculate holiday entitlement part time; 2:part time holiday entitlement; 2:part time holiday entitlement calculator; 2:part time staff holiday entitlement; 2:part time workers holiday entitlement
+not covered (words missing from page): 2:annual leave calculator part time; 2:holiday pay for part time employees
+questions people ask: 2:how to calculate holiday entitlement part time; 1:are part time staff entitled to holiday pay; 1:do part time get holiday pay; 1:how many days holiday for 4 days a week; 1:how much annual leave for part time; 1:how to calculate annual leave accrual for part time employees; 1:how to calculate annual leave for part time employees; 1:how to calculate annual leave for part time staff; 1:how to calculate annual leave part time; 1:how to calculate holiday entitlement for part time workers; 1:how to calculate holiday entitlement for part time workers uk; 1:how to calculate holiday for part time workers
+
+## nhs-scotland-pay-scales
+top: 3:nhs scotland pay bands; 3:nhs scotland pay scales; 3:nhs scotland pay scales 2026 27; 2:agenda for change pay scales scotland; 2:agenda for change scotland; 2:annual leave calculator nhs scotland; 2:band 5 nurse salary scotland; 2:band 6 nurse salary scotland; 2:nhs annual leave calculator scotland; 2:nhs band 3 salary scotland; 2:nhs band 4 salary scotland; 2:nhs band 5 salary scotland
+not covered (words missing from page): 2:annual leave calculator nhs scotland; 2:band 5 nurse salary scotland; 2:band 6 nurse salary scotland; 2:nhs annual leave calculator scotland; 2:nhs scotland maternity pay; 2:nhs scotland maternity pay calculator
+questions people ask: none
+
+## nhs-wales-pay-scales
+top: 2:agenda for change pay scales wales; 2:nhs pay scales wales; 2:nhs wales pay calculator; 2:nhs wales pay rise; 2:nhs wales pay scales
+not covered (words missing from page): none
+questions people ask: none
+
+## take-home-pay-calculator
+top: 5:take home pay calculator; 4:income tax; 4:income tax calculator; 4:income tax calculator uk; 4:income tax uk bands; 4:take home pay; 4:take home pay calculator uk; 3:gross to net; 3:gross to net calculator; 3:gross to net salary calculator; 3:how much income tax; 3:how much income tax do i pay
+not covered (words missing from page): 3:how much income tax should i be paying; 3:income tax department; 3:income tax uk brackets; 3:income tax uk percentage; 2:full time equivalent salary calculator
+questions people ask: 3:how much income tax; 3:how much income tax do i pay; 3:how much income tax should i be paying; 3:how much take home pay; 2:how much income tax do i pay uk; 2:how much income tax have i paid; 2:how much take home pay is 30k; 2:how much take home pay is 50k; 2:how to calculate income tax; 2:how to calculate income tax uk; 2:how to calculate take home pay; 2:how to calculate take home pay from salary
+
+## keeping-in-touch-days-calculator
+top: 3:keeping in touch days; 2:how many kit days can you do; 2:how many kit days do you get; 2:keeping in touch days maternity; 2:keeping in touch days maternity leave; 2:keeping in touch days parental leave; 2:kit days meaning
+not covered (words missing from page): 2:kit days meaning
+questions people ask: 2:how many kit days can you do; 2:how many kit days do you get; 1:are kit days mandatory; 1:are kit days paid; 1:can kit days be half days; 1:can you do kit days on annual leave; 1:do you have to do keeping in touch days; 1:how many keeping in touch days; 1:how many keeping in touch days are you allowed; 1:how many keeping in touch days can you work; 1:how many keeping in touch days do you get; 1:how many kit days
+
+## employer-ni-calculator
+top: 3:employer national insurance contributions calculator; 3:employer ni; 3:employer ni calculator; 3:employer ni contribution rates; 3:employer ni contributions; 3:employer ni contributions calculator; 3:employer ni rates; 3:employer ni rates 2025 26; 3:employer nic; 3:employer nic rates; 3:employment allowance; 3:employment allowance 2025 26
+not covered (words missing from page): 3:employer nic; 3:employer nic rates; 3:employment allowance eligibility; 2:cost of employment tribunal; 2:employer national insurance meaning
+questions people ask: 2:how much is employer national insurance; 2:how to calculate employer ni; 2:how to calculate employer ni contributions; 1:how do you calculate employers national insurance contributions; 1:how much does it cost to employ someone uk; 1:how much employer national insurance; 1:how much employer national insurance do i pay; 1:how much employer ni to pay; 1:how much employer ni to pay calculator; 1:how much employers national insurance do i pay; 1:how much employment allowance; 1:how much employment allowance can i claim
+
+## average-weekly-earnings-calculator
+top: 2:average weekly earnings
+not covered (words missing from page): none
+questions people ask: none
+
+## nhs-band-5-salary
+top: 4:nhs band 5 salary; 4:nhs pay band 5; 4:nhs pay scales band 5; 3:band 5 nurse salary; 3:salary for band 5 nurse; 3:salary of band 5 nurse; 2:band 5 nurse salary nhs; 2:band 5 nurse salary uk; 2:nhs band 5 hourly rate; 2:nhs band 5 nurse hourly rate; 2:nhs band 5 pay scale; 2:nhs band 5 salary 2026
+not covered (words missing from page): none
+questions people ask: 1:how much annual leave nhs band 5; 1:how much do band 5 nhs get paid; 1:how much is band 5 nhs pay; 1:how much is band 5 salary; 1:how much is nhs band 5 salary
+
+## nhs-band-2-salary
+top: 3:band 2 salary in nhs; 3:nhs band 2 salary; 3:nhs band 2 salary scale; 2:nhs band 2 pay per hour; 2:nhs band 2 salary 2026; 2:nhs band 2 salary per hour
+not covered (words missing from page): none
+questions people ask: 1:how much is band 2 nhs pay per hour; 1:how much is nhs pay band 2
+
+## nhs-band-3-salary
+top: 3:nhs band 3 salary; 2:nhs band 3 pay per hour; 2:nhs band 3 pay rise 2026; 2:nhs band 3 salary 2026; 2:nhs band 3 salary 2026 27; 2:nhs pay band 3
+not covered (words missing from page): 2:nhs band 3 pay rise 2026
+questions people ask: 1:how much is band 3 nhs pay per hour
+
+## bank-holidays-2027
+top: 5:bank holidays 2027; 4:bank holidays 2027 uk; 3:how many bank holidays in 2027; 2:bank holidays 2027 and 2028; 2:bank holidays 2027 scotland; 2:bank holidays 2027 uk calendar; 2:bank holidays 2027 uk england; 2:bank holidays 2027 uk gov uk; 2:bank holidays 2027 wales; 2:bank holidays for 2027; 2:how many bank holidays in 2027 uk
+not covered (words missing from page): 2:bank holidays 2027 uk calendar
+questions people ask: 3:how many bank holidays in 2027; 2:how many bank holidays in 2027 uk
+
+## bonus-tax-calculator
+top: 3:bonus tax calculator; 3:bonus tax calculator uk; 2:bonus tax; 2:bonus tax uk; 2:bonus taxation uk; 2:how much bonus taxed
+not covered (words missing from page): 2:bonus taxation uk
+questions people ask: 2:how much bonus taxed; 1:how much tax bonus calculator; 1:how to calculate bonus tax; 1:how to calculate bonus tax in ethiopia; 1:how to calculate holiday bonus; 1:how to calculate pro rata bonus; 1:what is statutory bonus in salary; 1:what is statutory bonus in salary slip
+
+## bradford-factor-calculator
+top: 3:bradford factor; 3:bradford factor calculator; 3:bradford factor score; 3:bradford factor score calculator; 2:bradford factor calculator uk; 2:bradford factor chart; 2:how to calculate bradford factor; 2:how to calculate bradford score
+not covered (words missing from page): 2:bradford factor chart
+questions people ask: 2:how to calculate bradford factor; 2:how to calculate bradford score; 1:how to calculate a bradford score; 1:how to calculate bradford factor score; 1:how to work out bradford score calculator; 1:how to work out your bradford factor; 1:is the bradford factor fair; 1:is the bradford factor legal; 1:is the bradford score legal; 1:what does the bradford factor measure; 1:what is the bradford factor and how does it work; 1:what is the bradford factor in hr
+
+## nhs-pay-scales
+top: 4:agenda for change; 4:agenda for change pay bands; 4:agenda for change pay rates; 4:agenda for change pay scales; 4:nhs band pay scales; 4:nhs jobs pay scales; 4:nhs pay band; 4:nhs pay band scales; 4:nhs pay scales; 4:nhs salary banding; 4:nhs salary scales; 3:agenda for change 2026
+not covered (words missing from page): 4:nhs salary banding; 3:nhs pay rise 2027; 2:agenda for change pay rise; 2:agenda for change pay rise 2026
+questions people ask: 1:how long is maternity leave nhs; 1:how long is maternity leave uk nhs; 1:how much is band 8 nhs pay; 1:how much is nhs redundancy pay england; 1:how much maternity pay will i get nhs; 1:how much will i take home nhs; 1:how to work out maternity pay nhs; 1:how to work out pro rata salary nhs
+
+## nhs-pay-calculator
+top: 3:nhs take home pay; 3:nhs take home pay calculator; 3:nhs take home pay calculator 26 27; 2:agenda for change calculator; 2:agenda for change pay calculator; 2:nhs agenda for change pay calculator; 2:nhs pay band calculator; 2:nhs pay scale calculator; 2:nhs take home pay calculator 2026; 2:nhs take home pay calculator 26 27 gov uk; 2:nhs take home pay calculator part time
+not covered (words missing from page): none
+questions people ask: none
+
+## pay-rise-calculator
+top: 3:pay rise 2026; 2:pay rise 2027; 2:pay rise april; 2:pay rise april 2026; 2:pay rise calculator uk; 2:pay rise for nurses; 2:pay rise for teaching assistants; 2:pay rise in april; 2:pay rise in uk; 2:pay rise mps; 2:pay rise or pay raise; 2:pay rise public sector
+not covered (words missing from page): 2:pay rise for nurses; 2:pay rise for teaching assistants; 2:pay rise public sector; 2:pay rise unison
+questions people ask: 1:how do i calculate my pay rise; 1:how to calculate pay rise; 1:how to calculate pay rise percentage; 1:how to calculate retroactive pay increase
+
+## notice-period-calculator
+top: 3:how much notice do i have to give; 3:notice period; 3:notice period meaning; 3:probation period; 2:how much notice do i need to give uk; 2:how much notice employer give; 2:how much notice to give employer; 2:post employment notice pay; 2:probation period at work; 2:probation period meaning; 2:probation period uk; 2:probation period uk employment law
+not covered (words missing from page): 3:notice period meaning; 2:post employment notice pay; 2:probation period meaning; 2:probation period uk employment law; 2:probation period uk law; 2:probation period uk law changes
+questions people ask: 3:how much notice do i have to give; 2:how much notice do i need to give uk; 2:how much notice employer give; 2:how much notice to give employer; 2:what is statutory notice; 2:what is statutory notice period; 2:what is statutory notice period uk; 1:can an employer take you off the schedule without notice; 1:can my employer change my schedule without notice; 1:can my employer enforce 3 month notice period; 1:can my employer extend my notice period; 1:can my employer extend my probation period
+
+## jury-service-pay-calculator
+top: 3:jury service loss of earnings; 3:jury service pay; 2:do i get paid for jury duty; 2:do you get paid jury duty; 2:jury duty pay uk; 2:jury service loss of earnings form; 2:jury service loss of earnings not enough; 2:jury service pay uk
+not covered (words missing from page): 2:do i get paid for jury duty; 2:do you get paid jury duty; 2:jury duty pay uk; 2:jury service loss of earnings not enough
+questions people ask: 2:do i get paid for jury duty; 2:do you get paid jury duty; 1:can i claim loss of earnings for jury service; 1:can i get paid for jury duty; 1:can my employer get me out of jury duty; 1:do i get paid by my employer for jury duty; 1:do i get paid during jury duty; 1:do i get paid jury duty; 1:do i get paid while on jury duty; 1:do you get full pay on jury service; 1:do you get paid jury service; 1:how much jury duty pay
+
+## timesheet-calculator
+top: 2:hours calculator timesheet; 2:timesheet example; 2:timesheet excel template; 2:timesheet fieldglass; 2:timesheet for employees; 2:timesheet for work; 2:timesheet format in excel; 2:timesheet fraud; 2:timesheet gif; 2:timesheet hays; 2:timesheet hours calculator; 2:timesheet meme
+not covered (words missing from page): 2:timesheet excel template; 2:timesheet fieldglass; 2:timesheet format in excel; 2:timesheet fraud; 2:timesheet gif; 2:timesheet hays; 2:timesheet meme; 2:timesheet miracle salad; 2:timesheet mobile; 2:timesheet online; 2:timesheet programs; 2:timesheet randstad; 2:timesheet reminder; 2:timesheet reminder meme; 2:timesheet sample
+questions people ask: 1:can my employer adjust my timecard
+
+## shared-parental-leave-calculator
+top: 3:shared parental leave; 3:shared parental leave and paternity leave; 3:shared parental leave how does it work; 3:shared parental leave uk; 2:shared parental leave and pay; 2:shared parental leave calculator; 2:shared parental leave eligibility; 2:shared parental leave forms; 2:shared parental leave gov; 2:shared parental leave gov uk; 2:shared parental leave pay
+not covered (words missing from page): none
+questions people ask: 1:can you take shared parental leave at the same time
+
+## term-time-only-salary-calculator
+top: 2:holidays term time; 2:term time holiday; 2:term time holidays 2026; 2:term time only; 2:term time only meaning; 2:term time only nursery
+not covered (words missing from page): 2:term time only meaning; 2:term time only nursery
+questions people ask: 1:how many days is term time only; 1:how many hours is term time only; 1:how to calculate holiday entitlement for term time workers; 1:how to calculate pro rata salary term time only; 1:how to calculate pro rata term time salary; 1:how to calculate term time only pay; 1:how to calculate term time only salary; 1:how to work out pro rata for term time; 1:how to work out pro rata term time only salary
+
+## compressed-hours-calculator
+top: 2:compressed hours; 2:compressed hours calculator; 2:compressed hours meaning; 2:compressed hours working
+not covered (words missing from page): 2:compressed hours meaning
+questions people ask: 1:how do compressed hours work; 1:when was the 4 day week in uk
+
+## toil-calculator
+top: 2:time off in lieu policy; 2:time off in lieu policy uk; 2:toil boil and bubble; 2:toil drudgery crossword clue; 2:toil work meaning
+not covered (words missing from page): 2:toil boil and bubble; 2:toil drudgery crossword clue; 2:toil work meaning
+questions people ask: 1:do you get paid for time off in lieu; 1:how is time off in lieu calculated; 1:is time off in lieu paid; 1:what is off in lieu leave
+
+## maternity-leave-calculator
+top: 4:maternity leave in uk; 3:how long is maternity leave; 3:how long is maternity leave in the uk; 2:how long does maternity leave last; 2:how long maternity leave do you get; 2:how much is maternity leave pay; 2:how much maternity leave do men get; 2:how much maternity leave do you get; 2:how much maternity leave do you get in the uk; 2:how much maternity leave uk; 2:maternity leave form; 2:maternity leave gifts
+not covered (words missing from page): 2:maternity leave gifts; 2:maternity leave government; 2:maternity leave meaning; 2:maternity leave out of office; 2:maternity leave out of office message; 2:maternity leave out of office message uk; 2:maternity leave policy; 2:maternity leave scotland; 2:maternity leave wishes
+questions people ask: 3:how long is maternity leave; 3:how long is maternity leave in the uk; 2:how long does maternity leave last; 2:how long maternity leave do you get; 2:how much is maternity leave pay; 2:how much maternity leave do men get; 2:how much maternity leave do you get; 2:how much maternity leave do you get in the uk; 2:how much maternity leave uk; 1:do i get paid during maternity leave; 1:do i get paid maternity leave; 1:do i get paid while on maternity leave
+
+## mileage-allowance-calculator
+top: 3:mileage allowance; 3:mileage allowance 2026; 3:mileage allowance hmrc; 3:mileage cost calculator; 3:working from home allowance; 2:hmrc mileage calculator; 2:how much mileage allowance; 2:mileage allowance 2025; 2:mileage allowance 2025 26; 2:mileage allowance 2026 uk; 2:mileage allowance for electric cars; 2:mileage allowance relief
+not covered (words missing from page): 3:mileage cost calculator; 2:mileage allowance for electric cars; 2:mileage allowance self employed; 2:mileage cost calculator uk; 2:mileage reimbursement calculator; 2:working from home allowance self employed
+questions people ask: 2:how much mileage allowance; 1:how much is mileage allowance for self employed; 1:how much is mileage allowance uk; 1:how much is the hmrc working from home allowance; 1:how much mileage allowance can i claim; 1:how much mileage deduction; 1:how much mileage deduction for 2025; 1:how much mileage reimbursement; 1:how much mileage reimbursement for 2024; 1:how much mileage reimbursement for 2025; 1:how much mileage reimbursement for 2026; 1:how much working from home allowance can i claim
+
+## backdated-pay-calculator
+top: 3:pay arrears; 3:pay arrears meaning; 2:backdated pay
+not covered (words missing from page): 3:pay arrears meaning
+questions people ask: 1:how are arrears paid; 1:how does backdated pay work; 1:how much arrears do i owe; 1:how much backdated pay will i get; 1:how to calculate arrears; 1:how to calculate backdated pay; 1:how to calculate backdated pay rise; 1:how to calculate salary arrears; 1:what are arrears payments; 1:what does arrears pay mean; 1:what does backdated pay mean; 1:what does payment arrears mean
+
+## nhs-band-4-salary
+top: 3:band 4 salary in nhs; 3:nhs band 4 pay rate; 3:nhs band 4 salary; 3:nhs pay band 4; 2:nhs band 4 hourly rate; 2:nhs band 4 pay scale; 2:nhs band 4 salary 2026 27
+not covered (words missing from page): none
+questions people ask: 1:how much is band 4 nhs pay
+
+## nhs-band-6-salary
+top: 4:band 6 nurse salary nhs; 4:nhs band 6 salary; 4:nhs band 6 salary scale; 4:nhs band 6 wages; 3:agenda for change band 6; 3:band 6 nurse salary; 3:salary for band 6 nurse; 3:salary of band 6 nurse; 2:band 6 mental health nurse salary; 2:band 6 nurse salary uk; 2:hourly rate band 6 nhs; 2:how much does a band 6 nurse earn
+not covered (words missing from page): 4:nhs band 6 wages; 2:band 6 mental health nurse salary
+questions people ask: 2:how much does a band 6 nurse earn; 1:how much is band 6 nhs pay
+
+## nhs-band-7-salary
+top: 4:nhs band 7 salary; 4:nhs band 7 wages; 4:nhs pay band 7; 3:agenda for change band 7; 3:band 7 nurse salary; 2:band 7 nurse salary uk
+not covered (words missing from page): 4:nhs band 7 wages; 3:band 7 nurse salary; 2:band 7 nurse salary uk
+questions people ask: 1:how much is band 7 nhs pay
+
+## pro-rata-salary-calculator
+top: 3:part time calculator salary; 3:part time salary calculator; 3:part time work salary calculator; 3:pro rata a salary; 3:pro rata salary calculator; 3:pro rata salary calculator uk; 2:how do you pro rata salary; 2:how to calculate part time pay; 2:how to calculate part time salary; 2:part time salary; 2:part time salary average; 2:part time salary calculator uk
+not covered (words missing from page): 2:part time salary average; 2:pro rata pay definition; 2:pro rata pay meaning; 2:pro rata salary definition; 2:pro rata salary meaning
+questions people ask: 2:how do you pro rata salary; 2:how to calculate part time pay; 2:how to calculate part time salary; 1:how to calculate pro rata; 1:how to calculate pro rata amount; 1:how to calculate pro rata basis; 1:how to calculate pro rata charges; 1:how to calculate pro rata hours; 1:how to calculate pro rata in excel; 1:how to calculate pro rata insurance; 1:how to calculate pro rata insurance premium; 1:how to calculate pro rata investment amount
+
+## teacher-pay-calculator
+top: 4:teacher pay scale; 3:calculate teacher salary; 3:leadership pay scale for teachers; 3:m6 teacher salary; 3:main pay scale for teachers; 3:teacher pay rise 2026; 3:teacher pay rise 2026 27; 3:teacher pay scale 2026; 3:teacher pay scale 2026 27; 3:teacher pay scale 26 27; 3:teacher pay scale leadership; 3:teacher pay scale london
+not covered (words missing from page): 3:leadership pay scale for teachers; 3:teacher pay rise 2026; 3:teacher pay rise 2026 27; 3:teacher pay scale leadership; 2:maternity leave for teachers; 2:maternity pay for teachers uk; 2:maternity pay teachers scotland; 2:paternity leave teachers; 2:pay rise teachers 2026; 2:shared parental leave for teachers; 2:shared parental leave teachers
+questions people ask: 2:how many days holiday do teachers get; 1:how long is maternity leave uk teachers; 1:how much does teacher salary; 1:how much is the new salary scale for teachers; 1:how much maternity pay do teachers get; 1:how much maternity pay do teachers get uk; 1:what are the new teacher pay scales
+
+## teacher-resignation-dates-calculator
+top: 3:notice period for teachers; 3:notice period teachers; 3:teacher notice period; 3:teacher resignation dates; 2:how much notice does a teacher have to give; 2:teacher notice period uk; 2:teacher resignation dates 2026; 2:teacher resignation letter uk
+not covered (words missing from page): 2:teacher resignation letter uk
+questions people ask: 2:how much notice does a teacher have to give; 1:how long is a teachers notice period; 1:when can teachers give notice
+
+## unpaid-parental-leave-calculator
+top: 3:unpaid parental leave; 3:unpaid parental leave uk; 2:unpaid parental leave entitlement
+not covered (words missing from page): none
+questions people ask: 1:how much paid parental leave; 1:how much paid parental leave 2025; 1:how much paid parental leave do you get; 1:how much parental leave uk; 1:how much unpaid parental leave can i take
+
+## gender-pay-gap-calculator
+top: 3:gender pay gap; 3:gender pay gap reporting; 3:gender pay gap uk; 2:gender pay gap calculator; 2:gender pay gap statistics; 2:gender pay gap uk reporting; 2:gender pay gap uk statistics; 2:how to calculate gender pay gap
+not covered (words missing from page): 2:gender pay gap statistics; 2:gender pay gap uk statistics
+questions people ask: 2:how to calculate gender pay gap; 1:how gender pay gap is calculated; 1:how large is the gender pay gap; 1:how much has the gender pay gap decreased; 1:how much is the gender pay gap uk; 1:how to calculate gender pay gap in excel; 1:how to calculate gender pay gap percentage; 1:how to calculate gender pay gap uk; 1:how to calculate pay gap; 1:how to calculate unadjusted gender pay gap; 1:how to measure gender pay gap
+
+## national-insurance-calculator
+top: 4:national insurance; 4:national insurance contributions; 4:national insurance number; 3:employee national insurance; 3:how much national insurance; 3:how much national insurance do i pay; 3:how to calculate national insurance; 3:national insurance calculator; 3:national insurance number check; 3:national insurance number uk; 3:national insurance rates; 3:national insurance uk
+not covered (words missing from page): 4:national insurance contributions; 4:national insurance number; 3:national insurance number check; 3:national insurance number uk; 2:how much national insurance do i pay self employed; 2:how much national insurance have i paid; 2:how much national insurance should i pay; 2:how to calculate national insurance contributions; 2:national insurance calculator for self employed; 2:national insurance calculator hmrc
+questions people ask: 3:how much national insurance; 3:how much national insurance do i pay; 3:how to calculate national insurance; 2:how much national insurance do employers pay; 2:how much national insurance do i pay calculator; 2:how much national insurance do i pay self employed; 2:how much national insurance do you pay; 2:how much national insurance have i paid; 2:how much national insurance should i pay; 2:how to calculate national insurance contributions; 2:how to calculate national insurance tax; 2:how to calculate national insurance uk
+
+## pay-in-lieu-of-notice-calculator
+top: 3:pay in lieu of notice; 2:pay in lieu of notice definition; 2:pay in lieu of notice meaning; 2:pay in lieu of notice redundancy; 2:pay in lieu of notice uk; 2:payment in lieu of notice and redundancy; 2:payment in lieu of notice definition; 2:payment in lieu of notice meaning; 2:payment in lieu of notice redundancy; 2:payment in lieu of notice uk; 2:pilon ankle fracture; 2:pilon calculator
+not covered (words missing from page): 2:pay in lieu of notice definition; 2:pay in lieu of notice meaning; 2:payment in lieu of notice definition; 2:payment in lieu of notice meaning; 2:pilon ankle fracture; 2:pilon ltd; 2:pilon payment meaning; 2:piloncillo
+questions people ask: 1:how does pay in lieu of notice work; 1:how is pay in lieu of notice calculated; 1:how many weeks pay in lieu of notice; 1:how much pay in lieu of notice; 1:how to calculate pay in lieu of notice; 1:how to calculate salary in lieu of notice; 1:is pay in lieu of notice pensionable uk
+
+## pension-contributions-calculator
+top: 3:auto enrolment; 3:auto enrolment pension; 3:pension contributions; 3:pension contributions calculator; 3:pension contributions limits; 3:pension contributions tax relief; 3:qualifying earnings for pension; 3:workplace pension; 2:auto enrolment age; 2:auto enrolment minimum contributions; 2:auto enrolment pension calculator; 2:auto enrolment pension contributions
+not covered (words missing from page): 3:pension contributions limits; 2:pension contributions whilst on maternity leave
+questions people ask: 2:how much pension contributions; 2:how to calculate pension contributions; 2:how to work out pension contributions; 1:how much is auto enrolment; 1:how much is auto enrolment pension; 1:how much pension contributions can i make; 1:how much pension contributions should i make; 1:how much pension will i pay on auto enrolment; 1:how much will auto enrolment cost employers; 1:how much workplace pension do i pay; 1:how much workplace pension should i pay; 1:how much workplace pension will i get
+
+## salary-sacrifice-calculator
+top: 4:salary sacrifice; 4:salary sacrifice car; 3:salary sacrifice calculator; 3:salary sacrifice calculator car; 3:salary sacrifice car scheme; 3:salary sacrifice changes; 3:salary sacrifice electric car; 3:salary sacrifice pension; 3:salary sacrifice pension calculator; 3:salary sacrifice scheme; 2:salary sacrifice calculator hmrc; 2:salary sacrifice calculator uk
+not covered (words missing from page): 3:salary sacrifice electric car; 2:salary sacrifice calculator hmrc
+questions people ask: 1:how much can you salary sacrifice uk; 1:how much salary sacrifice; 1:how much salary sacrifice calculator; 1:how much salary sacrifice can i do; 1:how much salary sacrifice can i make; 1:how much salary sacrifice can i make to super; 1:how much salary sacrifice can you do; 1:how much salary sacrifice pension uk; 1:how much salary sacrifice per year; 1:how much salary sacrifice should i do; 1:how much salary sacrifice super; 1:how to calculate salary sacrifice
+
+## staff-turnover-calculator
+top: 2:employee turnover rate; 2:employee turnover rate formula; 2:how to calculate employee retention rate; 2:how to calculate employee turnover; 2:how to calculate employee turnover rate; 2:how to calculate labour turnover; 2:how to calculate labour turnover rate; 2:how to calculate staff turnover; 2:how to calculate staff turnover percentage; 2:staff turnover; 2:staff turnover calculation; 2:staff turnover definition
+not covered (words missing from page): 2:employee turnover rate; 2:employee turnover rate formula; 2:how to calculate employee retention rate; 2:how to calculate employee turnover; 2:how to calculate employee turnover rate; 2:how to calculate labour turnover; 2:how to calculate labour turnover rate; 2:staff turnover definition; 2:staff turnover meaning
+questions people ask: 2:how to calculate employee retention rate; 2:how to calculate employee turnover; 2:how to calculate employee turnover rate; 2:how to calculate labour turnover; 2:how to calculate labour turnover rate; 2:how to calculate staff turnover; 2:how to calculate staff turnover percentage; 1:how much does staff turnover cost; 1:how to calculate annual turnover rate; 1:how to calculate employee attrition rate; 1:how to calculate employee costs as a percentage of turnover; 1:how to calculate employee turnover in excel
+
+## student-loan-repayment-calculator
+top: 4:student loan repayment; 4:student loan repayment calculator; 3:student loan repayment plan 2; 3:student loan repayment plans; 3:student loan repayment threshold; 3:student loan repayment uk; 2:how much student loan repayment; 2:how to calculate student loan repayment; 2:postgraduate loan repayment; 2:postgraduate loan repayment calculator; 2:postgraduate loan repayment threshold; 2:student loan repayment calculator based on salary
+not covered (words missing from page): 2:student loan repayment calculator based on salary
+questions people ask: 2:how much student loan repayment; 2:how to calculate student loan repayment; 1:do postgraduate loans get written off; 1:how much postgraduate loan do i pay back; 1:how much student loan repayment calculator; 1:how much student loan repayment calculator uk
+
+## statutory-guarantee-pay-calculator
+top: 2:statutory guarantee pay; 2:statutory guarantee payment
+not covered (words missing from page): none
+questions people ask: 1:how does lay off pay work; 1:how much is statutory guarantee pay; 1:what is short time working; 1:what is statutory guarantee pay; 1:who pays statutory guarantee pay
+
+## neonatal-care-leave-calculator
+top: 3:neonatal care leave; 2:neonatal care leave and pay; 2:what is neonatal care
+not covered (words missing from page): none
+questions people ask: 2:what is neonatal care; 1:how much is neonatal care leave pay; 1:how much is neonatal care pay; 1:how much is statutory neonatal care pay; 1:what is statutory neonatal care pay
+
+## tax-week-calculator
+top: 2:how many tax weeks in a year; 2:payroll calendar; 2:tax week; 2:tax week calculator; 2:tax week calendar
+not covered (words missing from page): 2:payroll calendar; 2:tax week calendar
+questions people ask: 2:how many tax weeks in a year; 1:how many tax weeks in 24 25; 1:how many tax weeks in 25 26; 1:how much tax weekly; 1:how much tax weekly calculator; 1:how to calculate tax weekly; 1:how to calculate tax weekly pay; 1:what is a payroll calendar
+
+## apprenticeship-levy-calculator
+top: 3:apprenticeship levy; 2:apprenticeship levy account; 2:apprenticeship levy allowance; 2:apprenticeship levy explained; 2:apprenticeship levy funding; 2:apprenticeship levy uk; 2:how to calculate apprenticeship levy
+not covered (words missing from page): 2:apprenticeship levy account; 2:apprenticeship levy explained; 2:apprenticeship levy funding
+questions people ask: 2:how to calculate apprenticeship levy; 1:how to work out apprenticeship levy
+
+## direct-earnings-attachment-calculator
+top: 4:direct earnings attachment; 3:attachment of earnings order; 3:what is direct earnings attachment; 2:attachment of earnings; 2:attachment of earnings calculator; 2:direct earnings attachment calculator; 2:direct earnings attachment contact number; 2:direct earnings attachment deduction; 2:direct earnings attachment notice; 2:direct earnings attachment standard rate; 2:how much can attachment of earnings take; 2:what is attachment of earnings
+not covered (words missing from page): 2:direct earnings attachment contact number; 2:direct earnings attachment notice
+questions people ask: 3:what is direct earnings attachment; 2:how much can attachment of earnings take; 2:what is attachment of earnings; 1:how many attachment of earnings can i have; 1:how many attachment of earnings orders can i have; 1:how much attachment of earnings; 1:how much can attachment of earnings take gov uk; 1:how much do attachment of earnings take; 1:how to calculate attachment of earnings order; 1:how to find out attachment of earnings; 1:how to work out attachment of earnings
+
+## unfair-dismissal-compensation-calculator
+top: 3:settlement agreement; 3:settlement agreement solicitors; 3:unfair dismissal compensation; 2:basic award calculator; 2:settlement agreement calculator; 2:settlement agreement calculator uk; 2:settlement agreement divorce; 2:settlement agreement sample; 2:settlement agreement solicitors reviews; 2:settlement agreement template; 2:settlement agreement uk; 2:unfair dismissal compensation calculator
+not covered (words missing from page): 3:settlement agreement solicitors; 2:settlement agreement divorce; 2:settlement agreement sample; 2:settlement agreement solicitors reviews; 2:settlement agreement template
+questions people ask: 1:how much compensation for unfair dismissal uk; 1:how much does a settlement agreement cost; 1:how much does an employment tribunal cost uk; 1:how much is a reasonable settlement agreement; 1:how much settlement agreement; 1:how much should a settlement agreement be; 1:how much tax on settlement agreement; 1:how much unfair dismissal compensation; 1:how to calculate a settlement agreement figure; 1:how to calculate basic award; 1:how to calculate unfair dismissal compensation; 1:what is the average payout at an employment tribunal
+
+## carers-leave-calculator
+top: 3:carers leave; 3:carers leave nhs; 2:carers leave entitlement; 2:carers leave meaning; 2:carers leave uk
+not covered (words missing from page): 2:carers leave meaning
+questions people ask: 1:how long can you take carer's leave for; 1:how many days carer's leave are you entitled to; 1:how much carers leave am i entitled to; 1:how much carers leave can you take; 1:how much carers leave do you get; 1:how much carers leave do you get a year; 1:how much carers leave do you get nhs; 1:how much carers leave do you get per year
+
+## company-car-tax-calculator
+top: 4:p11d; 3:company car tax; 3:company car tax calculator; 3:company car tax calculator uk; 3:p11d calculator; 3:p11d deadline; 3:p11d form; 3:p11d meaning; 2:company car tax bands; 2:company car tax calculator hmrc; 2:company car tax on electric cars; 2:company car tax on hybrid cars
+not covered (words missing from page): 3:p11d deadline; 3:p11d meaning; 2:how much company car tax will i pay; 2:p11d amendment; 2:p11d deadline 2026; 2:p11db
+questions people ask: 2:how much company car tax; 2:how much company car tax will i pay; 2:how to calculate company car tax; 2:what is p11d value; 1:how is p11d calculated; 1:how much company car tax am i paying; 1:how much company car tax calculator; 1:how much company car tax will i pay calculator; 1:how much is p11d tax; 1:how to calculate company car tax uk; 1:how to calculate p11d; 1:how to calculate p11d medical insurance
+
+## fte-calculator
+top: 3:fte; 3:fte meaning; 3:full time equivalent meaning; 2:fte airport; 2:fte calculator; 2:fte calculator uk; 2:fte employee; 2:fte jerez; 2:fte stands for; 2:full time equivalent; 2:full time equivalent calculator; 2:full time equivalent fte
+not covered (words missing from page): 3:fte meaning; 3:full time equivalent meaning; 2:fte airport; 2:fte jerez
+questions people ask: 2:how to calculate fte; 2:how to calculate full time equivalent; 2:what is fte full time equivalent; 1:how to calculate fte based on hours; 1:how to calculate fte based on hours worked; 1:how to calculate fte employees; 1:how to calculate fte equivalent; 1:how to calculate fte for a project; 1:how to calculate fte for part time employees; 1:how to calculate fte from hours; 1:how to calculate fte per month; 1:how to calculate fte salary
+
+## nhs-band-8a-salary
+top: 3:nhs band 8a salary; 3:nhs pay band 8a
+not covered (words missing from page): none
+questions people ask: 1:how much is band 8a nhs pay
+
+## net-to-gross-salary-calculator
+top: 4:net to gross salary calculator uk; 3:net to gross income calculator; 3:net to gross salary calculator; 2:net to gross; 2:net to gross calculator; 2:net to gross calculator uk; 2:net to gross calculator uk gov; 2:net to gross pay calculator; 2:net to gross pay uk
+not covered (words missing from page): none
+questions people ask: 1:how to calculate net to gross pay
+
+## nhs-band-8c-salary
+top: 3:band 8c nhs salary
+not covered (words missing from page): none
+questions people ask: none
+
+## nhs-band-8b-salary
+top: 3:nhs band 8b salary
+not covered (words missing from page): none
+questions people ask: none

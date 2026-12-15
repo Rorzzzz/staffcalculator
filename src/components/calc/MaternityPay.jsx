@@ -1,7 +1,8 @@
 import { smp } from '../../lib/calc/family.js';
 import { money } from '../../lib/calc/format.js';
 import { formatDate, addDays } from '../../lib/calc/dates.js';
-import { useForm, n, Calc, Field, Fields, Result, Steps } from './ui.jsx';
+import { useForm, useMode, n, Calc, Seg, Field, Fields, Result, Steps } from './ui.jsx';
+import { rateOn } from '../../data/rates.js';
 
 /** Shared by maternity and adoption pay pages. */
 export function StatPayTable({ out }) {
@@ -25,6 +26,18 @@ export function StatPayTable({ out }) {
   );
 }
 
+/** Employer reclaim from HMRC (SMP, SPP, ShPP, SAP): 92%, or 109% if Class 1 NI last tax year was £45,000 or less. */
+export function ReclaimSeg({ value, onChange }) {
+  return <Seg label="Employer’s total Class 1 NI last tax year" options={[['Over £45,000', 'std'], ['£45,000 or less', 'small']]} value={value} onChange={onChange} small />;
+}
+export function reclaimRows(total, size) {
+  if (!(total > 0)) return [];
+  const r = rateOn('tax').recovery;
+  const pct = size === 'small' ? r.small : r.standard;
+  const back = Math.round(total * pct * 100) / 100;
+  return [[`Employer reclaims (${Math.round(pct * 100)}%)`, money(back)], ['Cost to the employer', back > total ? `${money(back - total)} gained` : money(Math.round((total - back) * 100) / 100)]];
+}
+
 /** Notes on April rate changes, shared by maternity and adoption pay. */
 export function RateNotes({ out }) {
   return (<>
@@ -35,7 +48,9 @@ export function RateNotes({ out }) {
 }
 
 export default function MaternityPay() {
-  const [s, set] = useForm({ awe: '300', start: '' });
+  const [mode, setMode] = useMode();
+  const adv = mode === 'advanced';
+  const [s, set] = useForm({ awe: '300', start: '', size: 'std' });
   const out = smp({ awe: n(s.awe, { allowZero: false }), startDate: s.start || null });
   const ok = out.status === 'ok';
   const inputs = (
@@ -46,6 +61,7 @@ export default function MaternityPay() {
         <Field label="Maternity pay starts" sub="Optional – to show pay dates" type="date" value={s.start} onInput={(v) => set({ start: v })} />
       </Fields>
       <div class="hint" style={{ marginTop: '-12px' }}>Don’t know the start date? Use the <a href="/maternity-leave-calculator">maternity leave calculator</a>.</div>
+      {adv && <ReclaimSeg value={s.size} onChange={(v) => set({ size: v })} />}
     </>
   );
   const result = (
@@ -55,8 +71,8 @@ export default function MaternityPay() {
       {ok && <StatPayTable out={out} />}
       {ok && out.dates && <div class="r-accent">Pay ends {formatDate(out.dates.payEnd)}. With 52 weeks’ leave, they return on {formatDate(out.dates.returnDate)}.</div>}
       {ok && <RateNotes out={out} />}
-      {ok && <Steps rows={[['90% of earnings', money(out.higher)], ['Weeks 7–39', out.lowerIsNinety ? '90% (below the standard rate)' : `Standard rate £${out.standard}`]]} />}
+      {ok && <Steps rows={[['90% of earnings', money(out.higher)], ['Weeks 7–39', out.lowerIsNinety ? '90% (below the standard rate)' : `Standard rate £${out.standard}`], ...(adv && out.eligible ? reclaimRows(out.total, s.size) : [])]} />}
     </Result>
   );
-  return <Calc example={!s._touched} inputs={inputs} result={result} />;
+  return <Calc example={!s._touched} inputs={inputs} result={result} mode={mode} onMode={setMode} />;
 }

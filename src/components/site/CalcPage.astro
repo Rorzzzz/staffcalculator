@@ -15,6 +15,7 @@ const cat = catById(c.cat);
 const k = CONTENT[slug];
 if (!k) throw new Error('No content for ' + slug);
 const sources = c.sources.map((s) => SRC[s]).filter(Boolean);
+const srcLabel = (u) => u.includes('publications.scot.nhs.uk') ? 'Scottish Government' : u.includes('nhs.wales') ? 'Welsh Government' : u.includes('pensions.gov.scot') ? 'Scottish Public Pensions Agency' : u.includes('legislation.gov.uk') ? 'legislation.gov.uk' : u.includes('nhsemployers.org') ? 'NHS Employers' : u.includes('nhsbsa.nhs.uk') ? 'NHS Business Services Authority' : u.includes('healthcareers.nhs.uk') ? 'NHS Health Careers' : u.includes('local.gov.uk') ? 'Local Government Association' : u.includes('acas.org.uk') ? 'Acas' : u.includes('gov.uk') ? 'GOV.UK' : new URL(u).hostname.replace(/^www\./, '');
 const related = c.related.map((r) => calcBySlug(r)).filter(Boolean);
 const chev = '<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>';
 
@@ -41,7 +42,7 @@ const jsonLd = [
       <a class="eyebrow" href={'/' + cat.slug}>{cat.name}</a>
       <h1>{heading(c)}</h1>
       <p class="hero-sub">{c.sub}</p>
-      <div class="checked">Updated for {taxYearLabel()} · Checked against <a href={sources[0].url}>GOV.UK</a> on {CHECKED}</div>
+      {sources.length ? <div class="checked">Updated for {taxYearLabel()} · Checked against <a href={sources[0].url}>{srcLabel(sources[0].url)}</a> on {CHECKED}</div> : <div class="checked">Standard HR formula · Checked {CHECKED}</div>}
     </section>
 
     <slot />
@@ -120,9 +121,10 @@ const jsonLd = [
       <div class="box">
         <h2 class="box-title">Sources</h2>
         <ul class="src-list">
-          {sources.map((s) => <li><a href={s.url} rel="noopener">GOV.UK – {s.name}</a></li>)}
+          {sources.map((s) => <li><a href={s.url} rel="noopener">{srcLabel(s.url)} – {s.name}</a></li>)}
+          {!sources.length && <li>No statutory rates – this uses the standard formula shown above.</li>}
         </ul>
-        <div class="small-note">Checked <time datetime={CHECKED_ISO}>{CHECKED}</time> and tested with GOV.UK’s own examples. <a href={'/contact?about=' + slug}>Report an error</a></div>
+        <div class="small-note">Checked <time datetime={CHECKED_ISO}>{CHECKED}</time> {sources.length && srcLabel(sources[0].url) !== 'GOV.UK' ? `and tested against figures published by ${srcLabel(sources[0].url).replace(/^(Scottish|Welsh) Government$/, 'the $1 Government')}.` : 'and tested with GOV.UK’s own examples.'} <a href={'/contact?about=' + slug}>Report an error</a></div>
         <div class="link-this">
           <span>Link to this calculator from your intranet, handbook or website:</span>
           <button type="button" class="link-copy" data-link={linkHtml}>Copy link code</button>

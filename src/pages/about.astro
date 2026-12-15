@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE, CALCULATORS } from '../data/calculators.js';
+import { SITE, CALCULATORS, LISTED } from '../data/calculators.js';
 import { CHECKED } from '../data/rates.js';
 
 const jsonLd = [
@@ -24,7 +24,7 @@ const jsonLd = [
 <Base title="About" description="About StaffCalculator: an independent, free UK site for holiday, pay, sick pay and working time calculations, checked against GOV.UK." jsonLd={jsonLd}>
   <main id="main" class="page prose">
     <h1>About StaffCalculator.</h1>
-    <p>StaffCalculator is a free set of {CALCULATORS.length} calculators for UK holiday, pay, sick pay, family leave and working time. It’s for employers, payroll and HR staff working out what someone is owed, and for employees checking their own pay and leave.</p>
+    <p>StaffCalculator is a free set of {LISTED.length} calculators for UK holiday, pay, sick pay, family leave and working time. It’s for employers, payroll and HR staff working out what someone is owed, and for employees checking their own pay and leave.</p>
 
     <h3>Who runs it</h3>
     <p>StaffCalculator is an independent UK website, set up and run by Rory Stephenson and launched in December 2026. It isn’t part of GOV.UK, HMRC, Acas or any HR or payroll software company, and it doesn’t sell anything. There are no adverts, no sign-up, and nothing you type is sent to us: every calculation runs in your browser (see <a href="/privacy">Privacy</a>).</p>

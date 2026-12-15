@@ -1,15 +1,17 @@
 import { fullYearEntitlement } from '../../lib/calc/holiday.js';
 import { formatAmount, num } from '../../lib/calc/format.js';
-import { useForm, n, Calc, Seg, Field, Fields, Result, Steps, Bars } from './ui.jsx';
+import { useForm, useMode, n, Calc, Seg, Field, Fields, Result, Steps, Bars } from './ui.jsx';
 
 export default function HolidayEntitlement() {
+  const [mode, setMode] = useMode();
+  const adv = mode === 'advanced';
   const [s, set] = useForm({ days: 5, partDays: '', unit: 'days', hours: '37.5', extra: '' });
-  const d = n(s.partDays, { allowZero: false }) ?? s.days;
+  const d = (adv ? n(s.partDays, { allowZero: false }) : null) ?? s.days;
   const h = n(s.hours, { allowZero: false });
   const out = fullYearEntitlement({ daysPerWeek: d, hoursPerWeek: s.unit === 'hours' ? h : null });
-  const extra = n(s.extra) || 0;
+  const extra = adv ? n(s.extra) || 0 : 0;
   let value = null, unit = '', summary = '', steps = [];
-  const badDays = s.partDays && !(d > 0 && d <= 7);
+  const badDays = adv && s.partDays && !(d > 0 && d <= 7);
   if (badDays) summary = 'Enter days per week between 0.5 and 7.';
   else if (s.unit === 'hours' && !h) summary = 'Enter the hours they work each week.';
   else if (out.status === 'ok') {
@@ -28,12 +30,12 @@ export default function HolidayEntitlement() {
   }
   const inputs = (
     <>
-      <Seg label="Days worked per week" options={[1, 2, 3, 4, 5, 6, 7].map((x) => [x, x, x + (x === 1 ? ' day' : ' days')])} value={s.partDays ? null : s.days} onChange={(v) => set({ days: v, partDays: '' })} />
-      <Field label="Or part days" sub="e.g. 2.5 or 4.5 days" value={s.partDays} onInput={(v) => set({ partDays: v })} placeholder="–" suffix="days" width="70px" error={badDays ? 'Between 0.5 and 7 days.' : ''} />
+      <Seg label="Days worked per week" options={[1, 2, 3, 4, 5, 6, 7].map((x) => [x, x, x + (x === 1 ? ' day' : ' days')])} value={adv && s.partDays ? null : s.days} onChange={(v) => set({ days: v, partDays: '' })} />
+      {adv && <Field label="Or part days" sub="e.g. 2.5 or 4.5 days" value={s.partDays} onInput={(v) => set({ partDays: v })} placeholder="–" suffix="days" width="70px" error={badDays ? 'Between 0.5 and 7 days.' : ''} />}
       <Seg label="Show holiday in" options={[['Days', 'days'], ['Hours', 'hours']]} value={s.unit} onChange={(v) => set({ unit: v })} />
       <Fields>
         {s.unit === 'hours' && <Field label="Hours worked per week" value={s.hours} onInput={(v) => set({ hours: v })} placeholder="e.g. 37.5" suffix="hrs" width="80px" />}
-        <Field label="Extra days in the contract" sub="On top of statutory leave (optional)" value={s.extra} onInput={(v) => set({ extra: v })} placeholder="0" suffix="days" width="60px" />
+        {adv && <Field label="Extra days in the contract" sub="On top of statutory leave (optional)" value={s.extra} onInput={(v) => set({ extra: v })} placeholder="0" suffix="days" width="60px" />}
       </Fields>
       <div class="hint" style={{ marginTop: '-12px' }}>For regular hours. Starting or leaving part-way? Use the <a href="/pro-rata-holiday-calculator">pro rata holiday calculator</a>. Zero-hours? Use the <a href="/irregular-hours-holiday-calculator">12.07% calculator</a>.</div>
     </>
@@ -46,5 +48,5 @@ export default function HolidayEntitlement() {
       {value && <Steps rows={steps} />}
     </Result>
   );
-  return <Calc example={!s._touched} inputs={inputs} result={result} />;
+  return <Calc example={!s._touched} inputs={inputs} result={result} mode={mode} onMode={setMode} />;
 }

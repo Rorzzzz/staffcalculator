@@ -14,6 +14,7 @@ export default {
     ],
     faqs: [
       { q: 'How much is SSP in 2026/27?', a: '£123.25 a week or 80% of average weekly earnings, whichever is lower, from 6 April 2026. ([GOV.UK](https://www.gov.uk/statutory-sick-pay/what-youll-get))' },
+      { q: 'How much is SSP per month?', a: 'SSP is paid for each qualifying day, so a month’s SSP depends on how many working days fall in it. At the full rate, someone who works Monday to Friday gets £24.65 a day: £517.65 for a month with 21 working days, £542.30 for one with 22. Averaged over a year, it’s about £534 a month (£123.25 × 52 ÷ 12).' },
       { q: 'Is SSP paid from the first day?', a: 'Yes. From 6 April 2026 SSP is paid from the first full day of sickness – the 3 waiting days have gone.' },
       { q: 'How do you calculate SSP for part-time workers?', a: 'Use their qualifying days. Someone who works 3 days a week gets the weekly rate ÷ 3 for each of those days they’re off sick.' },
       { q: 'Can employers pay more than SSP?', a: 'Yes. Company (contractual or occupational) sick pay can be more generous, but never less than SSP.' },
