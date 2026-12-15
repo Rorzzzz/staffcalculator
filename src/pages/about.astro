@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, CALCULATORS } from '../data/calculators.js';
+import { CHECKED } from '../data/rates.js';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'About StaffCalculator',
+    url: SITE.url + '/about',
+    mainEntity: {
+      '@type': 'Organization',
+      name: 'StaffCalculator',
+      url: SITE.url + '/',
+      email: SITE.email,
+      foundingDate: '2026-12',
+      areaServed: 'GB',
+      founder: { '@type': 'Person', name: 'Rory Stephenson' },
+    },
+  },
+];
+---
+<Base title="About" description="About StaffCalculator: an independent, free UK site for holiday, pay, sick pay and working time calculations, checked against GOV.UK." jsonLd={jsonLd}>
+  <main id="main" class="page prose">
+    <h1>About StaffCalculator.</h1>
+    <p>StaffCalculator is a free set of {CALCULATORS.length} calculators for UK holiday, pay, sick pay, family leave and working time. It’s for employers, payroll and HR staff working out what someone is owed, and for employees checking their own pay and leave.</p>
+
+    <h3>Who runs it</h3>
+    <p>StaffCalculator is an independent UK website, set up and run by Rory Stephenson and launched in December 2026. It isn’t part of GOV.UK, HMRC, Acas or any HR or payroll software company, and it doesn’t sell anything. There are no adverts, no sign-up, and nothing you type is sent to us: every calculation runs in your browser (see <a href="/privacy">Privacy</a>).</p>
+
+    <h3>Why it exists</h3>
+    <p>GOV.UK’s calculators cover the standard cases. Many real questions fall outside them – someone starting partway through the leave year, staff on irregular hours, a leave year with fewer bank holidays than usual, or sick pay across two jobs. Each calculator here handles those cases and shows the working step by step, so you can check the answer rather than take it on trust.</p>
+
+    <h3>How the figures are checked</h3>
+    <ul>
+      <li>Every statutory rate is kept in one place, linked to the GOV.UK page it comes from, with the date it starts.</li>
+      <li>Every calculator is tested automatically before each update, using GOV.UK’s own worked examples where they exist.</li>
+      <li>All figures are rechecked each April when the new rates start, and whenever GOV.UK changes its guidance. They were last checked on <strong>{CHECKED}</strong>.</li>
+    </ul>
+    <p>The full method, the known differences between GOV.UK pages and every source we use are on <a href="/how-we-check-figures">How we check figures</a>.</p>
+
+    <h3>What it can’t do</h3>
+    <p>The calculators give the legal minimums. A contract can give more – extra holiday, enhanced sick or maternity pay – so check it too. The site is guidance only, not legal advice, and can’t decide an individual case. For that, contact <a href="https://www.acas.org.uk/contact" rel="noopener">Acas</a> (0300 123 1100) or <a href="https://www.citizensadvice.org.uk/work/" rel="noopener">Citizens Advice</a>.</p>
+
+    <h3>Found a mistake?</h3>
+    <p>Email <a href={'mailto:' + SITE.email}>{SITE.email}</a> with the page, what you entered and what you expected. Errors are checked against GOV.UK and fixed, and the page’s “Rates checked” date is updated.</p>
+  </main>
+</Base>
