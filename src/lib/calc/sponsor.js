@@ -178,3 +178,22 @@ export function rightToWorkDates({ status, expiry, pvnDate, pending = false }) {
   }
   return needs('status');
 }
+
+/**
+ * One row of the right to work tracker. status: limited | pvn | unlimited | left.
+ * left: copies of checks must be kept for the employment and 2 years after, then securely destroyed.
+ * urgency: overdue (date passed), soon (≤ 30 days), upcoming (≤ 90 days), ok, none.
+ */
+export function rtwTrackerRow({ status, date, pending = false, today }) {
+  if (status === 'unlimited') return { status: 'ok', kind: 'none', urgency: 'none' };
+  if (status === 'left') {
+    if (!isISO(date)) return needs('date');
+    return { status: 'ok', kind: 'keep', keepUntil: addMonths(date, 24), urgency: 'none' };
+  }
+  const r = rightToWorkDates({ status, expiry: date, pvnDate: date, pending });
+  if (r.status !== 'ok') return r;
+  const due = r.checkBy;
+  const days = isISO(today) ? Math.round((Date.parse(due) - Date.parse(today)) / 86400000) : null;
+  const urgency = days === null ? 'ok' : days < 0 ? 'overdue' : days <= 30 ? 'soon' : days <= 90 ? 'upcoming' : 'ok';
+  return { status: 'ok', kind: 'check', due, days, urgency, graceEnds: r.graceEnds || null, excuseEnds: r.excuseEnds || null, reminder: r.reminders[0] };
+}

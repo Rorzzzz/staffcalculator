@@ -394,6 +394,33 @@ details[open] > summary .chev { transform: rotate(90deg); }
 .checklist input:checked + span { opacity: 0.6; }
 .checklist strong { color: var(--ink); }
 
+/* Right to work tracker */
+.rtw { padding: 18px 14px; }
+.rtw-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.rtw-pill { padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; background: var(--chip); color: var(--ink); }
+.rtw-pill.zero { opacity: 0.55; }
+.rtw-pill.u-overdue:not(.zero) { background: #C62828; color: #fff; }
+.rtw-list { list-style: none; margin: 0; padding: 0; }
+.rtw-row { display: flex; flex-wrap: wrap; gap: 12px; padding: 14px 0; border-top: 1px solid var(--hair); border-left: 4px solid transparent; padding-left: 10px; }
+.rtw-row.u-overdue { border-left-color: #C62828; }
+.rtw-row.u-soon { border-left-color: #d98a00; }
+.rtw-row.u-upcoming { border-left-color: var(--accent); }
+.rtw-fields { flex: 1 1 420px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.rtw-f { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--sub); flex: 1 1 150px; }
+.rtw-f.rtw-name { flex: 1 1 200px; }
+.rtw-f input, .rtw-f select { min-height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--hair); background: var(--fill); color: var(--ink); font: inherit; font-size: 15px; }
+.rtw-pending { flex: 1 1 100%; font-size: 14px; }
+.rtw-out { flex: 1 1 220px; display: flex; flex-direction: column; gap: 3px; position: relative; padding-right: 44px; }
+.rtw-out strong { color: var(--ink); font-size: 16px; }
+.rtw-out small { color: var(--sub); font-size: 13px; }
+.rtw-out .rota-x { position: absolute; right: 0; top: -6px; }
+.rtw-row.u-missing .rtw-badge { color: var(--sub); }
+.rtw-badge { align-self: flex-start; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sub); }
+.u-overdue .rtw-badge { color: #C62828; }
+.u-soon .rtw-badge { color: #b87400; }
+.rtw-buttons { margin-top: 14px; }
+@media print { .rtw-buttons, .rota-x { display: none !important; } .rtw-f input, .rtw-f select { border: 0; padding: 0; background: none; } }
+
 /* Embed builder and embedded pages */
 .embed-code { width: 100%; min-height: 150px; padding: 12px; border-radius: 14px; border: 1px solid var(--hair); background: var(--fill); color: var(--ink); font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; resize: vertical; }
 .embed-code-field { display: block; }

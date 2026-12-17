@@ -100,3 +100,16 @@ test('right to work: follow-up dates', () => {
   assert.equal(p.excuseEnds, '2027-01-15');
   assert.equal(p.checkBy, '2027-01-14');
 });
+
+import { rtwTrackerRow } from './sponsor.js';
+test('right to work tracker rows', () => {
+  const t = '2026-12-17';
+  assert.equal(rtwTrackerRow({ status: 'limited', date: '2027-01-10', today: t }).urgency, 'soon');      // 24 days
+  assert.equal(rtwTrackerRow({ status: 'limited', date: '2027-03-01', today: t }).urgency, 'upcoming');  // 74 days
+  assert.equal(rtwTrackerRow({ status: 'limited', date: '2026-12-01', today: t }).urgency, 'overdue');
+  assert.equal(rtwTrackerRow({ status: 'limited', date: '2027-06-30', today: t }).urgency, 'ok');
+  const p = rtwTrackerRow({ status: 'pvn', date: '2026-07-15', today: t });
+  assert.equal(p.due, '2027-01-14'); assert.equal(p.days, 28);
+  assert.equal(rtwTrackerRow({ status: 'left', date: '2026-03-31' }).keepUntil, '2028-03-31');
+  assert.equal(rtwTrackerRow({ status: 'unlimited' }).kind, 'none');
+});

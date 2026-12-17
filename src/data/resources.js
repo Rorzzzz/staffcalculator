@@ -64,6 +64,16 @@ export const RESOURCES = [
     related: ['annual-leave-calculator', 'holiday-accrual-calculator', 'holiday-request-form', 'bank-holidays-2027'],
   },
   {
+    slug: 'right-to-work-checklist', keyword: 'right to work checklist', kind: 'Tracker', name: 'Right to work checklist and tracker',
+    desc: 'The check steps, plus a tracker for every re-check date.',
+    title: 'Right to Work Checklist for Employers – Free Expiry Tracker (UK)',
+    h1: 'Right to work checklist.',
+    sub: 'A right to work checklist for UK employers: the steps of a correct check, plus a free tracker that shows when each person needs a follow-up check and can add the dates to your calendar.',
+    meta: 'Right to work checklist for employers: online, manual and follow-up check steps, record keeping, and a free tracker for visa expiry and PVN dates with calendar reminders. Nothing is uploaded.',
+    sources: ['rtwGuide', 'ecs'],
+    related: ['right-to-work-check-calculator', 'skilled-worker-salary-calculator', 'sponsor-reporting-deadline-calculator', 'sponsored-worker-unpaid-leave-calculator'],
+  },
+  {
     slug: 'embed-a-calculator', keyword: 'embed a calculator', kind: 'For websites', name: 'Embed a calculator on your site',
     desc: 'Put any of our calculators on your website, free.',
     title: 'Embed a Calculator on Your Website – Free UK HR Calculators',

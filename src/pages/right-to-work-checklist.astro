@@ -1,0 +1,74 @@
+---
+// Right to work checklist + expiry tracker. Every step from the Home Office "Employer's guide to right to work
+// checks" (1 October 2026, checked 17 Dec 2026). Tracker dates: src/lib/calc/sponsor.js (rtwTrackerRow).
+import ResourcePage from '../components/site/ResourcePage.astro';
+import Tracker from '../components/templates/RtwTracker.jsx';
+import { SRC } from '../data/rates.js';
+
+const groups = [
+  { title: 'Before they start: an online check (eVisa or share code)', items: [
+    ['Ask for a right to work share code.', 'The person gets it from GOV.UK. It lasts 90 days and must be one for right to work: codes starting with R or S are for other services.'],
+    ['Use “Check a job applicant’s right to work: use their share code” on GOV.UK.', 'Enter the share code and their date of birth, and record your business name in full.'],
+    ['Check the photo is of the person in front of you.', 'In person, by video call, or by facial matching through a registered digital verification provider.'],
+    ['Check what work they’re allowed to do.', 'Only employ them if the result shows they can do this job, within any limits such as hours or type of work.'],
+    ['Save the profile page as a PDF or HTML copy.', 'It shows the photo and the date the check was done.'],
+  ] },
+  { title: 'Before they start: a manual check of documents', items: [
+    ['Obtain original documents from List A or List B.', 'British and Irish citizens can show a British passport, or an Irish passport or passport card, current or expired. People with an eVisa can only prove their right to work online.'],
+    ['Check them with the person present.', 'The documents must be genuine, unaltered and theirs: photos and dates of birth must match each other and the person. Check permission hasn’t expired and any work limits. Not by video link, scan or photo.'],
+    ['Copy each document.', 'For passports, every page with the expiry date, nationality, date of birth, signature, permission, photo and any visa or entry stamp.'],
+    ['Record the date of the check.', 'Write “The date on which this right to work check was made: [date]” on the copy, or keep a separate record made at the time. A date alone isn’t enough.'],
+  ] },
+  { title: 'While they work for you', items: [
+    ['Diary the follow-up check for anyone with time-limited permission.', 'Do it on or before the day their permission ends. Use the tracker above to keep the dates.'],
+    ['If they’ve applied to extend in time, use the Employer Checking Service.', 'Your protection continues for up to 28 days after permission ends while you get a Positive Verification Notice (PVN). A PVN lasts 6 months; re-check before it ends.'],
+    ['No follow-up check is needed for British or Irish citizens, settled status or EU Settlement Scheme status.', 'Pre-settled status included: one check before employment is enough.'],
+  ] },
+  { title: 'Records and leavers', items: [
+    ['Keep copies securely for the whole employment and 2 years after it ends.', 'Then securely destroy them. Be ready to produce them quickly if the Home Office asks.'],
+    ['Check every new worker, not just some.', 'Ask everyone to show their right to work, let them choose how, and give them a reasonable chance to prove it, so you don’t discriminate.'],
+  ] },
+];
+---
+<ResourcePage slug="right-to-work-checklist">
+  <section class="tpl-card" aria-label="Right to work expiry tracker">
+    <Tracker client:load />
+  </section>
+  <p class="tpl-privacy">The list is saved only in this browser on this device – nothing is uploaded. Use initials or payroll numbers rather than full names, and download a copy to keep it safe.</p>
+
+  <section class="tpl-card checklist-card" aria-label="Right to work checklist">
+    <div class="checklist-wrap">
+      <p class="answer">Do one of three checks before someone starts work – an online check, a manual document check, or a check through a registered digital verification provider – then re-check anyone with time-limited permission before it ends. Tick the steps as you go, or print them.</p>
+      <div class="tpl-buttons"><button type="button" class="btn btn-accent" id="tpl-print">Print checklist</button></div>
+      {groups.map((g, gi) => (
+        <section class="checklist-group">
+          <h2>{g.title}</h2>
+          <ul class="checklist">
+            {g.items.map(([t, d], i) => (
+              <li><label><input type="checkbox" id={`c${gi}-${i}`} /><span><strong>{t}</strong> <span set:html={d} /></span></label></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <p class="tpl-foot">Steps from the Home Office <a href={SRC.rtwGuide.url} rel="noopener">Employer’s guide to right to work checks</a> (October 2026).</p>
+    </div>
+  </section>
+
+  <section class="section prose">
+    <h2>Do right to work checks expire?</h2>
+    <p class="answer">The check itself doesn’t, but the protection it gives you ends when the person’s permission ends. For anyone with time-limited permission you need a follow-up check on or before that date.</p>
+    <p>If the first check showed British or Irish citizenship, settled status or EU Settlement Scheme status, you never need to repeat it. With a Positive Verification Notice, protection lasts 6 months from the date on the notice. The <a href="/right-to-work-check-calculator">right to work check calculator</a> works out the date for one person.</p>
+
+    <h2>What happens if you get it wrong?</h2>
+    <p>If you employ someone who doesn’t have the right to do the work and you didn’t carry out the checks correctly, you can be fined a civil penalty of up to £60,000 per illegal worker. Employing someone when you know, or have reasonable cause to believe, they don’t have the right to work is a criminal offence, with up to 5 years in prison in serious cases. A correct check, done before employment and repeated on time, gives you a “statutory excuse” against the penalty.</p>
+
+    <h2>What if they can’t prove their right to work on the day?</h2>
+    <p>It doesn’t always mean they’ve lost it – they may have applied to extend in time (“3C leave”) or have a share code problem. Give them a reasonable chance, and ask the <a href={SRC.ecs.url} rel="noopener">Employer Checking Service</a>, which aims to reply within 5 working days. For help with a check, the Employer Enquiry helpline is 0300 790 6268.</p>
+
+    <h2>Is this tracker safe to use?</h2>
+    <p>It runs entirely in your browser. Nothing you type is sent to us or anyone else, and it’s saved only on this device. Clearing your browser data deletes it, so download the spreadsheet copy now and then. “Add reminders to calendar” downloads a file you open in Google Calendar, Outlook or Apple Calendar, with an early reminder (3 months before permission ends, or 1 month before a PVN runs out) and one on the day. Overdue checks aren’t added: deal with those now.</p>
+  </section>
+  <script>
+    document.getElementById('tpl-print')?.addEventListener('click', () => window.print());
+  </script>
+</ResourcePage>
