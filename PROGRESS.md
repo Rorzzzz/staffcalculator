@@ -98,3 +98,8 @@ Owner asked for every calculator that fits the site (research/calculator-candida
 - Heading full stops drawn by CSS (integrations/heading-dots.mjs) so they're not in the heading text.
 - Date fields show "dd/mm/yyyy". Homepage: 8 more most-used links; category counts on phone tabs.
 - Not changed: the "second search box" is the header search dialog (hidden until the icon is clicked).
+
+## 17 Dec 2026 – Sponsor licence calculators (new category)
+- New category 'Sponsor licence' (/sponsor-licence) with 4 calculators: sponsor reporting deadline, sponsored worker unpaid leave (4-week limit), Skilled Worker salary check, right to work re-check date. Maths in src/lib/calc/sponsor.js, 11 hand-worked tests in sponsor.test.js, content in src/content/sponsor.js.
+- Sources: Sponsor guidance Part 2 v10/26 (S3.15–S3.17, S4.19–S4.31), Part 3 v12/26 (C1.13–C1.25, C2.3), glossary v05/26 (working day = not Sat/Sun/UK bank holiday), Appendix Skilled Worker (8 Oct 2026; £41,700 etc., SW 14), Employer's guide to right to work checks (1 Oct 2026).
+- Going rates are entered by the user (not stored). Recheck thresholds whenever Appendix Skilled Worker changes; the Home Office updates sponsor guidance several times a year.

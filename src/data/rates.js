@@ -87,6 +87,13 @@ export const SRC = {
   mileage: { url: 'https://www.gov.uk/expenses-and-benefits-business-travel-mileage/rules-for-tax', name: 'Business travel mileage: rules for tax' },
   levy: { url: 'https://www.gov.uk/guidance/pay-apprenticeship-levy', name: 'Pay Apprenticeship Levy' },
   employmentAllowance: { url: 'https://www.gov.uk/claim-employment-allowance', name: 'Claim Employment Allowance' },
+  appendixSkilledWorker: { url: 'https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-worker', name: 'Immigration Rules Appendix Skilled Worker (salary rules SW 4 and SW 14)' },
+  appendixSkilledOccupations: { url: 'https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-occupations', name: 'Immigration Rules Appendix Skilled Occupations (going rates)' },
+  sponsorPart2: { url: 'https://www.gov.uk/government/publications/workers-and-temporary-workers-guidance-for-sponsors-part-2-sponsor-a-worker', name: 'Sponsor guidance Part 2: sponsor a worker (absence and salary rules S3, S4)' },
+  sponsorPart3: { url: 'https://www.gov.uk/government/publications/workers-and-temporary-workers-guidance-for-sponsors-part-3-sponsor-duties-and-compliance', name: 'Sponsor guidance Part 3: sponsor duties and compliance (reporting duties C1)' },
+  sponsorGlossary: { url: 'https://www.gov.uk/government/publications/workers-and-temporary-workers-guidance-for-sponsors-glossary', name: 'Sponsor guidance glossary (definition of working days)' },
+  rtwGuide: { url: 'https://www.gov.uk/government/publications/right-to-work-checks-employers-guide', name: 'Employer’s guide to right to work checks (October 2026)' },
+  ecs: { url: 'https://www.gov.uk/employee-immigration-employment-status', name: 'Employer Checking Service: check an employee’s immigration status' },
   nmwRecords: { url: 'https://www.gov.uk/national-minimum-wage/employers-and-the-minimum-wage', name: 'Employers and the minimum wage: keeping records' },
   nhsPayScales: { url: 'https://www.nhsemployers.org/articles/pay-scales-202627', name: 'NHS Employers: Pay scales for 2026/27' },
   nhsHandbook: { url: 'https://www.nhsemployers.org/publications/tchandbook', name: 'NHS Terms and Conditions of Service Handbook' },
@@ -129,6 +136,19 @@ const RATES = {
     { from: '2026-04-06', standard: 194.32, lower: 27, threshold: 30, class2Weekly: 3.65, source: SRC.maPay },
     // Class 2 for 2027/28 not yet published – 2026/27 figure carried forward.
     { from: '2027-04-06', standard: 201.11, lower: 27, threshold: 30, class2Weekly: 3.65, proposed: true, source: SRC.benefitRates2728 },
+  ],
+  // Skilled Worker salary rules – Appendix Skilled Worker SW 4.2, table after SW 4.4, SW 14 (rules in force from 22 July 2025; checked 17 Dec 2026).
+  skilledWorker: [
+    { from: '2025-07-22', baseHours: 37.5, hoursCap: 48,
+      options: {
+        standard: { general: 41700, pct: 1, legacy: 31300 },
+        phd: { general: 37500, pct: 0.9, legacy: 28200 },
+        stemPhd: { general: 33400, pct: 0.8, legacy: 25000 },
+        isl: { general: 33400, pct: 1, legacy: 25000 },
+        newEntrant: { general: 33400, pct: 0.7, legacy: 25000 },
+        healthEducation: { general: 25000, pct: 1, legacy: 25000 },
+      },
+      source: SRC.appendixSkilledWorker },
   ],
   nmw: [
     { from: '2025-04-01', bands: { '21+': 12.21, '18-20': 10.0, 'under-18': 7.55, apprentice: 7.55 }, label: 'April 2025 to March 2026', source: SRC.nmw },
