@@ -7,8 +7,8 @@
 // TO DO (Feb–Mar 2027): confirm them once the up-rating order is made, add the 2027/28 redundancy
 // cap and Class 2 rate, then drop the proposed flags.
 
-export const CHECKED = '14 Dec 2026';
-export const CHECKED_ISO = '2026-12-14';
+export const CHECKED = '17 Dec 2026';
+export const CHECKED_ISO = '2026-12-17';
 
 export const SRC = {
   holidayEntitlement: { url: 'https://www.gov.uk/holiday-entitlement-rights/entitlement', name: 'Holiday entitlement' },
@@ -65,6 +65,9 @@ export const SRC = {
   jury: { url: 'https://www.gov.uk/jury-service/what-you-can-claim', name: 'Jury service: what you can claim' },
   guaranteePay: { url: 'https://www.gov.uk/lay-offs-short-timeworking/guarantee-pay', name: 'Lay-offs and short-time working: guarantee pay' },
   dismissal: { url: 'https://www.gov.uk/dismissal', name: 'Dismissal: your rights (compensation)' },
+  limits2024: { url: 'https://www.legislation.gov.uk/uksi/2024/213/schedule/made', name: 'Employment Rights (Increase of Limits) Order 2024' },
+  limits2025: { url: 'https://www.legislation.gov.uk/uksi/2025/348/schedule/made', name: 'Employment Rights (Increase of Limits) Order 2025' },
+  limitsNi2026: { url: 'https://www.legislation.gov.uk/nisr/2026/57/schedule/made', name: 'Employment Rights (Increase of Limits) Order (Northern Ireland) 2026' },
   limits2026: { url: 'https://www.legislation.gov.uk/uksi/2026/310/schedule/made', name: 'Employment Rights (Increase of Limits) Order 2026' },
   terminationTax: { url: 'https://www.gov.uk/termination-payments-and-tax-when-you-leave-a-job', name: 'Tax on termination payments' },
   penp: { url: 'https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim13876', name: 'HMRC: post-employment notice pay (PENP)' },
@@ -145,6 +148,8 @@ const RATES = {
       terminationFree: 30000, class1A: 0.15, fuelMultiplier: 29200, recovery: { standard: 0.92, small: 1.09, smallNi: 45000 }, source: SRC.employerRates },
   ],
   tribunal: [
+    { from: '2024-04-06', guaranteeDay: 38, guaranteeDays: 5, weekCap: 700, compCap: 115115, compWeeks: 52, source: SRC.limits2024 },
+    { from: '2025-04-06', guaranteeDay: 39, guaranteeDays: 5, weekCap: 719, compCap: 118223, compWeeks: 52, source: SRC.limits2025 },
     // Employment Rights (Increase of Limits) Order 2026, from 6 April 2026. Compensatory award uncapped for dismissals from 1 Jan 2027 (ERA 2025).
     { from: '2026-04-06', guaranteeDay: 41, guaranteeDays: 5, weekCap: 751, compCap: 123543, compWeeks: 52, source: SRC.limits2026 },
     { from: '2027-01-01', guaranteeDay: 41, guaranteeDays: 5, weekCap: 751, compCap: null, compWeeks: null, source: SRC.ermTimeline },
@@ -216,13 +221,27 @@ const RATES = {
     // Teachers' Pension Scheme member rates 2026-27, by actual annual pensionable pay.
     { from: '2026-04-01', tiers: [[36198.99, 0.074], [48727.99, 0.089], [57776.99, 0.099], [76572.99, 0.105], [104413.99, 0.116], [Infinity, 0.12]], source: SRC.tpsTiers },
   ],
+  // Northern Ireland sets its own limits (Employment Rights (NI) Order 1996). No 52-weeks'-pay cap and no 2027 GB change.
+  tribunalNI: [
+    { from: '2025-04-06', guaranteeDay: 39, guaranteeDays: 5, weekCap: 749, compCap: 118455, compWeeks: null, source: SRC.limitsNi2026 },
+    { from: '2026-04-06', guaranteeDay: 41, guaranteeDays: 5, weekCap: 783, compCap: 123785, compWeeks: null, source: SRC.limitsNi2026 },
+  ],
+  redundancyNI: [
+    { from: '2025-04-06', weekCap: 749, maxPay: 22470, maxYears: 20, minYears: 2, source: SRC.limitsNi2026 },
+    { from: '2026-04-06', weekCap: 783, maxPay: 23490, maxYears: 20, minYears: 2, source: SRC.limitsNi2026 },
+  ],
   redundancy: [
+    { from: '2024-04-06', weekCap: 700, maxPay: 21000, maxYears: 20, minYears: 2, source: SRC.limits2024 },
+    { from: '2025-04-06', weekCap: 719, maxPay: 21570, maxYears: 20, minYears: 2, source: SRC.limits2025 },
     // Made redundant on or after 6 April 2026.
     { from: '2026-04-06', weekCap: 751, maxPay: 22530, maxYears: 20, minYears: 2, source: SRC.redundancy },
   ],
 };
 
 /** Entry in force on `date` (ISO yyyy-mm-dd). Earlier dates get the earliest entry we hold. */
+/** True when the date is earlier than the oldest figures we hold for this rate. */
+export function beforeRates(key, date) { return !!date && date < RATES[key][0].from; }
+
 export function rateOn(key, date) {
   const list = RATES[key];
   if (!list) throw new Error('Unknown rate ' + key);

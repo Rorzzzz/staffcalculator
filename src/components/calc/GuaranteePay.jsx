@@ -5,12 +5,13 @@ import { useForm, useMode, n, Calc, Seg, Field, Fields, Result, Steps } from './
 export default function GuaranteePay() {
   const [mode, setMode] = useMode();
   const adv = mode === 'advanced';
-  const [s, set] = useForm({ day: '96', days: '5', dpw: 5, used: '' });
-  const out = guaranteePay({ dayPay: n(s.day, { allowZero: false }), worklessDays: n(s.days), daysPerWeek: adv ? s.dpw : 5, usedDays: adv ? n(s.used) || 0 : 0 });
+  const [s, set] = useForm({ day: '96', days: '5', dpw: 5, used: '', region: 'gb' });
+  const out = guaranteePay({ dayPay: n(s.day, { allowZero: false }), worklessDays: n(s.days), daysPerWeek: adv ? s.dpw : 5, usedDays: adv ? n(s.used) || 0 : 0, region: s.region });
   const ok = out.status === 'ok';
   const inputs = (
     <>
       <Field label="Normal pay for a day" sub="Before tax" prefix="£" value={s.day} onInput={(v) => set({ day: v })} width="80px" />
+      <Seg label="Where you work" options={[['Great Britain', 'gb'], ['Northern Ireland', 'ni']]} value={s.region} onChange={(v) => set({ region: v })} small />
       <Field label="Workless days" sub="Days laid off with no work, in this 3-month period" value={s.days} onInput={(v) => set({ days: v })} suffix="days" width="60px" />
       {adv && <Seg label="Days normally worked a week" options={[1, 2, 3, 4, 5, 6, 7].map((x) => [x, x, x + ' days'])} value={s.dpw} onChange={(v) => set({ dpw: v })} />}
       {adv && <Field label="Guarantee days already paid" sub="In the same 3 months" value={s.used} onInput={(v) => set({ used: v })} placeholder="0" suffix="days" width="60px" />}

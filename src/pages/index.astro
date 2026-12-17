@@ -10,6 +10,8 @@ import { RESOURCES } from '../data/resources.js';
 const ssp = rateOn('ssp');
 const chev = '<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="m9 6 6 6-6 6"></path></svg>';
 const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
+const mostUsed = ['holiday-pay-calculator', 'pro-rata-holiday-calculator', 'hourly-rate-calculator', 'take-home-pay-calculator', 'redundancy-calculator', 'maternity-pay-calculator', 'notice-period-calculator', 'working-days-calculator']
+  .map((s) => CALCULATORS.find((c) => c.slug === s)).filter(Boolean);
 const popularChips = [['Holiday pay', 'holiday-pay-calculator'], ['Hourly rate', 'hourly-rate-calculator'], ['Redundancy', 'redundancy-calculator'], ['Bradford factor', 'bradford-factor-calculator']];
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'StaffCalculator', url: SITE.url + '/' },
@@ -45,12 +47,15 @@ const jsonLd = [
           <div class="tile-foot"><span class="tile-big">£{ssp.weekly}</span><span class="tile-go" aria-hidden="true" set:html={arrow} /></div>
         </a>
       </div>
+      <div class="more-used">
+        {mostUsed.map((c) => <a class="calc-link" href={'/' + c.slug}><span class="t"><b>{c.name}</b><span>{c.desc}</span></span><Fragment set:html={chev} /></a>)}
+      </div>
     </section>
 
     <section id="all" style="scroll-margin-top:70px">
       <h2>All calculators.</h2>
       <div class="cat-tabs" role="group" aria-label="Calculator category" hidden>
-        {CATEGORIES.map((g, i) => <button type="button" class="cat-tab" data-cat={g.id} aria-pressed={i === 0 ? 'true' : 'false'}>{g.name}</button>)}
+        {CATEGORIES.map((g, i) => <button type="button" class="cat-tab" data-cat={g.id} aria-pressed={i === 0 ? 'true' : 'false'}>{g.name} <span class="cat-n">{calcsInCat(g.id).length}</span></button>)}
       </div>
       <div class="groups">
         {CATEGORIES.map((g) => {

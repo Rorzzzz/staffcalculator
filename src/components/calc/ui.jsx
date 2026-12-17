@@ -64,7 +64,7 @@ export function Field({ label, sub, value, onInput, suffix, prefix, placeholder,
   return (
     <div>
       <label class={'field' + (error ? ' bad' : '')} for={id}>
-        <span class="field-label">{label}{sub && <small>{sub}</small>}</span>
+        <span class="field-label">{label}{(sub || type === 'date') && <small>{[sub, type === 'date' && 'Day, month, year (dd/mm/yyyy)'].filter(Boolean).join(' · ')}</small>}</span>
         <span class="field-input">
           {prefix && <span aria-hidden="true">{prefix}</span>}
           <input id={id} type={type} inputMode={type === 'text' ? mode : undefined} value={value} placeholder={placeholder} min={min} max={max}

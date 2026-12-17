@@ -1,6 +1,6 @@
 // Pay calculations: hourly/salary conversion, pro rata, overtime, minimum wage, day rate,
 // statutory redundancy pay, statutory notice, pay rises and average weekly earnings.
-import { rateOn, NOTICE } from '../../data/rates.js';
+import { rateOn, beforeRates, NOTICE } from '../../data/rates.js';
 import { round } from './format.js';
 import { addDays, fullMonthsBetween, fullYearsBetween, isISO } from './dates.js';
 
@@ -98,13 +98,14 @@ export const redundancyRate = (ageInYear) => (ageInYear >= 41 ? 1.5 : ageInYear 
  * The year ending at redundancy is counted at age − 1, the one before at age − 2, and so on
  * (matches the GOV.UK ready reckoner).
  */
-export function redundancy({ age, years, weeklyPay, date = null }) {
+export function redundancy({ age, years, weeklyPay, date = null, region = 'gb' }) {
   if (!(age >= 16 && age < 100)) return needs('age');
   if (!(years >= 0)) return needs('years');
   if (!(weeklyPay > 0)) return needs('weeklyPay');
-  const r = rateOn('redundancy', date);
+  const key = region === 'ni' ? 'redundancyNI' : 'redundancy';
+  const r = rateOn(key, date), before = beforeRates(key, date);
   const full = Math.floor(years);
-  if (full < r.minYears) return { status: 'ok', eligible: false, weeks: 0, pay: 0, rate: r };
+  if (full < r.minYears) return { status: 'ok', eligible: false, weeks: 0, pay: 0, rate: r, region, before };
   if (full > age - 15) return { status: 'invalid', reason: 'Years of service look too high for that age.' };
   const counted = Math.min(full, r.maxYears);
   let weeks = 0;
@@ -112,7 +113,7 @@ export function redundancy({ age, years, weeklyPay, date = null }) {
   for (let k = 1; k <= counted; k++) { const w = redundancyRate(age - k); weeks += w; breakdown[w] += 1; }
   const weekUsed = Math.min(weeklyPay, r.weekCap);
   const pay = Math.min(round(weeks * weekUsed, 2), r.maxPay);
-  return { status: 'ok', eligible: true, weeks, counted, breakdown, weekUsed, capped: weeklyPay > r.weekCap, pay, rate: r };
+  return { status: 'ok', eligible: true, weeks, counted, breakdown, weekUsed, capped: weeklyPay > r.weekCap, pay, rate: r, region, before };
 }
 
 /**

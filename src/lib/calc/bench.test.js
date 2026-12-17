@@ -198,3 +198,24 @@ test('bench working time: breaks only for MORE than 6 hours (4.5 for under-18s)'
   assert.equal(restBreaks({ start: '09:00', end: '13:30', young: true }).breakDue, 0);
   assert.equal(workingDays({ start: '2027-01-01', end: '2027-12-31' }).count, 253); // 261 weekdays − 8
 });
+
+// ---------- Older GB limits and Northern Ireland (Increase of Limits Orders 2024, 2025, 2026; NI SR 2026/57) ----------
+test('bench redundancy: cap follows the redundancy date and the nation', () => {
+  const p = (date, region = 'gb') => redundancy({ age: 61, years: 25, weeklyPay: 1000, date, region });
+  assert.equal(p('2026-03-31').pay, 21570);           // £719 × 30
+  assert.equal(p('2025-01-15').pay, 21000);           // £700 × 30
+  assert.equal(p('2024-01-15').before, true);         // older than the figures we hold
+  assert.equal(p('2026-06-01', 'ni').pay, 23490);     // £783 × 30
+  assert.equal(p('2026-03-31', 'ni').pay, 22470);     // £749 × 30
+});
+test('bench unfair dismissal NI: fixed £123,785 cap, no 52-week limit, no 2027 removal', () => {
+  const base = { age: 40, years: 5, weeklyGross: 800, weeklyNet: 600, weeksLost: 300, region: 'ni' };
+  const a = unfairDismissal({ ...base, dismissalDate: '2027-02-01' });
+  assert.equal(a.basic, 3915); assert.equal(a.cap, 123785); assert.equal(a.comp, 123785);   // 5 × £783
+  const g = unfairDismissal({ ...base, region: 'gb', dismissalDate: '2025-09-01' });
+  assert.equal(g.basic, 3595); assert.equal(g.cap, 41600);                                 // 5 × £719; 52 × 800
+});
+test('bench guarantee pay by year', () => {
+  assert.equal(guaranteePay({ dayPay: 100, worklessDays: 5, date: '2025-09-01' }).total, 195);         // £39 × 5
+  assert.equal(guaranteePay({ dayPay: 100, worklessDays: 5, date: '2026-09-01', region: 'ni' }).total, 205);
+});

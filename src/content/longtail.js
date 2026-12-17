@@ -101,6 +101,8 @@ export default {
   ] },
 
   'redundancy-calculator': { faqs: [
+    { q: 'Is redundancy pay different in Northern Ireland?', a: 'The formula is the same, but Northern Ireland sets its own cap on a week’s pay: £783 from 6 April 2026 (£749 before), so the most you can get is £23,490 (30 × £783), against £22,530 in Great Britain. Choose Northern Ireland in the calculator. ([NI Increase of Limits Order 2026](https://www.legislation.gov.uk/nisr/2026/57/schedule/made))' },
+    { q: 'What was the cap for redundancies before 6 April 2026?', a: 'In Great Britain, £719 a week (maximum £21,570) from 6 April 2025, and £700 (maximum £21,000) from 6 April 2024. The limit that applies is the one in force on the date you were made redundant, not the date you’re paid. Add the date in Advanced mode.' },
     { q: 'How much notice do you get for redundancy?', a: 'At least the statutory notice: 1 week if you’ve worked 1 month to 2 years, then 1 week per full year up to 12 weeks. Your contract may give more. Notice pay is paid on top of redundancy pay.' },
   ] },
 
@@ -278,6 +280,7 @@ export default {
   ] },
 
   'statutory-guarantee-pay-calculator': { faqs: [
+    { q: 'Is guarantee pay the same in Northern Ireland?', a: 'Yes, from 6 April 2026 the limit is £41 a day for up to 5 days in any 3 months in both Great Britain and Northern Ireland. Before that it was £39 in both. ([NI Increase of Limits Order 2026](https://www.legislation.gov.uk/nisr/2026/57/schedule/made))' },
     { q: 'What is short-time working?', a: 'When an employer cuts your hours so you earn less than half a week’s pay. Like a lay-off, it’s only allowed if your contract says so, and you can get statutory guarantee pay for complete days without work.' },
   ] },
 
@@ -294,6 +297,7 @@ export default {
   ] },
 
   'unfair-dismissal-compensation-calculator': { faqs: [
+    { q: 'Is unfair dismissal compensation different in Northern Ireland?', a: 'Yes. Northern Ireland has its own law: the compensatory award is capped at £123,785 from 6 April 2026, with no “52 weeks’ pay” limit, and a week’s pay for the basic award is capped at £783. The January 2027 changes in Great Britain (no cap, and a shorter qualifying period) don’t apply in Northern Ireland, where the qualifying period is 1 year. ([NI Increase of Limits Order 2026](https://www.legislation.gov.uk/nisr/2026/57/schedule/made))' },
     { q: 'How do you calculate the basic award?', a: 'The same formula as statutory redundancy pay: half a week’s pay for each full year under 22, 1 week for each year aged 22 to 40, and 1.5 weeks for each year aged 41 or over – up to 20 years, at up to £751 a week.' },
     { q: 'How much does an employment tribunal cost?', a: 'There’s no fee to bring a claim. Each side usually pays its own legal costs, whatever the result; costs orders against the other side are rare.' },
   ] },

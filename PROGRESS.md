@@ -89,3 +89,12 @@ Owner asked for every calculator that fits the site (research/calculator-candida
   qualifying week (HMRC SPM120200) – maternity/adoption show a "could be either" note when April falls in the window; leave-notice text
   corrected to GOV.UK's "+1 day" rule (worker: twice the leave + 1 day; employer refusing: length of leave + 1 day).
 - Confirmed correct (no change): NHS Wales +1 day at every service level (28/30/34 + 8); unfair dismissal cap removed from 1 Jan 2027.
+
+## 17 Dec 2026 – review fixes
+- Redundancy / unfair dismissal / guarantee pay: limits now follow the date (GB from 6 Apr 2024: £700, 2025: £719, 2026: £751)
+  and a "Where you work" choice adds Northern Ireland (£749 → £783 week cap, £123,785 comp cap with no 52-week limit, no 2027 change).
+  Sources: Increase of Limits Orders 2024 (SI 2024/213), 2025 (SI 2025/348), NI 2026 (SR 2026/57). Older dates show a note.
+- /sitemap.xml now 301s to /sitemap-index.xml; sitemap has lastmod (= CHECKED_ISO).
+- Heading full stops drawn by CSS (integrations/heading-dots.mjs) so they're not in the heading text.
+- Date fields show "dd/mm/yyyy". Homepage: 8 more most-used links; category counts on phone tabs.
+- Not changed: the "second search box" is the header search dialog (hidden until the icon is clicked).

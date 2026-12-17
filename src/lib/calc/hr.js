@@ -1,6 +1,6 @@
 // Leaving a job, pay disputes and HR measures (added 15 Dec 2026): unfair dismissal compensation, payment in lieu of
 // notice (PENP), statutory guarantee pay, backdated pay, full-time equivalent, staff turnover, absence rate, gender pay gap.
-import { rateOn } from '../../data/rates.js';
+import { rateOn, beforeRates } from '../../data/rates.js';
 import { round } from './format.js';
 
 const needs = (missing) => ({ status: 'needs-input', missing });
@@ -28,11 +28,12 @@ export function basicAwardWeeks({ age, years }) {
  * statutory cap) for dismissals before 1 January 2027; uncapped from that date.
  */
 export function unfairDismissal({ age, years, weeklyGross, weeklyNet = null, weeksLost = 0, newEarnings = 0, pensionLoss = 0, otherLoss = 0,
-  polkey = 0, acas = 0, contributory = 0, basicReduction = 0, redundancyPaid = 0, dismissalDate = null }) {
+  polkey = 0, acas = 0, contributory = 0, basicReduction = 0, redundancyPaid = 0, dismissalDate = null, region = 'gb' }) {
   if (!(age >= 16 && age <= 100)) return needs('age');
   if (!nonneg(years)) return needs('years');
   if (!pos(weeklyGross)) return needs('weeklyGross');
-  const r = rateOn('tribunal', dismissalDate);
+  const key = region === 'ni' ? 'tribunalNI' : 'tribunal';
+  const r = rateOn(key, dismissalDate), before = beforeRates(key, dismissalDate);
   const week = Math.min(weeklyGross, r.weekCap);
   const { weeks, yearsCounted } = basicAwardWeeks({ age, years });
   let basic = weeks * week;
@@ -45,13 +46,13 @@ export function unfairDismissal({ age, years, weeklyGross, weeklyNet = null, wee
   const afterAcas = afterPolkey * (1 + (acas || 0));
   const afterFault = afterAcas * (1 - (contributory || 0));
   let cap = null;
-  if (r.compCap != null) cap = Math.min(r.compCap, r.compWeeks * weeklyGross);
+  if (r.compCap != null) cap = r.compWeeks ? Math.min(r.compCap, r.compWeeks * weeklyGross) : r.compCap; // NI: fixed cap only
   const comp = cap != null ? Math.min(afterFault, cap) : afterFault;
   return {
     status: 'ok', week: round(week, 2), weekCapped: weeklyGross > r.weekCap, basicWeeks: weeks, yearsCounted,
     basic: round(basicAfter, 2), loss: round(loss, 2), afterMitigation: round(afterMitigation, 2), afterPolkey: round(afterPolkey, 2),
     afterAcas: round(afterAcas, 2), afterFault: round(afterFault, 2), cap: cap == null ? null : round(cap, 2), capped: cap != null && afterFault > cap,
-    comp: round(comp, 2), total: round(basicAfter + comp, 2), uncapped: r.compCap == null, rate: r,
+    comp: round(comp, 2), total: round(basicAfter + comp, 2), uncapped: r.compCap == null, rate: r, region, before,
   };
 }
 
@@ -99,8 +100,9 @@ export function pilon({ basicPay, period = 'week', noticeWeeks = null, noticeMon
  * Statutory guarantee pay for workless days (lay-off or short-time): the lower of a day's normal pay or the daily
  * limit, for up to 5 days in any 3 months — fewer if they normally work fewer days a week. Needs 1 month's service.
  */
-export function guaranteePay({ dayPay = null, hoursPerDay = null, hourlyRate = null, worklessDays, daysPerWeek = 5, usedDays = 0, date = null }) {
-  const r = rateOn('tribunal', date);
+export function guaranteePay({ dayPay = null, hoursPerDay = null, hourlyRate = null, worklessDays, daysPerWeek = 5, usedDays = 0, date = null, region = 'gb' }) {
+  const key = region === 'ni' ? 'tribunalNI' : 'tribunal';
+  const r = rateOn(key, date), before = beforeRates(key, date);
   const day = pos(dayPay) ? dayPay : pos(hoursPerDay) && pos(hourlyRate) ? hoursPerDay * hourlyRate : null;
   if (!pos(day)) return needs('dayPay');
   if (!nonneg(worklessDays)) return needs('worklessDays');
@@ -108,7 +110,7 @@ export function guaranteePay({ dayPay = null, hoursPerDay = null, hourlyRate = n
   const daysLeft = Math.max(0, maxDays - (usedDays || 0));
   const paidDays = Math.min(worklessDays, daysLeft);
   const perDay = Math.min(day, r.guaranteeDay);
-  return { status: 'ok', perDay: round(perDay, 2), capped: day > r.guaranteeDay, maxDays, paidDays, unpaidDays: worklessDays - paidDays, total: round(perDay * paidDays, 2), rate: r };
+  return { status: 'ok', perDay: round(perDay, 2), capped: day > r.guaranteeDay, maxDays, paidDays, unpaidDays: worklessDays - paidDays, total: round(perDay * paidDays, 2), rate: r, region, before };
 }
 
 /**

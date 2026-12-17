@@ -437,3 +437,9 @@ body.embed main { padding: 8px; }
 .list-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .list-row input, .list-row select { min-height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--hair); background: var(--fill); color: var(--ink); font: inherit; font-size: 15px; min-width: 0; }
 .pastebox { width: 100%; min-height: 140px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--hair); background: var(--fill); color: var(--ink); font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; resize: vertical; }
+
+/* Full stop after headings, drawn by CSS so it is not part of the heading text (integrations/heading-dots.mjs). */
+.hdot::after { content: "."; }
+/* Homepage: more most-used calculators under the two feature tiles */
+.more-used { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 24px; margin-top: 18px; }
+.cat-n { opacity: .6; font-weight: 500; margin-left: 2px; }
