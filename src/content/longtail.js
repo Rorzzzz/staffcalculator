@@ -190,6 +190,8 @@ export default {
   ] },
 
   'notice-period-calculator': { faqs: [
+    { q: 'How do I work out 1 month’s notice?', a: 'A month’s notice ends on the same date in the next month: notice given on 21 September ends on 21 October. If there’s no matching date, it ends on the last day of the month (31 January → 28 February). Choose Months in the calculator and enter 1. It’s not the same as 4 weeks, which would end on 19 October.' },
+    { q: 'Does my contract notice or the statutory notice apply?', a: 'Whichever is longer. Someone with 12 years’ service on a 1-month contract notice gets 12 weeks from their employer, because the statutory minimum is longer. A contract can give more notice than the law, never less.' },
     { q: 'What is the statutory notice period?', a: 'Employers must give at least 1 week after 1 month’s service, then 1 week per full year up to 12 weeks. Employees must give at least 1 week once they’ve worked a month, unless their contract says more.' },
     { q: 'Can my employer extend my notice period?', a: 'Not on their own. A notice period can only change if you agree to a new contract term. Your employer can ask you to work longer, but you can leave when your notice ends.' },
   ] },

@@ -219,3 +219,12 @@ test('bench guarantee pay by year', () => {
   assert.equal(guaranteePay({ dayPay: 100, worklessDays: 5, date: '2025-09-01' }).total, 195);         // £39 × 5
   assert.equal(guaranteePay({ dayPay: 100, worklessDays: 5, date: '2026-09-01', region: 'ni' }).total, 205);
 });
+test('bench notice in months: corresponding date, last day of a short month, longer notice wins', () => {
+  const p = (o) => noticePeriod({ start: '2025-10-07', noticeDate: '2026-09-21', ...o });
+  assert.equal(p({ contractMonths: 1 }).endDate, '2026-10-21');
+  assert.equal(noticePeriod({ start: '2025-10-07', noticeDate: '2027-01-31', contractMonths: 1 }).endDate, '2027-02-28');
+  const longService = noticePeriod({ start: '2010-01-01', noticeDate: '2026-09-21', contractMonths: 1 });
+  assert.equal(longService.contractLonger, false); assert.equal(longService.endDate, '2026-12-14');   // 12 weeks beat 1 month
+  assert.equal(noticePeriod({ start: '2010-01-01', noticeDate: '2026-09-21', contractMonths: 3 }).endDate, '2026-12-21');
+  assert.equal(p({ contractWeeks: 4 }).endDate, '2026-10-19');
+});

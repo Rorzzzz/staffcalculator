@@ -2,7 +2,7 @@
 // statutory redundancy pay, statutory notice, pay rises and average weekly earnings.
 import { rateOn, beforeRates, NOTICE } from '../../data/rates.js';
 import { round } from './format.js';
-import { addDays, fullMonthsBetween, fullYearsBetween, isISO } from './dates.js';
+import { addDays, addMonths, daysBetween, fullMonthsBetween, fullYearsBetween, isISO } from './dates.js';
 
 const needs = (missing) => ({ status: 'needs-input', missing });
 
@@ -121,7 +121,7 @@ export function redundancy({ age, years, weeklyPay, date = null, region = 'gb' }
  * 12 weeks (12+ years). Employee: at least 1 week after 1 month. Contract can give more.
  * Notice runs from the day after it's given: GOV.UK example 21 Sep 2026 + 1 week = 28 Sep 2026.
  */
-export function noticePeriod({ start, noticeDate, by = 'employer', contractWeeks = null }) {
+export function noticePeriod({ start, noticeDate, by = 'employer', contractWeeks = null, contractMonths = null }) {
   if (!isISO(start)) return needs('start');
   if (!isISO(noticeDate)) return needs('noticeDate');
   if (noticeDate < start) return { status: 'invalid', reason: 'The notice date is before the start date.' };
@@ -132,10 +132,18 @@ export function noticePeriod({ start, noticeDate, by = 'employer', contractWeeks
   else if (by === 'employee') statutory = NOTICE.employeeMin;
   else if (years < 2) statutory = 1;
   else statutory = Math.min(years, NOTICE.maxEmployerWeeks);
-  const weeks = Math.max(statutory, contractWeeks > 0 ? contractWeeks : 0);
+  // Notice ends on the corresponding date: 1 week from Monday 21 Sep = Monday 28 Sep; 1 month from 21 Sep = 21 Oct
+  // (31 Jan + 1 month = 28/29 Feb). The longer of the statutory and contract notice applies.
+  const statEnd = statutory > 0 ? addDays(noticeDate, statutory * 7) : null;
+  let contractEnd = null, contract = null;
+  if (contractMonths > 0) { contractEnd = addMonths(noticeDate, contractMonths); contract = { months: contractMonths }; }
+  else if (contractWeeks > 0) { contractEnd = addDays(noticeDate, contractWeeks * 7); contract = { weeks: contractWeeks }; }
+  const contractLonger = !!contractEnd && (!statEnd || contractEnd > statEnd);
+  const endDate = contractLonger ? contractEnd : statEnd;
+  const weeks = contractLonger && contract.weeks ? contractWeeks : contractLonger ? null : statutory;
   return {
-    status: 'ok', years, months, statutory, weeks, contractLonger: contractWeeks > statutory,
-    endDate: weeks > 0 ? addDays(noticeDate, weeks * 7) : null,
+    status: 'ok', years, months, statutory, weeks, contract, contractLonger, endDate,
+    days: endDate ? daysBetween(noticeDate, endDate) : 0,
   };
 }
 
