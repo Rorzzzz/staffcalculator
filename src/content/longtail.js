@@ -316,4 +316,19 @@ export default {
   'fte-calculator': { faqs: [
     { q: 'How do you calculate FTE for part-time staff?', a: 'Their contracted hours ÷ the full-time week. 22.5 hours ÷ 37.5 = 0.6 FTE.' },
   ] },
+  'right-to-work-check-calculator': { faqs: [
+    { q: 'How long does a right to work check take?', a: 'An online check with a share code gives the result as soon as you enter the code and the person’s date of birth on GOV.UK. A manual check of original documents is done in person. If you need the Employer Checking Service, it aims to reply within 5 working days of a valid request.' },
+    { q: 'How long is a right to work share code valid?', a: '90 calendar days from when it was issued. It can be used as many times as needed in that time. Share codes starting with R or S are for other services and can’t be used.' },
+    { q: 'How do I check a right to work share code?', a: 'Use the GOV.UK service “Check a job applicant’s right to work: use their share code”. Enter the share code and their date of birth, check the photo matches the person, and record your business name in full.' },
+    { q: 'How do I get a Positive Verification Notice?', a: 'Request a check through the Employer Checking Service online on GOV.UK. You need it when someone can’t prove their right to work online or with documents because an in-time application, appeal or administrative review is pending, or in a few other cases set out in the employer’s guide.' },
+    { q: 'What is 3C leave?', a: 'When someone applies to extend their permission before it runs out, section 3C of the Immigration Act 1971 extends their existing permission, with the same conditions, while the application and any appeal or review are pending. Use the Employer Checking Service to confirm it.' },
+    { q: 'What is the employer right to work helpline number?', a: 'The Employer Enquiry helpline is 0300 790 6268.' },
+  ] },
+  'skilled-worker-salary-calculator': { faqs: [
+    { q: 'What is the minimum salary for a Skilled Worker visa in the UK?', a: '£41,700 a year, or the going rate for the job if that’s higher. It’s £33,400 for new entrants, STEM PhD holders and Immigration Salary List jobs, £37,500 for other relevant PhDs, and £25,000 for listed health and education jobs.' },
+    { q: 'Is there a minimum hourly rate for a Skilled Worker?', a: 'Not a separate one. The pay in each pay period must cover the going rate for every hour worked (the going rate tables show the hourly figure), and the National Minimum Wage applies as for any worker.' },
+    { q: 'Can a Skilled Worker work part time?', a: 'Yes, as long as the salary still meets both rules. The going rate is reduced in line with the hours, but the general threshold, such as £41,700, isn’t, so part-time pay needs a higher hourly rate.' },
+    { q: 'Can a Skilled Worker work extra hours?', a: 'Yes. Extra hours for the sponsor are allowed, but overtime pay doesn’t count towards the salary requirement. A second job (supplementary employment) is allowed while they keep working in the sponsored job, within the limits in the Immigration Rules.' },
+    { q: 'What is the lower going rate for Skilled Workers?', a: 'Workers first sponsored before 4 April 2024 who have stayed on the route, and Health and Care ASHE salary jobs, are checked against the going rates in Tables 2, 2aa and 2a of Appendix Skilled Occupations, with general thresholds from £31,300 down to £25,000.' },
+  ] },
 };
